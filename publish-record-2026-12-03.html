@@ -140,9 +140,19 @@
 <tr><td class="k">console / JS errors</td><td class="ok">none</td></tr>
     </tbody>
   </table>
-  <p>The pipeline note worth keeping: <code>build_type</code> is <code>legacy</code>, so the legacy builder serves
-  every push directly. The repo's Actions workflow still cannot start because the account is billing-locked — that is
-  irrelevant to this publish, and it was deliberately not touched. Switching pipelines would have been the wrong move.</p>
+  <p>The pipeline note worth keeping: <code>build_type</code> is <code>legacy</code>, so the branch build
+  (<code>pages-build-deployment</code>) is what serves every push. The repo also carries its own
+  <code>Deploy fleet artifacts to Pages</code> workflow — both pipelines ran <b class="ok">green</b> on today's two
+  pushes, 7 steps each, conclusion <code>success</code>.</p>
+  <div class="flag" style="background:#0f1a22;border-color:#1d3a4a">
+    <h3 style="color:#7fc7aa">Correction — verified after the first publish</h3>
+    <p style="margin:0 0 8px;color:#c8d4e0">An earlier version of this record repeated a stale note saying the account is
+    billing-locked and the Actions workflow cannot start. That is no longer true and has been removed.</p>
+    <p style="margin:0;color:#9fb2c4"><b>2026-11-07:</b> two runs failed with the annotation
+    <i>“The job was not started because your account is locked due to a billing issue”</i> — 0 steps, no log blob.<br>
+    <b>2026-11-26 and 2026-12-03:</b> runs completed <code>success</code> with 7 steps; the only remaining annotation is a
+    Node 20 deprecation warning. <code>gh api /users/carterlasalle</code> reports <code>plan: pro</code>, no billing flag.</p>
+  </div>
 
   <h2>Proof — rendered from the public URL</h2>
   <div class="duo">
@@ -153,13 +163,13 @@
   </div>
 
   <div class="flag">
-    <h3>Two settings only the Commander can apply</h3>
+    <h3>What remains for the Commander</h3>
     <ol>
-      <li><b>The GitHub billing lock</b> stops Actions jobs on this account. Pages still serves through the legacy
-      builder, so publishing is unaffected — but every workflow-driven deploy stays dead until the account is unlocked.
-      That is a billing action only the account holder can take.</li>
       <li><b>No custom domain is configured.</b> The address is the <code>github.io</code> project path. Pointing a
       domain at this repo needs DNS control, which stays with him.</li>
+      <li><b>The GitHub billing issue appears resolved</b> — verified 2026-12-03: runs green, <code>plan: pro</code>, no
+      billing flag. Nothing to do; flagged only because earlier notes said otherwise. Worth a look at the billing page
+      if anything ever fails at startup again — that part is his to check.</li>
     </ol>
   </div>
 

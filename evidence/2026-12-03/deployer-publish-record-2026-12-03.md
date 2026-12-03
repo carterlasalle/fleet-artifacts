@@ -99,9 +99,16 @@ Push `de1cc96` → legacy Pages builder `built` in ~31s. Verified against the pu
 | console errors / JS errors | none |
 | render | desktop and phone screenshots captured, page draws fully |
 
-Note on the pipeline: `build_type` is `legacy`, so the legacy builder serves every push directly.
-The Actions workflow in the repo still cannot start (account billing lock) — irrelevant here, and it was
-deliberately **not** touched: switching pipelines would have been the wrong move.
+Note on the pipeline: `build_type` is `legacy`, so the branch build (`pages-build-deployment`) is what serves
+every push. The repo also carries its own `Deploy fleet artifacts to Pages` workflow, and both pipelines ran
+**green** on today's two pushes (7 steps, conclusion `success`).
+
+**Correction, verified 2026-12-03 after the first publish:** an earlier version of this record repeated a stale
+note saying the account is billing-locked and the Actions workflow cannot start. That is no longer true and was
+removed. Run history refutes it: on 2026-11-07 two runs failed with the annotation *"The job was not started
+because your account is locked due to a billing issue"* (0 steps, no log blob), but runs on 2026-11-26 and both
+of today's runs on 2026-12-03 completed `success` with 7 steps, and the only annotation left is a Node 20
+deprecation warning. `gh api /users/carterlasalle` reports `plan: pro` with no billing flag.
 
 ## 7. Files written on this machine
 
@@ -114,10 +121,10 @@ deliberately **not** touched: switching pipelines would have been the wrong move
 
 ## 8. What the Commander must apply himself
 
-Nothing to unblock the publish — it is live. Two settings remain his:
+Nothing to unblock the publish — it is live. One setting remains his, and one earlier concern is cleared:
 
-1. **GitHub billing lock** stops Actions jobs on this account. Pages still works via the legacy builder,
-   so publishing is unaffected, but any workflow-driven deploy is dead until the account is unlocked.
-   That is a billing action only the account holder can take.
-2. **A custom domain / CDN is not configured** — the URL is the `github.io` project path. Pointing a
+1. **A custom domain / CDN is not configured** — the URL is the `github.io` project path. Pointing a
    domain at this repo needs DNS control, which stays with him.
+2. **The GitHub billing issue appears resolved** (verified 2026-12-03: runs green, `plan: pro`, no billing flag).
+   Nothing to do here — flagged only because earlier notes said otherwise. Worth a look at the account's billing
+   page if anything fails at startup again; that part is his to check.
