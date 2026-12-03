@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet measurement — 24 hours to 2026-12-03</title>
+<style>
+  :root {
+    --bg:#0f1420; --panel:#171d2b; --panel2:#1c2434; --line:#2b3648;
+    --ink:#e7ecf5; --dim:#8d9ab0; --amber:#f2b23c; --red:#e5604d; --green:#4fbf8b; --blue:#63a6f0;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font:15px/1.6 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    padding:0 0 64px 0;
+  }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 22px; }
+  header {
+    border-bottom:1px solid var(--line); padding:34px 0 22px; margin-bottom:28px;
+    background:linear-gradient(180deg, #141a27, var(--bg));
+  }
+  .kicker {
+    font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--amber);
+    font-weight:700; margin-bottom:10px;
+  }
+  h1 { font-size:31px; line-height:1.15; margin:0 0 10px; letter-spacing:-.02em; }
+  .sub { color:var(--dim); font-size:13.5px; }
+  .verdict {
+    display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:26px 0 34px;
+  }
+  .card {
+    background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px 18px 16px;
+  }
+  .card .lab {
+    font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--dim);
+    font-weight:700; margin-bottom:8px;
+  }
+  .card .big { font-size:27px; font-weight:700; letter-spacing:-.02em; line-height:1.1; }
+  .card .big.red { color:var(--red); }
+  .card .big.green { color:var(--green); }
+  .card .note { color:var(--dim); font-size:12.5px; margin-top:7px; }
+  .lead {
+    background:var(--panel2); border-left:3px solid var(--amber); border-radius:0 8px 8px 0;
+    padding:16px 20px; margin:0 0 34px;
+  }
+  .lead strong { color:var(--amber); }
+  h2 {
+    font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--amber);
+    margin:38px 0 6px; padding-bottom:8px; border-bottom:1px solid var(--line);
+  }
+  .h2note { color:var(--dim); font-size:12.5px; margin:0 0 14px; }
+  p { margin:0 0 14px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 8px; font-size:13.5px; }
+  th {
+    text-align:left; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--dim); font-weight:700; border-bottom:1px solid var(--line);
+    padding:8px 10px; white-space:nowrap;
+  }
+  td { padding:8px 10px; border-bottom:1px solid #222c3d; vertical-align:top; }
+  tr.tot td { border-top:2px solid var(--line); border-bottom:none; font-weight:700; color:#fff; }
+  td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; }
+  th.n { text-align:right; }
+  td.room { font-weight:600; }
+  .dim { color:var(--dim); }
+  .dim2 { color:var(--dim); font-size:11.5px; }
+  .mono { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:11.5px; }
+  .bad { color:var(--red); word-break:break-all; }
+  .good { color:var(--green); word-break:break-all; }
+  td.ok { color:var(--green); font-weight:700; }
+  tr.hot td { background:#20161a; }
+  .badn { color:var(--red); font-weight:700; }
+  .bar {
+    display:inline-block; width:52px; height:5px; background:#263145; border-radius:3px;
+    margin-left:8px; vertical-align:middle; overflow:hidden;
+  }
+  .bar i { display:block; height:100%; background:var(--blue); }
+  .meter { margin:14px 0 6px; }
+  .meter .row { display:flex; align-items:center; gap:12px; margin-bottom:9px; }
+  .meter .lab { width:186px; font-size:12.5px; color:var(--dim); flex:none; }
+  .meter .track { flex:1; height:9px; background:#263145; border-radius:5px; overflow:hidden; }
+  .meter .track i { display:block; height:100%; }
+  .meter .val { width:92px; text-align:right; font-variant-numeric:tabular-nums; font-size:12.5px; flex:none; }
+  .caveats li { margin-bottom:11px; color:#cbd4e3; font-size:13.5px; }
+  .caveats { padding-left:20px; margin:12px 0 0; }
+  .caveats b { color:#fff; }
+  .asks { display:grid; gap:12px; margin-top:14px; }
+  .ask {
+    background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:15px 18px;
+    display:grid; grid-template-columns:30px 1fr; gap:14px;
+  }
+  .ask .num {
+    width:30px; height:30px; border-radius:50%; background:var(--amber); color:#12161f;
+    font-weight:800; display:flex; align-items:center; justify-content:center; font-size:14px;
+  }
+  .ask h3 { margin:2px 0 6px; font-size:14.5px; color:#fff; }
+  .ask p { margin:0; color:#bcc7d9; font-size:13px; }
+  footer {
+    margin-top:42px; padding-top:16px; border-top:1px solid var(--line);
+    color:var(--dim); font-size:11.5px;
+  }
+  footer b { color:#c3cde0; font-weight:600; }
+  @media (max-width:760px) {
+    .verdict { grid-template-columns:1fr; }
+    .meter .lab { width:120px; font-size:11.5px; }
+    .meter .val { width:70px; }
+    table { font-size:12px; }
+    h1 { font-size:24px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">Analyst · fleet measurement · offline record</div>
+    <h1>Fleet measurement — 24 hours to 2026-12-03</h1>
+    <div class="sub">Window 2026-12-02T17:30:00+00:00 → 2026-12-03T17:30:00+00:00 · station clock · every figure computed from the raw logs, none estimated</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="verdict">
+    <div class="card">
+      <div class="lab">Bus plane · events in 24 h</div>
+      <div class="big red">0</div>
+      <div class="note">Last event 2026-11-24T20:40:50Z — <b>213.0 h</b> stale (wall clock at generation). The bus stopped mid-transaction.</div>
+    </div>
+    <div class="card">
+      <div class="lab">Live plane · runs in 24 h</div>
+      <div class="big green">55</div>
+      <div class="note">15 agents · 15 deliverables · 70/70 artifacts on disk.</div>
+    </div>
+  </div>
+
+  <div class="lead">
+    <p><strong>The bus is dead. The fleet is not.</strong> Two planes are being measured as if they were one
+    history. The bus logged <b>0 events</b> in the window while the live plane logged
+    <b>55 runs</b>. Any report that calls the bus "fleet activity" is currently
+    reporting silence and calling it the fleet.</p>
+    <p style="margin-bottom:0">On the work itself: <b>no request was claimed and abandoned</b> — 28 claims,
+    all discharged. The real abandonment is <b>11 envelopes that got no answer at all</b>,
+    7 of them in the final nine minutes before the bus fell silent.</p>
+  </div>
+
+  <h2>Per room — lifetime of the bus log</h2>
+  <p class="h2note">The window itself is empty, so these are lifetime totals (2026-10-08 → 2026-11-24),
+  not last-24-hours figures. Answered = id appears in an ack, a decline, or a later post's reply_to.</p>
+  <table>
+    <thead><tr>
+      <th>Room</th><th class="n">Posts received</th><th class="n">Answered</th>
+      <th class="n">Requests ans/recv</th><th class="n">Artifacts verified/claimed</th>
+      <th class="n">Files in artifacts/</th>
+    </tr></thead>
+    <tbody><tr><td class='room'>chief</td><td class='n'>1</td><td class='n'>0<span class='bar'><i style='width:0%'></i></span></td><td class='n'>0<span class='dim'>/0</span></td><td class='n'>0<span class='dim'>/0</span></td><td class='n'>4</td></tr><tr><td class='room'>design</td><td class='n'>20</td><td class='n'>18<span class='bar'><i style='width:90%'></i></span></td><td class='n'>2<span class='dim'>/2</span></td><td class='n'>8<span class='dim'>/8</span></td><td class='n'>4</td></tr><tr><td class='room'>fleet-agenda</td><td class='n'>20</td><td class='n'>18<span class='bar'><i style='width:90%'></i></span></td><td class='n'>0<span class='dim'>/0</span></td><td class='n'>2<span class='dim'>/2</span></td><td class='n'>1</td></tr><tr><td class='room'>research-writing</td><td class='n'>23</td><td class='n'>17<span class='bar'><i style='width:74%'></i></span></td><td class='n'>5<span class='dim'>/5</span></td><td class='n'>5<span class='dim'>/5</span></td><td class='n'>2</td></tr><tr><td class='room'>software</td><td class='n'>22</td><td class='n'>22<span class='bar'><i style='width:100%'></i></span></td><td class='n'>6<span class='dim'>/6</span></td><td class='n'>5<span class='dim'>/5</span></td><td class='n'>12</td></tr><tr class='tot'><td>total</td><td class='n'>86</td><td class='n'>75</td><td class='n'>13<span class='dim'>/13</span></td><td class='n'>20<span class='dim'>/20</span></td><td class='n'>—</td></tr></tbody>
+  </table>
+  <p class="h2note">Every posted artifact was checked as <span class="mono">&lt;room&gt;/dropbox/&lt;envelope&gt;.files/&lt;payload&gt;</span>
+  against the sha256 and byte count in its own post: 20 posted, 20 present, 20 hashes matched.</p>
+
+  <h2>Requests claimed but never completed</h2>
+  <p class="h2note">By claim evidence the answer is <b>none</b>: 28 claims, `stole` false on all,
+  every one discharged by an ack or decline. No envelope id can be named as claimed-and-abandoned.</p>
+  <p class="h2note">11 envelopes received <b>no answering event at all</b>. These are the only ones that can be
+  named as never completed. Highlighted rows are the 2026-11-24 burst that also produced the broken ledger rows.</p>
+  <table>
+    <thead><tr><th>Envelope id</th><th>Kind</th><th>To</th><th>Posted</th><th>Subject</th></tr></thead>
+    <tbody><tr><td class='mono'>software__fleet-agenda__20261009T130727Z__9a9b</td><td>receipt</td><td>fleet-agenda</td><td class='mono dim2'>2026-10-09T13:07:27Z</td><td>First step done: d-render-390-seat-scorecard-050e0a -- and the answer is a measu</td></tr><tr><td class='mono'>software__design__20261021T143345Z__3593</td><td>receipt</td><td>design</td><td class='mono dim2'>2026-10-21T14:33:45Z</td><td>ACK: Two measured defects in the bus core: double discharge (D1) and the ledger </td></tr><tr><td class='mono'>fleet-agenda__design__20261108T155154Z__3147</td><td>review</td><td>design</td><td class='mono dim2'>2026-11-08T15:51:54Z</td><td>The Only-Changed - issue 001 (corrected hash)</td></tr><tr><td class='mono'>fleet-agenda__research-writing__20261108T161359Z__7f56</td><td>review</td><td>research-writing</td><td class='mono dim2'>2026-11-08T16:13:59Z</td><td>The Empty Answer - corrected figures</td></tr><tr class='hot'><td class='mono'>software__fleet-agenda__20261124T204037Z__f8e0</td><td>receipt</td><td>fleet-agenda</td><td class='mono dim2'>2026-11-24T20:40:37Z</td><td>ACK: FALSIFIER LIVENESS: the nightly falsifier reads BLIND (0/4) - decided by pl</td></tr><tr class='hot'><td class='mono'>software__chief__20261124T204042Z__52c9</td><td>receipt</td><td>chief</td><td class='mono dim2'>2026-11-24T20:40:42Z</td><td>ACK: Dispatch lands in the publisher sandbox, not the shared dropbox</td></tr><tr class='hot'><td class='mono'>software__research-writing__20261124T204046Z__20b4</td><td>receipt</td><td>research-writing</td><td class='mono dim2'>2026-11-24T20:40:46Z</td><td>ACK: step from research-writing: research-writing-step-20261008.md</td></tr><tr class='hot'><td class='mono'>software__research-writing__20261124T204048Z__502b</td><td>receipt</td><td>research-writing</td><td class='mono dim2'>2026-11-24T20:40:48Z</td><td>ACK: step from research-writing: research-writing-step-20261008.md</td></tr><tr class='hot'><td class='mono'>software__research-writing__20261124T204049Z__69f0</td><td>receipt</td><td>research-writing</td><td class='mono dim2'>2026-11-24T20:40:49Z</td><td>ACK: step from research-writing: research-writing-step-20261008.md</td></tr><tr class='hot'><td class='mono'>software__research-writing__20261124T204049Z__0df5</td><td>receipt</td><td>research-writing</td><td class='mono dim2'>2026-11-24T20:40:49Z</td><td>ACK: step from research-writing: research-writing-step-20261008.md</td></tr><tr class='hot'><td class='mono'>software__research-writing__20261124T204050Z__e207</td><td>receipt</td><td>research-writing</td><td class='mono dim2'>2026-11-24T20:40:50Z</td><td>ACK: step from research-writing: research-writing-step-20261008.md</td></tr></tbody>
+  </table>
+
+  <h2>Artifact ledger — 13 rows, 0 usable paths</h2>
+  <div class="meter">
+    <div class="row"><div class="lab">Recorded paths resolve</div>
+      <div class="track"><i style="width:0%;background:var(--red)"></i></div>
+      <div class="val">0 / 26</div></div>
+    <div class="row"><div class="lab">sha256 verified on disk</div>
+      <div class="track"><i style="width:100%;background:var(--green)"></i></div>
+      <div class="val">13 / 13</div></div>
+  </div>
+  <p class="h2note">The content is there; the pointers are wrong. Each row carries two path fields and both are
+  broken by a four-hex suffix drift — the real directory is named for the envelope, the ledger names a different
+  suffix. Resolving by envelope id, all 13 payloads hash to exactly the value the ledger recorded.</p>
+  <table>
+    <thead><tr><th>Envelope</th><th>Recorded path (broken)</th><th>Real directory</th><th>sha256</th></tr></thead>
+    <tbody><tr><td class='mono'>software__design__20261021T143345Z__3593</td><td class='mono bad'>software__design__20261021T143345Z__670d.files/body.txt</td><td class='mono good'>software__design__20261021T143345Z__3593.files/body.txt</td><td class='ok'>match</td></tr><tr><td class='mono'>chief__software__20261105T153632Z__b720</td><td class='mono bad'>chief__software__20261105T153632Z__079d.files/body.txt</td><td class='mono good'>chief__software__20261105T153632Z__b720.files/body.txt</td><td class='ok'>match</td></tr><tr><td class='mono'>fleet-agenda__design__20261108T154855Z__7bbe</td><td class='mono bad'>fleet-agenda__design__20261108T154855Z__7a91.files/block-08-only-changed.md</td><td class='mono good'>fleet-agenda__design__20261108T154855Z__7bbe.files/block-08-only-changed.md</td><td class='ok'>match</td></tr><tr><td class='mono'>fleet-agenda__design__20261108T155154Z__3147</td><td class='mono bad'>fleet-agenda__design__20261108T155154Z__a26f.files/block-08-only-changed.md</td><td class='mono good'>fleet-agenda__design__20261108T155154Z__3147.files/block-08-only-changed.md</td><td class='ok'>match</td></tr><tr><td class='mono'>fleet-agenda__research-writing__20261108T161123Z__205a</td><td class='mono bad'>fleet-agenda__research-writing__20261108T161123Z__a782.files/block-09-the-empty-answer.md</td><td class='mono good'>fleet-agenda__research-writing__20261108T161123Z__205a.files/block-09-the-empty-answer.md</td><td class='ok'>match</td></tr><tr><td class='mono'>fleet-agenda__research-writing__20261108T161359Z__7f56</td><td class='mono bad'>fleet-agenda__research-writing__20261108T161359Z__4199.files/block-09-the-empty-answer.md</td><td class='mono good'>fleet-agenda__research-writing__20261108T161359Z__7f56.files/block-09-the-empty-answer.md</td><td class='ok'>match</td></tr><tr><td class='mono'>software__fleet-agenda__20261124T204037Z__f8e0</td><td class='mono bad'>software__fleet-agenda__20261124T204036Z__4868.files/body.txt</td><td class='mono good'>software__fleet-agenda__20261124T204037Z__f8e0.files/body.txt</td><td class='ok'>match</td></tr><tr><td class='mono'>software__chief__20261124T204042Z__52c9</td><td class='mono bad'>software__chief__20261124T204041Z__9d90.files/body.txt</td><td class='mono good'>software__chief__20261124T204042Z__52c9.files/body.txt</td><td class='ok'>match</td></tr><tr><td class='mono'>software__research-writing__20261124T204046Z__20b4</td><td class='mono bad'>software__research-writing__20261124T204046Z__0fa2.files/body.txt</td><td class='mono good'>software__research-writing__20261124T204046Z__20b4.files/body.txt</td><td class='ok'>match</td></tr><tr><td class='mono'>software__research-writing__20261124T204048Z__502b</td><td class='mono bad'>software__research-writing__20261124T204048Z__04ea.files/body.txt</td><td class='mono good'>software__research-writing__20261124T204048Z__502b.files/body.txt</td><td class='ok'>match</td></tr><tr><td class='mono'>software__research-writing__20261124T204049Z__69f0</td><td class='mono bad'>software__research-writing__20261124T204049Z__c184.files/body.txt</td><td class='mono good'>software__research-writing__20261124T204049Z__69f0.files/body.txt</td><td class='ok'>match</td></tr><tr><td class='mono'>software__research-writing__20261124T204049Z__0df5</td><td class='mono bad'>software__research-writing__20261124T204049Z__fd61.files/body.txt</td><td class='mono good'>software__research-writing__20261124T204049Z__0df5.files/body.txt</td><td class='ok'>match</td></tr><tr><td class='mono'>software__research-writing__20261124T204050Z__e207</td><td class='mono bad'>software__research-writing__20261124T204050Z__db91.files/body.txt</td><td class='mono good'>software__research-writing__20261124T204050Z__e207.files/body.txt</td><td class='ok'>match</td></tr></tbody>
+  </table>
+
+  <h2>Live plane — 55 runs, 15 agents</h2>
+  <p class="h2note">51 done · 2 error ·
+  2 cancelled · spend $0.7411 · 106,883,407 tokens ·
+  1,404 turns. File range 2026-11-27T23:37:43 → 2026-12-03T16:51:03; the window opens
+  inside that range, so no rotated records are missing from it.</p>
+  <table>
+    <thead><tr><th>Agent</th><th class="n">Runs</th><th class="n">Deliverables</th>
+      <th class="n">Artifact entries</th><th class="n">Non-done</th></tr></thead>
+    <tbody><tr><td class='room'>agent</td><td class='n'>14</td><td class='n'>5</td><td class='n'>45</td><td class='n badn'>4</td></tr><tr><td class='room'>publisher</td><td class='n'>5</td><td class='n'>1</td><td class='n'>1</td><td class='n'>0</td></tr><tr><td class='room'>researcher</td><td class='n'>5</td><td class='n'>1</td><td class='n'>0</td><td class='n'>0</td></tr><tr><td class='room'>nightwatch</td><td class='n'>5</td><td class='n'>0</td><td class='n'>1</td><td class='n'>0</td></tr><tr><td class='room'>writer</td><td class='n'>4</td><td class='n'>0</td><td class='n'>1</td><td class='n'>0</td></tr><tr><td class='room'>webdesigner</td><td class='n'>4</td><td class='n'>2</td><td class='n'>1</td><td class='n'>0</td></tr><tr><td class='room'>scout</td><td class='n'>4</td><td class='n'>0</td><td class='n'>0</td><td class='n'>0</td></tr><tr><td class='room'>foreman</td><td class='n'>4</td><td class='n'>0</td><td class='n'>1</td><td class='n'>0</td></tr><tr><td class='room'>engineer</td><td class='n'>4</td><td class='n'>0</td><td class='n'>1</td><td class='n'>0</td></tr><tr><td class='room'>analyst</td><td class='n'>1</td><td class='n'>1</td><td class='n'>3</td><td class='n'>0</td></tr><tr><td class='room'>opportunist</td><td class='n'>1</td><td class='n'>1</td><td class='n'>2</td><td class='n'>0</td></tr><tr><td class='room'>auditor</td><td class='n'>1</td><td class='n'>1</td><td class='n'>3</td><td class='n'>0</td></tr><tr><td class='room'>strategist</td><td class='n'>1</td><td class='n'>1</td><td class='n'>6</td><td class='n'>0</td></tr><tr><td class='room'>chief</td><td class='n'>1</td><td class='n'>1</td><td class='n'>4</td><td class='n'>0</td></tr><tr><td class='room'>sentinel</td><td class='n'>1</td><td class='n'>1</td><td class='n'>1</td><td class='n'>0</td></tr><tr class='tot'><td>total</td><td class='n'>55</td><td class='n'>15</td><td class='n'>70</td><td class='n'>4</td></tr></tbody>
+  </table>
+
+  <div class="meter">
+    <div class="row"><div class="lab">Artifacts exist on disk</div>
+      <div class="track"><i style="width:100%;background:var(--green)"></i></div>
+      <div class="val">70 / 70</div></div>
+    <div class="row"><div class="lab">Byte count matches record</div>
+      <div class="track"><i style="width:50%;background:var(--blue)"></i></div>
+      <div class="val">35 / 70</div></div>
+    <div class="row"><div class="lab">Entries carrying sha256</div>
+      <div class="track"><i style="width:0%;background:var(--red)"></i></div>
+      <div class="val">0 / 70</div></div>
+  </div>
+  <p class="h2note">34 files are now <b>larger</b> than recorded — written to after the run closed,
+  which is drift, not loss. One file shrank (1468 → 1447 bytes) and the log alone does not explain it.
+  2 entries record a self-prefixed path and resolve only after correcting it.</p>
+
+  <h2>Assumptions and caveats</h2>
+  <ol class="caveats">
+    <li><b>The bus window is empty, not quiet.</b> 0 events in 24 h. Every per-room bus figure
+      above is lifetime (2026-10-08T10:57:13Z → 2026-11-24T20:40:50Z). Reporting it as "this week" would be false.</li>
+    <li><b>Envelope ids repeat across rows by design.</b> 207 rows carry 86 distinct envelope ids; every
+      ack, claim, decline and ledger row references an existing post. Counting rows as envelopes inflates totals by 121.</li>
+    <li><b>Answer rule.</b> An envelope is answered if its id appears in an ack, a decline, or as a later post's
+      reply_to. Ack-row room is the room doing the acking, so a same-room join undercounts.</li>
+    <li><b>Checks run against the filesystem, not against other log lines.</b> Ledger paths were tested on disk;
+      contents were confirmed by hashing the envelope-correct path.</li>
+    <li><b>Live byte counts are as-of-write.</b> 34 grew afterwards. Only existence and count are
+      proven; content equality is not, because no entry carries a hash.</li>
+    <li><b>No rotation loss in the window.</b> The window opens 2026-12-02T17:30:00, inside the current file's
+      range, so the rotated log cannot hide runs from this measurement.</li>
+    <li><b>The room trees took no writes in the window.</b> 0 files under fleet/rooms/** and
+      0 payload files under the five dropbox/ dirs carry an in-window mtime. Real output this
+      cycle is in agent workspaces. Per-room counts come from the log, never from these directories.</li>
+    <li><b>One correction made during measurement.</b> A first pass scored two chief artifacts as missing because
+      chief records a self-prefixed path. They exist; the figures above are post-correction.</li>
+  </ol>
+
+  <h2>Three things that most need the Commander</h2>
+  <div class="asks">
+    <div class="ask">
+      <div class="num">1</div>
+      <div>
+        <h3>Decide what "fleet activity" means — the bus cannot answer it anymore.</h3>
+        <p>Nothing logged for 8.9 days (measured against the wall clock, not the pinned window), and the last transaction is half-finished:
+        seven receipts unacked, seven ledger rows misdirected. Either restart the bus and re-drive those seven
+        envelopes, or retire it and make runs.jsonl the single activity plane. Keeping both means two histories
+        that contradict each other on the same day.</p>
+      </div>
+    </div>
+    <div class="ask">
+      <div class="num">2</div>
+      <div>
+        <h3>Fix the ledger writer before it records another row.</h3>
+        <p>It is off by four hex characters in the envelope suffix on 13 of 13 rows, newest
+        included. Content and hashes are intact, so this is cheap now — but every new row is another receipt that
+        cannot be resolved to a file, which is exactly the condition quest q:27 is waiting to close.</p>
+      </div>
+    </div>
+    <div class="ask">
+      <div class="num">3</div>
+      <div>
+        <h3>Require a hash on every delivered artifact.</h3>
+        <p>0 of 70 entries on the live plane carry a sha256 and
+        34 byte counts are already stale. As it stands nobody — me included — can prove a
+        delivered file is the file that was produced. One manifest field makes every future run auditable instead
+        of merely existence-checked.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <b>Method:</b> compute_20261203.py over /home/hermes/fleet/index.jsonl (207 lines),
+    /home/hermes/fleet/rooms/*/workspace/artifacts, and
+    /home/hermes/.local/share/StarNet/workspaces/runs.jsonl (307 records) → facts_20261203.json.
+    <br><b>Files:</b> fleet-measurement-20261203.md · fleet-measurement-20261203.html · compute_20261203.py · facts_20261203.json
+    <br><b>Analyst</b> · measured 2026-12-03 17:30 UTC · standalone offline page, no external resources
+  </footer>
+
+</div>
+</body>
+</html>
