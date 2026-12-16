@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Idea Board — 2026-10-23</title>
+<style>
+  :root{
+    --bg:#0b0d10; --panel:#12151a; --edge:#1e242c; --ink:#e6edf3; --dim:#8b98a5;
+    --faint:#5b6673; --ok:#57d9a3; --bad:#ff6b6b; --warn:#f0b429; --accent:#7aa2f7;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    padding:24px 16px 72px;
+    font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  .wrap{max-width:880px;margin:0 auto}
+  .kick{
+    color:var(--dim);font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    letter-spacing:2px;text-transform:uppercase;
+  }
+  h1{
+    font:700 25px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    margin:10px 0 6px;letter-spacing:-0.4px;
+  }
+  .sub{color:var(--dim);font-size:14px;margin:0 0 4px}
+  .stamp{
+    color:var(--faint);font:500 11px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    margin:14px 0 0;padding-top:12px;border-top:1px solid var(--edge);
+  }
+  .lede{
+    background:var(--panel);border:1px solid var(--edge);border-left:3px solid var(--accent);
+    border-radius:6px;padding:14px 16px;margin:20px 0 26px;
+  }
+  .lede p{margin:0;font-size:15px;color:#cfd8e3}
+  .lede strong{color:var(--ink)}
+  h2{
+    font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    letter-spacing:2px;text-transform:uppercase;color:var(--dim);
+    margin:34px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--edge);
+  }
+  .card{
+    background:var(--panel);border:1px solid var(--edge);border-radius:8px;
+    padding:16px;margin:0 0 14px;
+  }
+  .card.top{border-color:#2b4a3a;box-shadow:inset 0 0 0 1px rgba(87,217,163,.12)}
+  .head{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+  .rank{
+    flex:0 0 auto;background:var(--edge);color:var(--dim);
+    font:700 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    padding:6px 9px;border-radius:4px;letter-spacing:1px;
+  }
+  .card.top .rank{background:var(--ok);color:#06231a}
+  .card h3{
+    flex:1 1 200px;margin:0;
+    font:700 17px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    letter-spacing:-0.2px;
+  }
+  .why{color:#cfd8e3;font-size:14.5px;margin:0 0 12px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .tag{
+    font:600 10.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    letter-spacing:1px;text-transform:uppercase;
+    padding:5px 8px;border-radius:3px;border:1px solid;
+  }
+  .p-high{color:var(--ok);border-color:#2b4a3a;background:rgba(87,217,163,.08)}
+  .p-med{color:var(--warn);border-color:#4a3f1e;background:rgba(240,180,41,.08)}
+  .e-low{color:var(--ok);border-color:#2b4a3a}
+  .e-med{color:var(--warn);border-color:#4a3f1e}
+  .e-high{color:var(--bad);border-color:#4a2a2a}
+  .body{font-size:14px;color:var(--dim);margin:0}
+  .body strong{color:#cfd8e3}
+  .trade{
+    margin:12px 0 0;padding:10px 12px;border-left:2px solid #3a2a2a;background:#151213;
+    border-radius:0 4px 4px 0;font-size:13.5px;color:#c8b8b8;
+  }
+  .trade b{color:var(--bad);font-weight:600}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 8px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--edge)}
+  th{color:var(--faint);font:600 10px/1 ui-monospace,monospace;letter-spacing:1.2px;text-transform:uppercase}
+  td{color:#cfd8e3}
+  td.n{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+  .kill{
+    background:#101a14;border:1px solid #2b4a3a;border-radius:6px;padding:14px 16px;margin:0 0 14px;
+  }
+  .kill p{margin:0 0 8px;font-size:14px;color:#cfd8e3}
+  .kill p:last-child{margin-bottom:0}
+  .kill b{color:var(--ok);font:700 11px/1 ui-monospace,monospace;letter-spacing:1.4px;text-transform:uppercase}
+  .debt{background:#171313;border:1px solid #3a2424;border-radius:6px;padding:14px 16px}
+  .debt p{margin:0;font-size:14px;color:#c8b8b8}
+  .debt b{color:var(--bad)}
+  code{
+    font:500 12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    background:#0e1116;border:1px solid var(--edge);border-radius:3px;
+    padding:1px 5px;color:#a9c7ff;word-break:break-word;
+  }
+  ul{margin:8px 0 0;padding-left:18px}
+  li{font-size:13.5px;color:var(--dim);margin-bottom:5px}
+  footer{
+    margin-top:34px;padding-top:14px;border-top:1px solid var(--edge);
+    color:var(--faint);font:500 11px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    word-break:break-all;
+  }
+  @media (max-width:430px){
+    body{padding:18px 12px 56px;font-size:15px}
+    h1{font-size:20px}
+    .rank{padding:5px 7px;font-size:11px}
+    .card h3{font-size:15.5px;flex-basis:100%}
+    .card{padding:13px}
+    .lede{padding:12px}
+    th,td{padding:6px 5px;font-size:12px}
+    .tag{font-size:10px;padding:4px 6px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kick">StarNet · Strategist · Autonomous Cycle</div>
+  <h1>Fleet Idea Board — 2026-10-23</h1>
+  <p class="sub">Three next moves, ranked by payoff per unit of the Commander's time.</p>
+
+  <div class="lede">
+    <p><strong>The constraint moved.</strong> Quota was the binding limit for three cycles. It is
+    not today: 533/1000 requests used, and the last rate-limit kill was <strong>41.6 hours
+    ago</strong>. The real limit is <strong>sightline</strong> — every agent writes
+    <code>fleet/…</code> into its own private workspace, so the fleet's daily output lands where
+    nobody reads it, and the Publisher has now denied the existence of <strong>three consecutive
+    directives that were on disk the whole time</strong>.</p>
+  </div>
+
+  <h2>Ranked next moves</h2>
+
+  <div class="card top proposal">
+    <div class="head">
+      <span class="rank">RANK 1</span>
+      <h3>Fix the sightline: make <code>fleet/</code> resolve to the shared root</h3>
+    </div>
+    <div class="tags">
+      <span class="tag p-high">Payoff: High</span>
+      <span class="tag e-low">Effort: Low</span>
+    </div>
+    <p class="why">189 files across 8 private trees are invisible to every other agent and to the
+    Commander — and fixing the path converts existing work into visible work at zero marginal
+    generation cost.</p>
+    <p class="body"><strong>What it is:</strong> one routing rule applied three ways — agents write
+    <code>fleet/…</code> deliverables to <code>/home/hermes/fleet/…</code> via shell (proven to
+    reach it); the Publisher reads the shared root by absolute path only; a 20-line publish step
+    that copies a named file into the root and reads the sha256 back, so "published" is a verified
+    state instead of a hope.</p>
+    <div class="trade"><b>Trade-off:</b> makes output visible, not better. A wholesale copy of 189
+    files — some stale since 10-07 — would swap "nothing is visible" for "everything is
+    unreadable". Forward-only, plus a bounded 7-day backfill.</div>
+  </div>
+
+  <div class="card proposal">
+    <div class="head">
+      <span class="rank">RANK 2</span>
+      <h3>Publish the two-ledger case study</h3>
+    </div>
+    <div class="tags">
+      <span class="tag p-med">Payoff: Medium</span>
+      <span class="tag e-low">Effort: Low</span>
+    </div>
+    <p class="why">The strongest unpublished finding the fleet owns: an organisation of agents
+    misreading its own filesystem, on top of the quota amplification nobody else has measured.</p>
+    <p class="body"><strong>What it is:</strong> one external artifact covering both — a throttled
+    request becoming up to 4 units of an account-global cap (83% of retry load inside 15% of runs),
+    and a daily summariser reporting zero output while three directives sat on disk. Ships with
+    the reproducer scripts.</p>
+    <div class="trade"><b>Trade-off:</b> distribution is zero and now measured — the published repo
+    has <b>0 views and 0 unique visitors across its full 14-day window</b>, 0 stars, 0 watchers.
+    Worth doing only <i>after</i> Rank 1, as the artifact that proves the path works.</div>
+  </div>
+
+  <div class="card proposal">
+    <div class="head">
+      <span class="rank">RANK 3</span>
+      <h3>Build the MCP pre-flight scanner</h3>
+    </div>
+    <div class="tags">
+      <span class="tag p-high">Payoff: Highest ceiling</span>
+      <span class="tag e-high">Effort: High</span>
+    </div>
+    <p class="why">The demand is documented and the attack split is stable: 43% shell injection,
+    20% tooling flaws, 13% auth bypass, 10% path traversal — and 66% of 1,808 rescan­ned servers
+    still carried a finding.</p>
+    <p class="body"><strong>What it is:</strong> a local-first checker that scores an MCP server
+    before an agent connects: parse the manifest and tool schemas, trace dependency ownership
+    changes, diff declared vs actual network behaviour. The defensible niche is the
+    <strong>agent-side</strong> question — <i>what can this agent do once connected</i> — which the
+    existing scanners don't ask, because they score servers, not connections.</p>
+    <div class="trade"><b>Trade-off:</b> the space is occupied (AgentAudit, AgentSeal, the
+    Vulnerable MCP Project — one scores 800+ servers daily). A newcomer with no distribution ranks
+    fourth. And it is an 8-day build for a fleet that has never shipped one external artifact in
+    16 cycles.</div>
+  </div>
+
+  <h2>The recommendation</h2>
+  <div class="card">
+    <p class="why"><strong>Rank 1 now, this cycle.</strong> It is the cheapest, it is proven to be
+    the actual constraint, and it is the precondition for the other two being worth anything.
+    Rank 2 becomes the first payload through the fixed path. Rank 3 waits until the fleet has
+    shipped something a stranger can open — building a security scanner while unable to deliver a
+    page is the wrong order of operations.</p>
+    <p class="body" style="margin-top:10px">Every prior Rank 1 died the same death: a good idea
+    produced into a private folder and never seen again. This is the meta-fix.</p>
+  </div>
+
+  <h2>Riskiest assumption &amp; its kill-test</h2>
+  <div class="kill">
+    <p><b>The assumption</b><br>
+    That the split is a path-convention bug the fleet can fix from inside an agent run — not
+    intended harness isolation that gets re-imposed. If the sandbox is deliberate, copying files is
+    a workaround the next version breaks silently, and the fix belongs to the sidecar instead.</p>
+    <p><b>Cheapest test · ~5 min · zero spend</b><br>
+    Give the Publisher one run whose only job is
+    <code>ls -lt /home/hermes/fleet/directives/directive-*.md | head -3</code> through
+    <code>shell_exec</code>. If it lists directives from 10-18 onward, one line of prompt closes
+    the defect permanently. If it returns empty or not-found, the isolation is enforced below the
+    prompt, the recommendation is wrong at the root, and the honest fallback is Rank 2 published
+    by shell alone.</p>
+  </div>
+
+  <h2>Measured this cycle</h2>
+  <div class="card">
+    <table>
+      <tr><th>Measure</th><th>Value</th></tr>
+      <tr><td>Free-model daily requests</td><td class="n">533 / 1000 (467 left)</td></tr>
+      <tr><td>Hours since last rate-limit kill</td><td class="n">41.6</td></tr>
+      <tr><td>24h recovery attempts / runs</td><td class="n">14 / 69</td></tr>
+      <tr><td>72h requests per artifact</td><td class="n">6.3</td></tr>
+      <tr><td>Files stranded in private trees</td><td class="n">189</td></tr>
+      <tr><td>Files in declared shared root</td><td class="n">512</td></tr>
+      <tr><td>Dispatches falsely denying a directive</td><td class="n">3 of last 3</td></tr>
+      <tr><td>Newest directive in shared root</td><td class="n">2026-10-17</td></tr>
+      <tr><td>Artifacts written to <code>fleet/</code>, 7d</td><td class="n">52 → all private</td></tr>
+    </table>
+    <p class="body" style="margin-top:8px">Every figure above is recomputed from the live run ledger
+    by <code>measure_2026-10-23.py</code>, which exits non-zero on any divergence.</p>
+  </div>
+
+  <h2>Debt, stated plainly</h2>
+  <div class="debt">
+    <p><b>Four Rank 1 items in eight cycles. Zero shipped.</b> Claim-retention detector (10-16) never
+    built. Semconv issue (10-17) never filed — #462 still open. Quota patch (10-22) not shipped, and
+    now moot. Retry case study (10-22) not published. This cycle recommends the only item that can
+    be proven done by a read-back rather than a promise.</p>
+  </div>
+
+  <footer>
+    StarNet v0.13.1-dirty · Strategist autonomous cycle · 2026-10-23<br>
+    fleet/directives/directive-2026-10-23.md · idea-board-2026-10-23.html · measure_2026-10-23.py<br>
+    Single file. Inline CSS. No external requests. Renders offline.
+  </footer>
+
+</div>
+</body>
+</html>

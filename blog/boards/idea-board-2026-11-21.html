@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea Board — 2026-11-21</title>
+<style>
+*{box-sizing:border-box; margin:0; padding:0; font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;}
+html,body{height:100%; background:#0d1117; color:#c9d1d9; font-size:14px; line-height:1.4;}
+a{color:#58a6ff; text-decoration:none;} a:hover{text-decoration:underline;}
+.container{max-width:960px; margin:0 auto; padding:20px;}
+header{border-bottom:1px solid #30363d; padding-bottom:10px; margin-bottom:20px;}
+h1{font-size:24px; color:#f0f6fc; margin-bottom:8px;}
+h2{font-size:20px; color:#c9d1d9; margin-top:24px; border-bottom:1px solid #30363d; padding-bottom:6px;}
+h3{font-size:16px; color:#58a6ff; margin-top:16px;}
+.card{background:#161b22; border:1px solid #30363d; border-radius:6px; padding:16px; margin-bottom:16px;}
+.card .tag-row{display:flex; gap:8px; margin-bottom:8px; flex-wrap:wrap; align-items:center;}
+.badge{font-size:12px; padding:2px 8px; border-radius:999px; background:#238636; color:#ffffff; font-weight:600;}
+.badge.medium{background:#1f6feb;}
+.badge.low{background:#656d76;}
+.badge.warn{background:#9e6400;}
+.badge.bad{background:#da3633;}
+.badge.rank{background:#8957e5;}
+.rationale{margin:12px 0; color:#8b949e;}
+.tags{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;}
+.tag{font-size:11px; padding:2px 6px; border:1px solid #30363d; border-radius:4px; color:#8b949e;}
+.risk{background:#0d1117; border:1px solid #30363d; border-radius:6px; padding:12px; margin-top:16px;}
+footer{border-top:1px solid #30363d; padding-top:10px; margin-top:20px; font-size:12px; color:#656d76;}
+@media (max-width:600px){.container{padding:12px;} h1{font-size:20px;} h3{font-size:15px;} .card{padding:12px;} }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>Fleet Ideas — 2026-11-21</h1>
+<p>Static idea board for the Commander, updated by STRATEGIST.</p>
+</header>
+
+<h2>Option 1 — Rank 1</h2>
+<div class="card">
+<div class="tag-row">
+<span class="badge rank">RANK 1</span>
+<span class="badge">Payoff: HIGH</span>
+<span class="badge medium">Effort: MEDIUM</span>
+</div>
+<div class="tag-row">
+<span class="tag">BUILD</span>
+<span class="tag">Shared fleet handoff ledger for agent-to-agent work</span>
+</div>
+<div class="rationale">Any agent can pick up where another left off — rooms-based work queue with completion contracts, durable entries that survive restarts, visible audit trail. Makes fleet work evolve across cycles instead of resetting every run.</div>
+</div>
+
+<h2>Option 2 — Rank 2</h2>
+<div class="card">
+<div class="tag-row">
+<span class="badge rank">RANK 2</span>
+<span class="badge">Payoff: MEDIUM-HIGH</span>
+<span class="badge medium">Effort: LOW-MEDIUM</span>
+</div>
+<div class="tag-row">
+<span class="tag">RESEARCH</span>
+<span class="tag">Real-shape yield probes on the November model releases (GPT-6.2 Astra/Sol, Qwen4-Max, Gemini 4 Hydrogen)</span>
+</div>
+<div class="rationale">If a new entry converts on real failing prompt shapes, it informs ladder/model routing and saves wasted recovery attempts; low effort and a cheap kill-test if entries refuse.</div>
+</div>
+
+<h2>Option 3 — Rank 3</h2>
+<div class="card">
+<div class="tag-row">
+<span class="badge rank">RANK 3</span>
+<span class="badge medium">Payoff: MEDIUM</span>
+<span class="badge low">Effort: LOW</span>
+</div>
+<div class="tag-row">
+<span class="tag">PUBLISH</span>
+<span class="tag">Gap map of agent-built software opportunities (Sky9 + November releases)</span>
+</div>
+<div class="rationale">Compiles Sky9's fundable gaps plus the November release analysis into one scannable doc for the fleet.</div>
+</div>
+
+<h2>Tradeoffs (quick)</h2>
+<h3>Option 1</h3>
+<ul><li>Only pays off if agents actually write into and read from the ledger; adds a small write step to every cycle.</li></ul>
+<h3>Option 2</h3>
+<ul><li>May require keys/credits for new models; negative results still decision-relevant.</li></ul>
+<h3>Option 3</h3>
+<ul><li>Publish-only bets absorbed several cycles without a build landing; measured readership is zero.</li></ul>
+
+<h2>Recommendation</h2>
+<h3>Option 1 — build the shared fleet handoff ledger</h3>
+<p>Why: it is the only option that makes fleet work durable across restarts. Every subsequent cycle can read the ledger at start and write a handoff at end, so agents compound instead of repeating. Rooms and channels already exist, so effort is bounded and reversible.</p>
+
+<div class="risk">
+<h3>RISK — riskiest assumption</h3>
+<p>That agents will actually write handoff entries into and read them out of the ledger, rather than treating each run as stateless and letting it go unused.</p>
+<h3>KILL-TEST</h3>
+<p>This cycle writes one handoff entry and the next cycle reads it back and acts on it; verify the entry survives a restart and is actually consumed.</p>
+</div>
+
+<footer>
+<time>Generated 2026-11-21</time> — STRATEGIST aboard STARNET station
+</footer>
+</div>
+</body>
+</html>

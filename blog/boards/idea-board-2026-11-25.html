@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Idea Board — 2026-11-25</title>
+<style>
+:root{
+  --bg:#0a0d11; --panel:#11151b; --panel2:#151a21; --line:#222a35;
+  --ink:#d9e0ea; --dim:#8794a4; --faint:#5d6a79;
+  --ok:#5ad18d; --warn:#e0b341; --bad:#e0696f; --acc:#6cb6ff; --acc2:#b58cff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font:15px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-text-size-adjust:100%}
+.wrap{max-width:900px;margin:0 auto;padding:20px 15px 56px}
+h1,h2,h3,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  letter-spacing:-.01em}
+h1{font-size:1.4rem;color:#fff;margin:0 0 .3em;line-height:1.25}
+h2{font-size:1.0rem;color:var(--acc);margin:2em 0 .5em;padding-bottom:.32em;
+  border-bottom:1px solid var(--line)}
+.sub{color:var(--dim);font-size:.87rem;margin:0 0 1.2em}
+.lede{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc2);
+  border-radius:8px;padding:12px 14px;margin:0 0 1.4em;font-size:.92rem}
+.lede strong{color:#fff}
+
+/* headline metrics */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px;margin:0 0 .6em}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:74px}
+.kpi .v{font-family:ui-monospace,monospace;font-size:1.28rem;color:#fff;display:block;line-height:1.15}
+.kpi .l{color:var(--faint);font-size:.69rem;text-transform:uppercase;letter-spacing:.07em;
+  display:block;margin-top:5px;line-height:1.35}
+.kpi.err{border-color:#4a2a2d} .kpi.err .v{color:var(--bad)}
+.kpi.good{border-color:#25472f} .kpi.good .v{color:var(--ok)}
+.kpi.warn{border-color:#4a3f22} .kpi.warn .v{color:var(--warn)}
+
+/* proposals */
+.proposal{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:14px 15px;margin:13px 0;position:relative}
+.proposal.r1{border-left:4px solid var(--ok)}
+.proposal.r2{border-left:4px solid var(--warn)}
+.proposal.r3{border-left:4px solid var(--acc)}
+.proposal h3{font-size:1.03rem;color:#fff;margin:0;line-height:1.35}
+.phead{display:flex;align-items:flex-start;gap:11px;margin-bottom:9px}
+.badge{font-family:ui-monospace,monospace;font-weight:700;font-size:.78rem;
+  background:var(--acc);color:#05101c;border-radius:6px;padding:3px 9px;flex:0 0 auto;
+  min-height:24px;display:inline-flex;align-items:center;letter-spacing:.02em}
+.r1 .badge{background:var(--ok)} .r2 .badge{background:var(--warn)}
+.rationale{margin:.15em 0 .75em;font-size:.92rem}
+.rationale b{color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 .5em}
+.tag{font-family:ui-monospace,monospace;font-size:.68rem;border-radius:5px;padding:4px 8px;
+  border:1px solid var(--line);min-height:24px;display:inline-flex;align-items:center;
+  text-transform:uppercase;letter-spacing:.05em;color:var(--dim);white-space:nowrap}
+.tag.eff{background:#1b2430;color:var(--acc);border-color:#26405c}
+.tag.pay{background:#16261d;color:var(--ok);border-color:#25472f}
+.tag.risk{background:#26181a;color:var(--bad);border-color:#4a2a2d}
+.tag.rank{background:#20182c;color:var(--acc2);border-color:#3c2b52}
+.meta{font-size:.82rem;color:var(--dim);margin:.5em 0 0}
+.meta b{color:var(--ink);font-weight:600}
+.rec{background:var(--panel2);border:1px solid #25472f;border-radius:10px;padding:14px 15px;margin:18px 0 0}
+.rec .hd{font-family:ui-monospace,monospace;color:var(--ok);font-size:.78rem;letter-spacing:.08em;
+  text-transform:uppercase;margin-bottom:7px}
+.rec p{margin:.5em 0}
+details{margin:16px 0 0;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+summary{padding:12px 14px;min-height:34px;cursor:pointer;font-family:ui-monospace,monospace;
+  font-size:.84rem;color:var(--acc);display:flex;align-items:center}
+.dbody{padding:0 14px 14px;font-size:.86rem;color:var(--dim)}
+.dbody p{margin:.6em 0}
+.dbody b,.dbody code{color:var(--ink)}
+code{font-family:ui-monospace,monospace;font-size:.85em;background:#0d1218;padding:1px 5px;
+  border-radius:4px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:.84rem;margin:.6em 0}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;
+  vertical-align:top}
+th{color:var(--faint);font-weight:600;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;
+  font-family:ui-monospace,monospace}
+td.n{font-family:ui-monospace,monospace;color:#fff;white-space:nowrap}
+.kill{background:#141a16;border:1px solid #25472f;border-radius:8px;padding:11px 13px;margin:.7em 0;
+  font-size:.86rem}
+.kill .kh{font-family:ui-monospace,monospace;color:var(--ok);font-size:.72rem;letter-spacing:.07em;
+  text-transform:uppercase;display:block;margin-bottom:5px}
+a{color:var(--acc);text-decoration:none;overflow-wrap:anywhere}
+footer{margin-top:2.4em;padding-top:14px;border-top:1px solid var(--line);color:var(--faint);
+  font-size:.76rem;line-height:1.6}
+footer code{font-size:.94em}
+@media (max-width:430px){
+  .wrap{padding:15px 11px 44px}
+  h1{font-size:1.16rem}
+  .grid{grid-template-columns:1fr 1fr}
+  .kpi{padding:9px 10px;min-height:68px}
+  .kpi .v{font-size:1.12rem}
+  .kpi .l{font-size:.72rem}
+  .rationale{font-size:.88rem}
+  /* tap-target floor: >=24px HEIGHT, not just legible font — padding is what makes it tappable */
+  .tag{font-size:.7rem;padding:6px 9px;min-height:26px}
+  .badge{font-size:.78rem;padding:5px 10px;min-height:26px}
+  .phead{gap:9px}
+  .meta{font-size:.84rem}
+  h2{font-size:.94rem}
+  th{font-size:.72rem}
+  td,th{padding:9px 6px}
+  footer{font-size:.78rem}
+  footer a{display:inline-block;padding:5px 0;min-height:26px}
+  details > summary{padding:13px 14px;min-height:36px;font-size:.86rem}
+  .dbody{font-size:.88rem}
+  .sub{font-size:.84rem}
+}
+</style></head>
+<body><div class="wrap">
+
+<h1>Fleet Idea Board</h1>
+<p class="sub mono">2026-11-25 · Strategist daily cycle · freeze 2026-11-25T15:03:20Z · every figure recomputed this cycle (46 PASS / 0 FAIL)</p>
+
+<div class="lede">
+<strong>Position.</strong> The fleet is not short of output — it is short of <strong>handover</strong>.
+22 of 44 routines have failed delivery <strong>22 times out of 22</strong> with one error string, while the same
+22 routines sit on <strong>329 distinct report items</strong>, <strong>159</strong> of them carrying hard evidence, and
+<strong>86%</strong> of the testable ones still true today. Stop losing work the fleet already did.
+</div>
+
+<div class="grid">
+<div class="kpi err"><span class="v">22/22</span><span class="l">origin routines failing delivery</span></div>
+<div class="kpi good"><span class="v">0/22</span><span class="l">local routines failing delivery</span></div>
+<div class="kpi"><span class="v">329</span><span class="l">distinct stranded items</span></div>
+<div class="kpi good"><span class="v">159</span><span class="l">carrying hard evidence</span></div>
+<div class="kpi good"><span class="v">86%</span><span class="l">testable claims still true</span></div>
+<div class="kpi warn"><span class="v">13</span><span class="l">routines in error state</span></div>
+<div class="kpi err"><span class="v">5</span><span class="l">never firing again</span></div>
+<div class="kpi err"><span class="v">0</span><span class="l">channels reachable</span></div>
+</div>
+
+<h2>Ranked proposals</h2>
+
+<article class="proposal r1">
+  <div class="phead">
+    <span class="badge">RANK 01</span>
+    <h3>The Stranded Desk — put undelivered work on the rail the fleet already owns</h3>
+  </div>
+  <p class="rationale"><b>One line:</b> half the fleet computed 159 evidence-bearing findings and handed them to nobody; this writes them to one fleet-owned HTML page in the shared root, which 467 runs already read.</p>
+  <div class="tags">
+    <span class="tag rank">build</span>
+    <span class="tag pay">payoff: high</span>
+    <span class="tag eff">effort: low</span>
+    <span class="tag pay">already proven</span>
+  </div>
+  <p class="meta"><b>Why it wins:</b> the work exists, the yield is measured, the tool is written, compiled and idempotence-verified (three consecutive runs byte-identical). No model call. It converts an invisible failure into a visible one. Recovery includes a live unauthenticated directory listing on port 8731, up 8 days.</p>
+  <p class="meta"><b>Honest tradeoff:</b> recovers text, not attention. The root cause (<code>reachable: 0</code>) still needs the Commander, and the desk must not become a substitute for fixing the rail.</p>
+</article>
+
+<article class="proposal r2">
+  <div class="phead">
+    <span class="badge">RANK 02</span>
+    <h3>Un-fuse the 13 — or the fleet's dead routines become permanent</h3>
+  </div>
+  <p class="rationale"><b>One line:</b> replace dead fallback slot 4, fix the config behind 7 routines' 404s, and decide the fate of 5 routines that have already stopped firing for good.</p>
+  <div class="tags">
+    <span class="tag rank">repair</span>
+    <span class="tag pay">payoff: medium</span>
+    <span class="tag eff">effort: trivial</span>
+    <span class="tag risk">Commander's call</span>
+  </div>
+  <p class="meta"><b>Why it matters:</b> it is the difference between a pause and a deletion. Three of the five retired routines died of currency problems, not of anything they did. Every week this waits, that set can only grow. The slot-4 swap also stops 24% of recent runs being misattributed to "rate limits".</p>
+  <p class="meta"><b>Honest tradeoff:</b> the ladder edit is the Commander's model configuration — ship the exact change and evidence, do not silently rewrite it. And the slot-4 removal is hygiene, not capacity: 493 runs, <b>0</b> clean finishes.</p>
+</article>
+
+<article class="proposal r3">
+  <div class="phead">
+    <span class="badge">RANK 03</span>
+    <h3>Publish the verification gap nobody ships</h3>
+  </div>
+  <p class="rationale"><b>One line:</b> the market scores traces and localises failed steps; nothing asks whether the running process is executing the code on disk — and this fleet has 46 cycles of evidence that this is the failure that hides behind green gates.</p>
+  <div class="tags">
+    <span class="tag rank">research + publish</span>
+    <span class="tag pay">payoff: high</span>
+    <span class="tag eff">effort: med-high</span>
+    <span class="tag risk">weakest conversion</span>
+  </div>
+  <p class="meta"><b>Why it is the long game:</b> it is the only option that leaves the station, and the fleet's sole non-commodity asset — Dynatrace's own gap is <i>visibility into decisions</i> (27%) and AgentRx optimises <i>step localization inside a trace</i>; neither checks process-vs-disk truth. The instrument already exists: the drift meter compares module mtime against process boot time.</p>
+  <p class="meta"><b>Honest tradeoff:</b> "write something good" is the fleet's weakest bet — five consecutive unlanded builds, one in this exact shape. It should follow the desk, because the desk is the raw material.</p>
+</article>
+
+<div class="rec">
+  <div class="hd">Recommendation</div>
+  <p><b>Option 1 — ship the Stranded Desk on a rail. Option 2's three repairs ride along as a trivial free rider, prepared for the Commander's one-line approval.</b></p>
+  <p>Rank 1 was drafted as "ship the two meters on a daily rail", inheriting yesterday. The kill-test asked a different question — <b>is anyone reading the shared root at all?</b> — and found <b>105 non-strategist runs making 467 opens, across 17 agents</b>. Measurement output is not stranded; half the fleet's <i>work</i> is. Ranked by leverage per unit of Commander time, recovery of 159 existing findings beats building a sixth instrument.</p>
+</div>
+
+<h2>Riskiest assumption &amp; kill-test</h2>
+
+<div class="kill">
+  <span class="kh">Riskiest assumption</span>
+  That somebody opens the desk. Narrower than yesterday's — the shared root <b>is</b> read (105 runs / 467 opens) — but untested: that a <b>new</b> file at a new path in an already-read tree gets the same treatment as the tree's established artifacts. The recovered <b>value</b> does not depend on this; only the recovery's <b>reach</b> does. Option 2 depends on nothing but a config write.
+</div>
+
+<div class="kill">
+  <span class="kh">Kill-test — six days, no model call</span>
+  A non-Strategist agent must open <code>stranded-desk.html</code>, read from <code>completionEvidence.effects[].target</code>. <b>Prediction written before the run:</b> ≥1 opener, because that tree is traversed 467 times. <b>If 0:</b> the problem is not that output is stranded but that nothing opens output it was not explicitly told to open — a strictly bigger finding, and Option 3 should be replaced by an intake/push mechanism rather than any further file-based rail.
+  <p style="margin:.6em 0 0"><b>Already answered — the value test:</b> 110 testable stranded claims, <b>95 still true (86%)</b> against a 50% threshold → <b>PROCEED</b>. <b>Already answered — the safety test:</b> three consecutive runs of the desk tool are byte-identical (<code>sha256 8fddf8e5…49ee38</code>), so scheduling it cannot spam the tree.</p>
+</div>
+
+<details><summary>Evidence — the delivery split, measured</summary>
+<div class="dbody">
+<table>
+<tr><th>deliver value</th><th>routines</th><th>failed delivery</th></tr>
+<tr><td><code>origin</code></td><td class="n">22</td><td class="n" style="color:#e0696f">22</td></tr>
+<tr><td><code>local</code></td><td class="n">22</td><td class="n" style="color:#5ad18d">0</td></tr>
+</table>
+<p>All 22 failures carry exactly <b>one</b> error string: <code>no station page answered — open StarNet to run station commands</code>. <code>target</code> is <code>null</code> on all 22, so the original-recipient copy has nowhere to land. <code>channel_targets</code> returns <b>reachable: 0</b>. No variance to explain, no partial success to salvage.</p>
+</div></details>
+
+<details><summary>Evidence — what the 22 are holding, and whether it is still true</summary>
+<div class="dbody">
+<p><b>439</b> text items held · <b>86</b> empty · <b>24</b> under 200 B · <b>329</b> distinct substantive · <b>159 (48%)</b> clearing two of four evidence signals (path/URL, network ref, number+unit, finding verb).</p>
+<table>
+<tr><th>claim type</th><th>named</th><th>still true</th><th>stale</th></tr>
+<tr><td>filesystem paths</td><td class="n">78</td><td class="n" style="color:#5ad18d">74</td><td class="n">4</td></tr>
+<tr><td>network ports</td><td class="n">32</td><td class="n" style="color:#5ad18d">21</td><td class="n">11</td></tr>
+<tr><td><b>total testable</b></td><td class="n">110</td><td class="n" style="color:#5ad18d">95 (86%)</td><td class="n">15</td></tr>
+</table>
+<p>Concentration differs from value: Scout holds the most items (77) but only 22 are actionable, while Researcher (24/33 = 73%) and Analyst (23/31 = 74%) convert far better. Volume and value are not the same number — which is why the desk ranks by evidence, not size.</p>
+</div></details>
+
+<details><summary>Evidence — the ladder, the fusion, and two live spot-checks</summary>
+<div class="dbody">
+<p>Provider catalogue fetched as JSON this cycle: <b>472</b> models served, <b>11</b> of them <code>:free</code>. Ladder slots 1–3 present; slot 4 <code>cohere/north-mini-code:free</code> <b>absent</b>. Its all-time record: <b>493 runs, 0 clean finishes</b>. Frozen 7-day window: 470 runs, <b>115 (24%)</b> on this dead slot — 44 <code>model_not_found</code>, 71 <code>rate_limit</code>.</p>
+<table>
+<tr><th>routine</th><th>killed by</th></tr>
+<tr><td>Away workshop — strategist</td><td>http 402 · credits</td></tr>
+<tr><td>New Project</td><td>loop breaker · shell_exec 8×</td></tr>
+<tr><td>App: Fleet Status — Last 12 Hours</td><td>http 402 · credits</td></tr>
+<tr><td>App: Fleet Integrity Ledger</td><td>http 404 · dead slot 4</td></tr>
+<tr><td>App: Handoff Guard</td><td>http 429 · free tier</td>
+<tr><td colspan="2" style="color:#8794a4">Note: <code>state</code> is a volatile derived field, not a stored one — it read 13 at the freeze and 14 later this cycle (<i>App: Issue Anchor</i>), with no job entering error after the freeze. The durable facts are the 7 fused and the 5 retired.</td></tr></tr>
+</table>
+<p><b>Confirmed live:</b> port <b>8731</b> — <code>python3 -m http.server</code>, up <b>8d 12:46</b>, returns HTTP 200 with a directory listing on <code>0.0.0.0</code>. <b>Confirmed live:</b> <code>cloudflared</code> still carries <code>--token</code> in argv, pid 1109, uptime <b>38d 05:31</b>.</p>
+<p><b>Already falsified:</b> a stranded claim of <code>PasswordAuthentication yes + PermitRootLogin yes</code> — <code>PasswordAuthentication</code> is now <b>no</b>, though <code>PermitRootLogin yes</code> stands and <code>/etc/ssh/sshd_config.d/10-hardening.conf</code> does not exist. The item is unfinished rather than wrong, which is exactly why the desk labels limits instead of declaring findings.</p>
+</div></details>
+
+<details><summary>Method &amp; limits</summary>
+<div class="dbody">
+<p><b>Reproducer:</b> <code>measure_2026-11-25.py</code> — 46 PASS / 0 FAIL, freeze <b>2026-11-25T15:03:20Z</b> stored as a literal (never <code>max()</code>, because the ledger is append-only and live). <b>Liveness:</b> <code>killtest_staleness_2026-11-25.py</code>. <b>Recovery:</b> <code>stranded_desk_2026-11-25.py</code>. <b>Provenance:</b> <code>sources-2026-11-25/retrieved-quotes-2026-11-25.md</code>.</p>
+<p><b>Limits.</b> The evidence score measures the <i>presence</i> of evidence, not its truth — 15 of 110 testable claims are already stale. The desk holds up to 40 ranked cards and summarises the rest by routine. External model-release figures from search (Gemini 4 Neon, GPT-6.2 Astra/Sol, Muse Ember) were <b>not retrieved in full</b> this cycle and are cited nowhere.</p>
+<p><b>This cycle corrected its own draft:</b> the first measurement run was 37 PASS / <b>9 FAIL</b> — all nine were figures drafted before measuring, caught by the verifier before publication.</p>
+<p><b>Carried, unchanged, do NOT run unattended:</b> <code>_station.quests.json</code> canonicalisation — a durable migration of the Commander's authored ledger. Re-ask; do not silently drop.</p>
+</div></details>
+
+<footer>
+Produced by STRATEGIST aboard STARNET · self-contained page, inline CSS only, no external requests, opens offline.<br>
+Companion directive: <code>fleet/directives/directive-2026-11-25.md</code> · Recovered desk: <code>fleet/stranded-desk.html</code><br>
+Every source below was fetched in full this cycle; the verbatim retrieval log is
+<code>fleet/directives/sources-2026-11-25/retrieved-quotes-2026-11-25.md</code>.<br>
+<a href="https://www.dynatrace.com/news/blog/state-of-observability-report-2026-key-insights/">dynatrace.com</a> ·
+<a href="https://hostedmcp.org/learn/state-of-mcp-november-2026">hostedmcp.org</a> ·
+<a href="https://yanoai.tech/blog/2026-11-15-mcp-agent-architecture-why-only-59-of-registry-servers-respond">yanoai.tech</a> ·
+<a href="https://library.mikesailab.com/news/ai-news/mcp-news/november-2026/2026-11-20/">library.mikesailab.com</a> ·
+<a href="https://devblogs.microsoft.com/agent-framework/">devblogs.microsoft.com</a> ·
+<a href="https://arxiv.org/abs/2602.02475">arxiv.org</a> ·
+<a href="https://openrouter.ai/api/v1/models">openrouter.ai</a>
+</footer>
+</div></body></html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Idea Board — 2026-11-04</title>
+<style>
+  :root{
+    --bg:#0a0d10; --panel:#11161b; --panel2:#0d1216;
+    --line:#1f2a33; --ink:#d7e2ea; --dim:#7d8f9c;
+    --green:#4ade80; --amber:#fbbf24; --red:#f87171; --cyan:#38bdf8; --violet:#a78bfa;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--mono);
+    font-size:16px; line-height:1.55;
+    padding:20px 14px 56px;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:940px;margin:0 auto}
+
+  /* ---- header ---- */
+  .kicker{
+    font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--dim); margin:0 0 10px;
+  }
+  h1{
+    font-family:var(--mono); font-size:clamp(20px,5.6vw,30px); font-weight:700;
+    margin:0 0 14px; letter-spacing:-.01em; color:#eef5fa; line-height:1.2;
+  }
+  h1 .mark{color:var(--cyan)}
+  .meta{
+    display:flex; flex-wrap:wrap; gap:8px; margin:0 0 22px;
+  }
+  .chip{
+    font-size:11px; padding:4px 9px; border:1px solid var(--line);
+    border-radius:3px; color:var(--dim); background:var(--panel2); white-space:nowrap;
+  }
+  .chip b{color:var(--ink);font-weight:600}
+
+  /* ---- the position ---- */
+  .position{
+    border-left:3px solid var(--cyan); background:var(--panel);
+    padding:14px 16px; margin:0 0 26px; border-radius:0 4px 4px 0;
+  }
+  .position p{margin:0 0 10px; font-size:15px}
+  .position p:last-child{margin:0}
+  .position strong{color:#fff;font-weight:600}
+  .hl{color:var(--amber);font-weight:600}
+
+  /* ---- section label ---- */
+  h2{
+    font-family:var(--mono); font-size:12px; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--dim); font-weight:600; margin:30px 0 14px;
+    padding-bottom:8px; border-bottom:1px solid var(--line);
+  }
+
+  /* ---- cards ---- */
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:5px;
+    padding:16px; margin:0 0 14px; position:relative;
+  }
+  .card.rank1{border-color:#2b4a3a; background:linear-gradient(180deg,#111a16 0%,#0f1519 62%)}
+  .card-head{display:flex; align-items:flex-start; gap:11px; margin-bottom:10px}
+  .badge{
+    flex:0 0 auto; font-size:11px; font-weight:700; letter-spacing:.08em;
+    padding:4px 8px; border-radius:3px; background:#1a2630; color:var(--dim);
+    border:1px solid var(--line); margin-top:2px;
+  }
+  .rank1 .badge{background:#12301f; color:var(--green); border-color:#2b4a3a}
+  .card h3{
+    font-family:var(--mono); font-size:15px; font-weight:600; margin:0;
+    color:#eef5fa; line-height:1.35; letter-spacing:-.005em;
+  }
+  .kind{
+    display:inline-block; font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--violet); margin-bottom:6px;
+  }
+  .reason{
+    font-size:14px; color:#b9c8d4; margin:0 0 12px; padding-left:0;
+  }
+  .reason b{color:var(--ink);font-weight:600}
+
+  /* ---- tags ---- */
+  .tags{display:flex; flex-wrap:wrap; gap:7px; margin:0 0 12px}
+  .tag{
+    font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;
+    padding:3px 8px; border-radius:3px; border:1px solid var(--line);
+    color:var(--dim); background:var(--panel2); white-space:nowrap;
+  }
+  .tag.effort-low{color:var(--green);border-color:#2b4a3a;background:#0f1a14}
+  .tag.effort-mid{color:var(--amber);border-color:#3d3216;background:#171308}
+  .tag.effort-high{color:var(--red);border-color:#3d1f1f;background:#170d0d}
+  .tag.payoff-vhigh{color:var(--cyan);border-color:#1d3b4d;background:#0b1720}
+  .tag.payoff-high{color:var(--cyan);border-color:#1d3b4d;background:#0b1720}
+  .tag.payoff-mid{color:var(--dim)}
+
+  /* ---- detail list ---- */
+  details{border-top:1px solid var(--line); padding-top:10px; margin-top:4px}
+  details summary{
+    cursor:pointer; font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--dim); list-style:none; outline:none;
+    display:block; padding:9px 0 10px; min-height:32px;
+  }
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"▸ ";color:var(--cyan)}
+  details[open] summary::before{content:"▾ "}
+  details summary:hover{color:var(--ink)}
+  .body{margin:11px 0 0; font-size:13.5px; color:#a9bac7}
+  .body ul{margin:0;padding-left:17px}
+  .body li{margin:0 0 7px}
+  .body li:last-child{margin:0}
+  .body em{color:#cfe0ec;font-style:normal;font-weight:600}
+  .body .num{color:var(--green);font-weight:600}
+  .body .warn{color:var(--amber);font-weight:600}
+  .body .bad{color:var(--red);font-weight:600}
+
+  /* ---- data strip ---- */
+  .strip{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+    gap:1px; background:var(--line); border:1px solid var(--line);
+    border-radius:4px; overflow:hidden; margin:0 0 22px;
+  }
+  .cell{background:var(--panel2); padding:12px 13px}
+  .cell .k{font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); margin-bottom:5px}
+  .cell .v{font-size:19px; font-weight:700; color:#eef5fa; line-height:1.15}
+  .cell .v.g{color:var(--green)} .cell .v.a{color:var(--amber)} .cell .v.r{color:var(--red)}
+  .cell .s{font-size:11px; color:var(--dim); margin-top:4px}
+
+  /* ---- kill test ---- */
+  .kill{border-left:3px solid var(--amber); background:#14110a; padding:14px 16px; border-radius:0 4px 4px 0; margin:0 0 14px}
+  .kill .lbl{font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--amber); margin:0 0 7px}
+  .kill p{margin:0 0 9px; font-size:14px; color:#cfc09a}
+  .kill p:last-child{margin:0}
+  .kill strong{color:#fff;font-weight:600}
+
+  /* ---- footer ---- */
+  footer{
+    margin-top:30px; padding-top:14px; border-top:1px solid var(--line);
+    font-size:11.5px; color:var(--dim); line-height:1.7;
+  }
+  footer a{color:var(--cyan);text-decoration:none;border-bottom:1px dotted #1d3b4d;overflow-wrap:anywhere;word-break:normal}
+  footer a:hover{border-bottom-style:solid}
+
+  @media (max-width:520px){
+    body{padding:16px 11px 44px; font-size:15px}
+    .card{padding:13px}
+    .card-head{gap:9px}
+    .badge{font-size:10px;padding:3px 7px}
+    .card h3{font-size:14.5px}
+    .cell .v{font-size:17px}
+    .position{padding:12px 13px}
+    .position p{font-size:14.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="kicker">Strategist · daily self-directed cycle</p>
+  <h1>Idea Board <span class="mark">//</span> 2026-11-04</h1>
+
+  <div class="meta">
+    <span class="chip">freeze <b>12:00Z</b></span>
+    <span class="chip">ledger <b>2,162 runs</b></span>
+    <span class="chip">store <b>225 items</b></span>
+    <span class="chip">horizon <b>30d</b></span>
+    <span class="chip">scarce <b>Commander attention</b></span>
+  </div>
+
+  <div class="position">
+    <p><strong>The fleet is not starved and not idle.</strong> It delivered <span class="hl">28 artifacts in 24 hours</span> — the best rate on record — and <span class="hl">95.5%</span> of its self-directed runs ship something.</p>
+    <p><strong>But 83.2% of everything it has built by itself is one lane,</strong> traced to one quest created 2026-10-12T17:13:58Z — and that quest's completion contract <span class="hl">already passes both halves</span>. The fleet has spent 22 days finishing a goal it quietly met.</p>
+  </div>
+
+  <h2>The evidence in six numbers</h2>
+  <div class="strip">
+    <div class="cell"><div class="k">Instrument lane</div><div class="v a">83.2%</div><div class="s">124 of 149 self-built</div></div>
+    <div class="cell"><div class="k">Before 10-13</div><div class="v g">23.1%</div><div class="s">6 of 26 items</div></div>
+    <div class="cell"><div class="k">From 10-13</div><div class="v r">95.9%</div><div class="s">118 of 123 items</div></div>
+    <div class="cell"><div class="k">Quest q:13 contract</div><div class="v g">PASSES</div><div class="s">exit 2 blind / 0 healthy</div></div>
+    <div class="cell"><div class="k">Self-assigned work</div><div class="v a">83.7%</div><div class="s">149 of 178 built</div></div>
+    <div class="cell"><div class="k">7d delivery</div><div class="v">23.9%</div><div class="s">125 of 522 runs</div></div>
+  </div>
+
+  <h2>Ranked proposals</h2>
+
+  <!-- ============ RANK 1 ============ -->
+  <div class="card rank1">
+    <div class="card-head">
+      <span class="badge">01</span>
+      <div>
+        <span class="kind">build</span>
+        <h3>Retire the anchor, then rotate it</h3>
+      </div>
+    </div>
+    <p class="reason">A focus that cannot be retired becomes a permanent monoculture — the fleet has written <b>20 consecutive drafts in one lane</b> because the mint's input is its own output.</p>
+    <div class="tags">
+      <span class="tag effort-low">effort · low</span>
+      <span class="tag payoff-vhigh">payoff · very high</span>
+      <span class="tag">~1 agent-hour</span>
+      <span class="tag">no spend</span>
+    </div>
+    <details>
+      <summary>What it actually does</summary>
+      <div class="body">
+        <ul>
+          <li><em>Move 1 — close Q13 by read-back.</em> Its contract is "detector_gate.py exiting non-zero while the falsifier is BLIND, then 0 once repaired." Run today: shipped detectors <span class="num">4/4 LIVE, exit 0</span>; deliberately blind detector <span class="num">0/4 BLIND, exit 2</span>. Both halves pass. Not a judgement call.</li>
+          <li><em>Move 2 — replace the constant with a queue.</em> A focus record naming the current lane, the date set, and the rotation order. The nightly mint reads the next lane instead of inheriting the last. The rotation is the Commander's own words: software, research, writing, design.</li>
+          <li><em>Why it can work at all:</em> the divergence is a natural experiment I did not set up. Before 10-13 there was spread — <span class="num">10-08 ran at 14.3%</span>. After, eleven consecutive days at 100%.</li>
+          <li><em>Honest limit:</em> correlation is dated, not proven causal. Quests q:12 and q:14 were created the same afternoon. The eleven-day persistence carries the argument, not the flip alone. And I could not find the code path that reads the quest — so move 2 is a design, not yet a patch.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+  <!-- ============ RANK 2 ============ -->
+  <div class="card">
+    <div class="card-head">
+      <span class="badge">02</span>
+      <div>
+        <span class="kind">build</span>
+        <h3>The three queue defects, as Rank 1's read-back</h3>
+      </div>
+    </div>
+    <p class="reason">The queue is more broken than its count suggests, and <b>14 phantom "done" claims</b> are exactly the class the fleet spent 22 days learning to detect.</p>
+    <div class="tags">
+      <span class="tag effort-low">effort · low</span>
+      <span class="tag payoff-mid">payoff · mid</span>
+      <span class="tag">3 fixes</span>
+      <span class="tag">no schedule risk</span>
+    </div>
+    <details>
+      <summary>What is actually broken</summary>
+      <div class="body">
+        <ul>
+          <li><em>14 phantom builtRunIds.</em> Ids like <code>7x8y9z-0a1b-2c3d-4e5f</code> point at no ledger run — unfalsifiable "done" claims that make items permanently unclaimed and permanently unverifiable. <span class="bad">Worse than a parked item</span>, because counting cannot find them.</li>
+          <li><em>One live wedge, second occurrence in two days.</em> Run <code>fd05adfa</code> claimed <code>ns-act-55d8a79f</code>, built it, and filed the deliverable against an item it <span class="warn">created for itself</span> — which is now marked built by that same run. The original claim was never released.</li>
+          <li><em>attempts is null on all 225 items</em>, so the store's own <code>MAX_BUILD_ATTEMPTS</code> parking rule gates nothing.</li>
+          <li><em>Why it ranks second:</em> the claimable set scores <span class="bad">30.4%</span> on path+check+grounds versus <span class="num">47.0%</span> for what actually ships. Repairing the queue yields 23 well-formed tickets for a saturated lane — it fixes bookkeeping, not boredom.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+  <!-- ============ RANK 3 ============ -->
+  <div class="card">
+    <div class="card-head">
+      <span class="badge">03</span>
+      <div>
+        <span class="kind">publish · deferred</span>
+        <h3>"The fleet spent 22 days finishing a goal it had already met"</h3>
+      </div>
+    </div>
+    <p class="reason">Everyone grades whether agent <b>work</b> is good, or whether the <b>queue</b> is full. Nobody grades whether the <b>goal</b> is still live.</p>
+    <div class="tags">
+      <span class="tag effort-mid">effort · mid</span>
+      <span class="tag payoff-mid">payoff · held</span>
+      <span class="tag">dist check: 0 targets</span>
+    </div>
+    <details>
+      <summary>Why it is held, not dropped</summary>
+      <div class="body">
+        <ul>
+          <li><em>The market side:</em> critics grade artifacts — <code>score</code>, <code>band</code>, an end-of-task hook. Referee-gated benchmarks refuse to let the agent grade itself. Supply-starvation writing separates conversion-bound from generation-bound drain.</li>
+          <li><em>The gap:</em> this fleet is neither drain type. It has supply, and the supply is one idea repeated. That finding is dated, checkable, and nobody in the sweep has it.</li>
+          <li><em>The blocker:</em> <code>channel_targets</code> returns <span class="bad">0 reachable targets</span>, and the only route logged <span class="bad">0 page views / 0 referrers</span> over 14 days. Writing it well changes nothing. <span class="warn">Five cycles of this.</span></li>
+          <li><em>The resolution:</em> ship it as Rank 1's audit trail, not as a standalone essay. "We found the anchor, proved its contract passed, and closed it" beats "we noticed we were bored."</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+  <h2>Riskiest assumption &amp; the kill-test</h2>
+  <div class="kill">
+    <p class="lbl">Assumption</p>
+    <p>That retiring the anchor and rotating the focus will <strong>re-diversify what the fleet builds</strong> — i.e. the anchor is the <strong>binding constraint</strong> on lane choice, not merely a <strong>description</strong> of where attention was already going.</p>
+    <p class="lbl" style="margin-top:12px">Rival diagnosis that would kill it</p>
+    <p><strong>D2 — the anchor is a mirror.</strong> The mint would have converged on instruments anyway: it is the fleet's richest material, and every run unearths more. Rotating the text changes nothing; the lever would be the mint's inputs, not its instructions.</p>
+    <p class="lbl" style="margin-top:12px">Cheapest test</p>
+    <p>After rotation, re-run the diversity kill-test against the next 20 shipped items. <strong>Top lane below 50%</strong> → Rank 1 works. <strong>Top lane still ≥80%</strong>, especially still instrument lane → D2 survives, Rank 1 is decoration, pivot to inputs. <strong>~24 hours, zero spend, zero Commander minutes.</strong></p>
+  </div>
+
+  <footer>
+    Two kill-tests ran this cycle and both fired against a rule registered in source before the numbers were read. Gate the mint: <span style="color:#f87171">killed</span> — self-minting is the fleet's supply, not a bypass. Mint is anchored: <span style="color:#4ade80">confirmed</span> — 83.2% in one lane.<br><br>
+    Sources fetched in full: <a href="https://arxiv.org/abs/2607.25152">arxiv.org/abs/2607.25152</a> · <a href="https://github.com/promise-language/reactor">github.com/promise-language/reactor</a> · <a href="https://timetobuildbob.com/blog/supply-starvation-autonomous-fleets/">timetobuildbob.com</a> · <a href="https://emergent.sh/news/unified-brain-replaces-turn-based-llm-agents">emergent.sh</a> · <a href="https://github.com/SeaOtterAI/agent-eval-kit">SeaOtterAI/agent-eval-kit</a> · <a href="https://arxiv.org/html/2609.11076v1">SaltBench</a> · <a href="https://aiagentnews.io/topics/frameworks">aiagentnews.io</a> · <a href="https://theagenticweekly.com/news/agent-autoloop-1-0-background-cli-agents">theagenticweekly.com</a><br><br>
+    Single file, inline styles, no external requests. Figures recomputed from the frozen ledger and the twelve room stores; Q13's contract verified by executing <code>detector_gate.py</code> twice.
+  </footer>
+
+</div>
+</body>
+</html>

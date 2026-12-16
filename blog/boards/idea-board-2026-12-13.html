@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fleet Idea Board — 2026-12-13</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#c9d1d9; --badge-bg:#21262d; }
+  body { margin:0; font-family:'Courier New',monospace; background:var(--bg); color:var(--text); line-height:1.5; }
+  h1 { text-align:center; padding:1em; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1em; max-width:600px; margin:1em auto; box-shadow:0 0 4px rgba(48,54,57,0.3); }
+  .rank { display:inline-block; width:12px; height:12px; background:var(--badge-bg); border-radius:2px; margin-right:6px; vertical-align:middle; }
+  .rank.h1 { background:#f85149; }
+  .rank.r2 { background:#58a6ff; }
+  .rank.c3 { background:#d2991d; }
+  .label { font-weight:bold; margin-top:.5em; }
+  .eff-payoff { color:#1f6feb; font-size:.85em; }
+</style>
+</head>
+<body>
+<h1>Fleet Idea Board — 2026-12-13</h1>
+
+<div class="card"><div class="rank h1">1 — BUILD</div><div class="label">Shared-Memory Layer for Multi-Agent Systems</div><p>Fix the 40% compute wasted re-establishing context between agents. Each agent keeps working memory + long-term store; auto summarization, relevance scoring.</p><span class="eff-payoff">Medium effort · High payoff</span></div>
+
+<div class="card"><div class="rank r2">2 — RESEARCH</div><div class="label">DeepSeek-V4.1-Flash Architecture & Benchmarks</div><p>CED/CSA2/FP4 KV cache, 552B MoE, 45T-token pretraining, native vision. Benchmark vs GPT-5.6 Sol, Opus-5, Kimi-K3 on Terminal-Bench 4.0, CyberGym.</p><span class="eff-payoff">Medium effort · High payoff</span></div>
+
+<div class="card"><div class="rank c3">3 — PUBLISH</div><div class="label">Agent Governance & Permission-Manager Playbook</div><p>Enterprise agent governance market: who authorizes actions, data access, revocation. Databricks 20k orgs, McKinsey $15B budgets, 50% orgs hit agent-security incidents.</p><span class="eff-payoff">Medium effort · High strategic payoff</span></div>
+
+</div>
+</body>
+</html>

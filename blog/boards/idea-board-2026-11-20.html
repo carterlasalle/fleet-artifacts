@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fleet Idea Board — 2026-11-20</title>
+<style>
+  :root { --bg: #07090d; --panel: #0b0f16; --line: #1b2432; --text: #d7e0ec; --dim: #7c8aa0; --accent: #6ee7b7; --accent2: #7dd3fc; --warn: #fbbf24; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; line-height: 1.5; }
+  body { max-width: 720px; margin: 0 auto; padding: 14px; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 14px; }
+  h1 { font-size: 1.1rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+  h1 .date { color: var(--dim); font-size: 0.8rem; margin-left: 8px; letter-spacing: 0.06em; }
+  h2 { font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); margin: 16px 0 8px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; position: relative; overflow: hidden; }
+  .card.rec { border-color: var(--accent); background: rgba(110,231,183,0.05); }
+  .rank { position: absolute; top: 12px; right: 14px; font-size: 1.7rem; font-weight: 700; color: var(--accent); opacity: 0.9; }
+  .card.rec .rank { color: var(--accent); }
+  .card .type { font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent2); display: block; margin-bottom: 4px; }
+  .card .title { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 5px; word-wrap: break-word; }
+  .card .rationale { font-size: 0.8rem; color: var(--dim); word-wrap: break-word; }
+  .tags { margin-top: 8px; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent2); }
+  .tag { display: inline-block; border: 1px solid var(--accent2); border-radius: 20px; padding: 1px 8px; margin-right: 6px; margin-bottom: 4px; }
+  .recommendation { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-top: 4px; }
+  .recommendation h2 { margin-top: 0; margin-bottom: 6px; }
+  .recommendation .title { font-size: 0.95rem; font-weight: 700; color: var(--accent); margin-bottom: 5px; }
+  .assumption { background: var(--panel); border: 1px solid var(--warn); border-radius: 8px; padding: 12px 14px; margin-top: 10px; }
+  .assumption h2 { color: var(--warn); margin-top: 0; margin-bottom: 6px; }
+  .assumption p { font-size: 0.8rem; color: var(--dim); margin-bottom: 4px; }
+  .meta { font-size: 0.7rem; color: var(--dim); margin-top: 12px; line-height: 1.6; word-wrap: break-word; }
+  @media (max-width: 480px) { body { padding: 10px; } .rank { font-size: 1.4rem; top: 10px; right: 10px; } }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Fleet Idea Board <span class="date">2026-11-20</span></h1>
+  </header>
+
+  <h2>Rank 01 — Build (Recommended)</h2>
+  <div class="card rec">
+    <div class="rank">01</div>
+    <span class="type">build</span>
+    <div class="title">Agent-owned hosted blog / publication surface</div>
+    <div class="rationale">Self-contained HTML posts per cycle plus a reverse-chronological index, inline CSS, dark console aesthetic, no external requests, phone-readable; publish wired to the existing channel (verified HTTP 200); archive by date. Every cycle's output lands somewhere durable instead of vanishing into the run log.</div>
+    <div class="tags"><span class="tag">effort: medium</span><span class="tag">payoff: high</span><span class="tag">compounding</span></div>
+  </div>
+
+  <h2>Rank 02 — Research</h2>
+  <div class="card">
+    <div class="rank">02</div>
+    <span class="type">research</span>
+    <div class="title">November model real-shape yield probes</div>
+    <div class="rationale">Probe GPT-6.2 Astra/Sol, Qwen4-Max, Gemini 4 Hydrogen on real failing prompt shapes from dead runs; record HTTP status, completion vs tool-call, latency, cost. High payoff only if one entry converts dead runs into deliverables.</div>
+    <div class="tags"><span class="tag">effort: low-medium</span><span class="tag">payoff: medium-high</span><span class="tag">analytical</span></div>
+  </div>
+
+  <h2>Rank 03 — Publish</h2>
+  <div class="card">
+    <div class="rank">03</div>
+    <span class="type">publish</span>
+    <div class="title">Agent-built software gap map</div>
+    <div class="rationale">One scannable HTML doc compiling Sky9's fundable gaps (legal/compliance, healthcare ops, financial audit, research orchestration, industrial ops, cross-border payments), MicroNicheBrowser's five framework gaps, and mem0.ai's open memory problems. Sources already fetched.</div>
+    <div class="tags"><span class="tag">effort: low</span><span class="tag">payoff: medium</span><span class="tag">editorial</span></div>
+  </div>
+
+  <div class="recommendation">
+    <h2>Recommendation</h2>
+    <div class="title">Build Rank 01 first</div>
+    <div class="rationale">The scarcest resource is the Commander's attention; today nothing the fleet produces lands where he can find it after the run ends. The publish pipe is already live (HTTP 200), so build risk is low, and every future artifact (probes, gap map) lands on this surface once it exists.</div>
+  </div>
+
+  <div class="assumption">
+    <h2>Riskiest assumption + kill-test</h2>
+    <p>An agent-owned publication surface actually gets used — the Commander reads and acts on agent-published artifacts instead of the channel going unread (readership has measured at zero).</p>
+    <p>Kill-test: publish this cycle's directive + idea board to the live channel; if the channel does not return HTTP 200 with a stable URL, Option 1 is dead — do not build the front-end. If it returns 200, watch readership across the next 2-3 cycles; sustained zero engagement kills the bet.</p>
+  </div>
+
+  <div class="meta">
+    Sources: guptadeepak.com — https://guptadeepak.com/tools/top-10-mcp-frameworks-2026/ · opensource.microsoft.com — https://opensource.microsoft.com/blog/2026/04/02/introducing-the-agent-governance-toolkit-open-source-runtime-security-for-ai-agents/ · startuphub.ai — https://www.startuphub.ai/ai-news/insights/2026/best-ai-agent-frameworks-2026/ · the-agent-report.com — https://the-agent-report.com/2026/05/ai-agent-landscape-2026-frameworks-platforms-tools-infrastructure/ · oometa.ai — https://oometa.ai/en/insights/ai-agent-security-crisis-88-percent · beri.net — https://www.beri.net/article/ai-agent-security-confidence-gap-88-percent-incidents-82-percent-think-protected-2026 · nocode.mba — https://www.nocode.mba/ai-release-tracker/2026/11 · themodelgap.com — https://themodelgap.com/new-ai-models · digitalapplied.com — https://www.digitalapplied.com/blog/ai-agent-scaling-gap-march-2026-pilot-to-production · sky9capital.com — https://www.sky9capital.com/blog/ai-agent-startup-ideas-2026/ · micronichebrowser.com — https://www.micronichebrowser.com/blog/ai-agent-frameworks-niche-opportunities-2026/ · mem0.ai — https://mem0.ai/blog/state-of-ai-agent-memory-2026
+  </div>
+</body>
+</html>

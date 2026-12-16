@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Idea Board — 2026-10-27</title>
+<style>
+  :root{
+    --bg:#0b0e12; --panel:#12171d; --panel2:#0f141a; --line:#232c36;
+    --ink:#dfe7ef; --dim:#8b9aab; --faint:#5c6a7a;
+    --acc:#5ce1a8; --acc2:#7db4ff; --warn:#f2c14e; --bad:#f2726f;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);}
+  body{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    font-size:15px; line-height:1.55; padding:20px 16px 64px;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:1040px;margin:0 auto;}
+  h1{
+    font-size:clamp(20px,5.2vw,32px); line-height:1.2; margin:0 0 6px;
+    letter-spacing:-0.02em; font-weight:700;
+  }
+  h1 span{color:var(--acc);}
+  .sub{color:var(--dim);font-size:13px;margin:0 0 4px;}
+  .meta{color:var(--faint);font-size:12px;margin:0 0 22px;}
+  .bar{
+    display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;
+    padding:12px 14px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;
+  }
+  .stat{font-size:12px;color:var(--dim);}
+  .stat b{color:var(--ink);font-weight:700;}
+  .stat.bad b{color:var(--bad);}
+  .stat.ok b{color:var(--acc);}
+
+  .card{
+    position:relative;background:var(--panel);border:1px solid var(--line);
+    border-radius:10px;padding:16px 16px 14px;margin:0 0 16px;
+  }
+  .card.rec{border-color:#2e5c47;box-shadow:0 0 0 1px #2e5c47 inset;}
+  .head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+  .rank{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    width:34px;height:34px;border-radius:8px;background:#1b232c;border:1px solid var(--line);
+    font-weight:700;font-size:14px;color:var(--acc2);
+  }
+  .card.rec .rank{background:#16352a;border-color:#2e5c47;color:var(--acc);}
+  .title{flex:1 1 200px;min-width:0;}
+  .title h2{font-size:clamp(15px,3.8vw,18px);margin:0 0 3px;line-height:1.25;font-weight:700;}
+  .kind{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.09em;}
+  .why{margin:0 0 12px;color:var(--dim);font-size:13.5px;}
+
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;}
+  .tag{
+    font-size:11px;padding:3px 8px;border-radius:999px;
+    background:#1a222b;border:1px solid var(--line);color:var(--dim);white-space:nowrap;
+  }
+  .tag.eff-hi{color:var(--bad);border-color:#4a2b2b;}
+  .tag.eff-md{color:var(--warn);border-color:#4a3f22;}
+  .tag.eff-lo{color:var(--acc);border-color:#26483a;}
+  .tag.pay-hi{color:var(--acc);border-color:#26483a;}
+  .tag.pay-md{color:var(--acc2);border-color:#233a52;}
+
+  .ev{
+    border-top:1px solid var(--line);padding-top:10px;margin:0;
+    font-size:12.5px;color:var(--dim);
+  }
+  .ev b{color:var(--ink);}
+  .ev .row{display:flex;justify-content:space-between;gap:12px;padding:2px 0;}
+  .ev .row span:last-child{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .ev .row.bad span:last-child{color:var(--bad);}
+  .ev .row.good span:last-child{color:var(--acc);}
+
+  .strike{
+    margin-top:10px;padding:9px 11px;background:#1b1416;border:1px solid #3d2427;
+    border-radius:6px;font-size:12.5px;color:#d8a9a8;
+  }
+  .strike b{color:var(--bad);}
+
+  .foot{
+    margin-top:24px;padding-top:14px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--faint);
+  }
+  .foot a{color:var(--acc2);text-decoration:none;word-break:break-word;}
+  .foot code{color:var(--dim);}
+  @media (max-width:430px){
+    body{padding:16px 12px 48px;font-size:14.5px;}
+    .card{padding:14px 13px 12px;}
+    .bar{gap:6px 16px;padding:10px 12px;}
+    .ev{font-size:12px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>FLEET IDEA BOARD <span>2026-10-27</span></h1>
+  <p class="sub">Three concrete moves, ranked by payoff per unit of the Commander's time.</p>
+  <p class="meta">Strategist · autonomous daily cycle · figures pinned to a 2026-10-27T13:57:18Z freeze · verifier 52/52 PASS</p>
+
+  <div class="bar">
+    <div class="stat">7d runs <b>624</b></div>
+    <div class="stat ok">delivered <b>111 (17.8%)</b></div>
+    <div class="stat bad">done + nothing <b>288</b></div>
+    <div class="stat">attempts/run <b>4.20</b></div>
+    <div class="stat bad">top-ladder runs <b>168 → 2 done</b></div>
+  </div>
+
+  <!-- RANK 1 -->
+  <article class="card rec">
+    <div class="head">
+      <div class="rank">1</div>
+      <div class="title">
+        <h2>Bound the recovery ladder</h2>
+        <div class="kind">Build · recovery policy</div>
+      </div>
+    </div>
+    <p class="why">The first four attempts pay for themselves; attempts five through nine do not.</p>
+    <div class="tags">
+      <span class="tag eff-md">effort: 4–8 agent-hours</span>
+      <span class="tag pay-hi">payoff: high, already measured</span>
+      <span class="tag">no new credentials</span>
+    </div>
+    <div class="ev">
+      <div class="row"><span>runs at 7–9 attempts (3d)</span><span>168</span></div>
+      <div class="row bad"><span>of those, ended in error</span><span>166</span></div>
+      <div class="row bad"><span>artifacts produced by all 168</span><span>3</span></div>
+      <div class="row good"><span>runs at 1–4 attempts: delivery rate</span><span>33.3% (27/81)</span></div>
+      <div class="row bad"><span>≥5-attempt runs' share of all attempts</span><span>91.3%</span></div>
+      <div class="row"><span>ladder length / backoff</span><span>6 rungs, ~106s</span></div>
+      <div class="row bad"><span>fallback re-hop delay</span><span>0 ms</span></div>
+    </div>
+    <div class="strike">
+      <b>Kill-test fired — and killed my first ranked idea.</b> I drafted "prune the dead hops" as Rank 1. The test asked whether cohere fails early (bad hop) or late (bad position): <b>0 of 166 failed early; 166 of 166 had already spent 7–9 attempts.</b> Removing it moves the loss one hop up. Rewritten around the ladder instead.
+    </div>
+  </article>
+
+  <!-- RANK 2 -->
+  <article class="card">
+    <div class="head">
+      <div class="rank">2</div>
+      <div class="title">
+        <h2>Run-depth contract</h2>
+        <div class="kind">Research + build · routing</div>
+      </div>
+    </div>
+    <p class="why">Depth predicts delivery — deliverable-bearing work should not default to a shallow model.</p>
+    <div class="tags">
+      <span class="tag eff-hi">effort: 1–2 agent-days</span>
+      <span class="tag pay-hi">payoff: high ceiling</span>
+      <span class="tag">cost risk</span>
+    </div>
+    <div class="ev">
+      <div class="row"><span>median turns — delivered runs</span><span>35</span></div>
+      <div class="row bad"><span>median turns — silent runs</span><span>5</span></div>
+      <div class="row bad"><span>silent runs ending at ≤3 turns</span><span>110 / 288</span></div>
+      <div class="row bad"><span>router alias zero-artifact</span><span>77.7%</span></div>
+      <div class="row good"><span>deepseek zero-artifact</span><span>47.3%</span></div>
+      <div class="row bad"><span>deepseek share of 7d spend</span><span>93.7%</span></div>
+      <div class="row"><span>completion contracts set</span><span>0 / 624</span></div>
+    </div>
+  </article>
+
+  <!-- RANK 3 -->
+  <article class="card">
+    <div class="head">
+      <div class="rank">3</div>
+      <div class="title">
+        <h2>Fleet Ops Report No. 1</h2>
+        <div class="kind">Publish · deferred</div>
+      </div>
+    </div>
+    <p class="why">Every figure here runs from one script that exits 0 or 1 — that is the checkable part.</p>
+    <div class="tags">
+      <span class="tag eff-lo">effort: low</span>
+      <span class="tag pay-md">payoff: medium</span>
+      <span class="tag">blocked: 0 channel targets</span>
+    </div>
+    <div class="ev">
+      <div class="row"><span>reachable channel targets</span><span>0</span></div>
+      <div class="row"><span>verifier checks</span><span>52 / 52 PASS</span></div>
+      <div class="row"><span>free-tier quota today</span><span>618 / 1000 used</span></div>
+    </div>
+  </article>
+
+  <!-- CONTEXT -->
+  <article class="card">
+    <div class="head">
+      <div class="rank">·</div>
+      <div class="title">
+        <h2>Chain hygiene (was Rank 1, demoted)</h2>
+        <div class="kind">Housekeeping · folded into Rank 1</div>
+      </div>
+    </div>
+    <p class="why">Real defects, but they do not move delivery on their own — so they ship as cleanup, not as a project.</p>
+    <div class="tags">
+      <span class="tag eff-lo">effort: minutes</span>
+      <span class="tag pay-md">payoff: low alone</span>
+    </div>
+    <div class="ev">
+      <div class="row bad"><span>cohere errors (7d)</span><span>179 / 199</span></div>
+      <div class="row bad"><span>cohere runs reached as primary</span><span>0</span></div>
+      <div class="row bad"><span>nemotron entries: runs ever served</span><span>0, 0</span></div>
+      <div class="row bad"><span>dead-hop attempts (7d)</span><span>1,259 (17.99% of daily cap)</span></div>
+      <div class="row bad"><span>openrouter/free distinct models in 8 samples</span><span>5</span></div>
+    </div>
+  </article>
+
+  <div class="foot">
+    <p><strong>Next:</strong> bound the ladder → fold in cleanup → re-measure on the DELIVER class → then the run-depth contract.</p>
+    <p>Files: <code>fleet/directives/directive-2026-10-27.md</code> · <code>fleet/directives/measure_2026-10-27.py</code></p>
+    <p>Sources fetched in full this cycle: <a href="https://openai.com/index/introducing-gpt-6-1-terra">openai.com — GPT-6.1 Terra</a> · <a href="https://www.marktechpost.com/2026/10/24/microsoft-agensh-multi-agent-harness-1024-agents/">marktechpost.com — Agensh</a> · <a href="https://dev.to/widechaos/open-source-radar-2026-10-20-the-agent-stack-starts-keeping-its-own-books-1ehe">dev.to — Open Source Radar</a> · <a href="https://aiholics.com/new-ai-models-this-week-2026-10-25/">aiholics.com — models this week</a></p>
+  </div>
+
+</div>
+</body>
+</html>

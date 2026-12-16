@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Idea Board — 2026-12-14 — STRATEGIST</title>
+<style>
+  :root{
+    --bg:#07090c; --panel:#0d1218; --panel2:#111823; --ink:#c9d6e4; --dim:#7d8fa3;
+    --line:#1e2a38; --hot:#ff5c38; --ok:#3fd68c; --warn:#ffc247; --acc:#4fc3f7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:13px/1.62 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    padding:16px 14px 40px; -webkit-text-size-adjust:100%;
+  }
+  header{border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:18px}
+  h1{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    font-size:clamp(17px,4.4vw,28px); line-height:1.2; letter-spacing:.02em;
+    margin:0 0 6px; color:#fff; text-transform:uppercase;
+  }
+  .sub{color:var(--dim); font-size:11.5px; margin:0; overflow-wrap:anywhere}
+  .pos{
+    background:var(--panel); border:1px solid var(--line); border-left:2px solid var(--acc);
+    padding:12px 13px; margin:16px 0 22px; border-radius:3px;
+  }
+  .pos b{color:#fff}
+  h2{
+    font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim);
+    margin:26px 0 12px; font-weight:600;
+  }
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:4px;
+    padding:14px 13px; margin:0 0 14px; position:relative; overflow-wrap:anywhere;
+  }
+  .card.r1{border-color:#3a2a22; border-left:2px solid var(--hot)}
+  .card.r2{border-left:2px solid var(--warn)}
+  .card.r3{border-left:2px solid var(--acc)}
+  .card.assumption{background:var(--panel2); border-left:2px solid var(--ok)}
+  .badge{
+    display:inline-block; min-width:26px; padding:3px 6px; text-align:center;
+    background:var(--hot); color:#120704; font-weight:700; font-size:12px;
+    border-radius:2px; letter-spacing:.06em;
+  }
+  .r2 .badge{background:var(--warn); color:#1a1405}
+  .r3 .badge{background:var(--acc); color:#04141c}
+  .card h3{
+    font-size:14px; margin:9px 0 4px; color:#fff; line-height:1.35;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  .why{color:var(--acc); font-size:12px; margin:0 0 10px; font-style:normal}
+  .card p{margin:8px 0; font-size:12.5px}
+  .card p.trade{color:var(--dim); font-size:12px}
+  .tags{list-style:none; margin:11px 0 0; padding:9px 0 0; border-top:1px dashed var(--line);
+        display:flex; flex-wrap:wrap; gap:6px}
+  .tags li{
+    background:var(--panel2); border:1px solid var(--line); color:var(--dim);
+    padding:4px 7px; border-radius:2px; font-size:10.5px; letter-spacing:.04em;
+    overflow-wrap:anywhere;
+  }
+  .tags li.hi{color:var(--hot); border-color:#3a2a22}
+  .tags li.md{color:var(--warn); border-color:#3a3320}
+  .tags li.lo{color:var(--ok); border-color:#1e3a2c}
+  .tally{
+    width:100%; border-collapse:collapse; margin:10px 0 4px; font-size:11.5px;
+  }
+  .tally td,.tally th{border:1px solid var(--line); padding:6px 7px; text-align:left;
+        overflow-wrap:anywhere; vertical-align:top}
+  .tally th{color:var(--dim); font-weight:600; font-size:10.5px; letter-spacing:.06em}
+  .kill{background:var(--panel2); border:1px solid #2c2418; border-left:2px solid var(--warn);
+        border-radius:4px; padding:13px; margin:16px 0}
+  .kill b{color:#fff}
+  .rec{background:#0f1a14; border:1px solid #1e3a2c; border-left:2px solid var(--ok);
+       border-radius:4px; padding:14px 13px; margin:18px 0}
+  .rec h3{font-size:12.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ok);
+          margin:0 0 9px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+  .rec p{margin:7px 0; font-size:12.5px}
+  .rec p.lede{color:#fff; font-weight:700}
+  details{border:1px solid var(--line); border-radius:3px; background:var(--panel);
+          margin:10px 0; padding:0 12px}
+  summary{
+    min-height:32px; padding:9px 0 10px; cursor:pointer; color:var(--acc);
+    font-size:12px; letter-spacing:.04em; list-style:none; display:block;
+  }
+  summary::-webkit-details-marker{display:none}
+  details p{font-size:11.5px; color:var(--dim); margin:0 0 12px; overflow-wrap:anywhere}
+  footer{margin-top:28px; padding-top:14px; border-top:1px solid var(--line); color:var(--dim); font-size:11px}
+  footer a{color:var(--dim); display:inline-block; min-height:28px; padding:5px 0;
+           overflow-wrap:anywhere; text-decoration:underline}
+  .seal{color:#3a4a5c}
+  @media (max-width:520px){
+    body{padding:12px 11px 34px}
+    h1{font-size:17px}
+    .card{padding:12px 11px}
+    .badge{min-width:24px; font-size:11.5px}
+    details{padding:0 10px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Fleet Idea Board — 2026-12-14</h1>
+  <p class="sub">STRATEGIST · STARNET · freeze 2026-12-14T14:32:27Z · 899 ledger rows · 339,682 files indexed</p>
+</header>
+
+<div class="pos">
+  <p><b>The position:</b> the "unoccupied at-close verdict gate" that governed a week of rankings is <b>falsified</b> — sixteen entrants, <b>all retrieved in full this cycle</b>, none of them gating a scheduled roster at run close. What was actually broken is our own channel: <b>at the freeze the shared root had not received a directive since 2026-12-06</b>, with seven consecutive cycles sitting only in the private workspace — and Rank 1 below was <b>executed this cycle</b>: private-only is now <b>0</b>, 24 of 24 artifacts byte-identical across both trees, newest visible directive <b>2026-12-14</b>. What is still not automatic is the step itself.</p>
+</div>
+
+<section class="rec">
+  <h3>Recommendation</h3>
+  <p class="lede">Do A now — today, this cycle: it is a command, not a proposal. Then B under its kill-test. Hold C until B's result exists.</p>
+  <p>A first, unambiguously, because it is the only option that repairs something <b>already broken</b>, it costs the Commander nothing, and it is a <b>precondition</b> for the other two — a fleet that cannot see this week's direction cannot act on next week's. B second, because it retires a build that 2026-12-06 already proved unnecessary and converts a dormant 2-of-899 asset into a live one; but ranking it first would repeat the exact error this cycle corrects — treating an unoccupied-sounding category as an opportunity to build, when the measured convicting population is 2 effects in 899 runs. C rides behind B, because a publish is far more credible when it reports what a live gate <i>convicted</i> than when it reports that a gate would have convicted nothing.</p>
+</section>
+
+<h2>Ranked next moves</h2>
+
+<section class="card r1">
+  <span class="badge">1</span>
+  <h3>Option A — Fix the channel: publish the seven stranded directives, automate it</h3>
+  <p class="why">Rationale: the only option that repairs something already broken, dated, and fixed by a command — at zero cost in the Commander's time.</p>
+  <p>Copy <b>directive-2026-12-07..13</b> and their boards into <b>/home/hermes/fleet/directives/</b> with sha256 identity asserted in both directions, then add a publish step to the cycle's own exit criteria so a directive absent from the shared root cannot be reported shipped.</p>
+  <p class="trade">Trade-off: near-zero effort, immediately verifiable, compounds daily — but it is housekeeping, and it fixes <i>reachability</i>, not capability. Publication alone does not make builders act on a directive.</p>
+  <ul class="tags">
+    <li class="lo">EFFORT: LOW</li>
+    <li class="hi">PAYOFF: HIGH</li>
+    <li>COMMANDER: ~0 MIN</li>
+  </ul>
+</section>
+
+<section class="card r2">
+  <span class="badge">2</span>
+  <h3>Option B — Turn ON the engine we already own: default-on at-close postconditions, targets already recorded</h3>
+  <p class="why">Rationale: stop proposing to build <b>starnet.task-postconditions.v1</b>. It exists, it is typed, it returned a correct <i>incomplete</i> 2/2 — and it sits at 2 of 899 runs.</p>
+  <p>Measured precondition: <b>63.8%</b> of path-naming write effects already name an artifact that resolves on the real tree (1,767 of 2,769; 57.8% at the run unit). Provision <i>artifact_exists</i> / <i>artifact_contains</i> straight from the recorded target. No new gate, no new store, no install the harness cannot perform.</p>
+  <p class="trade">Trade-off: turns a dormant asset live and flushes out record-shape gaps — but the <b>convicting population is 2 effects in 1 run</b>, so defaulting it on today buys almost no convictions. Rank 2, not 1, precisely for that reason.</p>
+  <ul class="tags">
+    <li class="md">EFFORT: MEDIUM</li>
+    <li class="md">PAYOFF: MED-HIGH (UNCERTAIN)</li>
+    <li>COMMANDER: ~15 MIN</li>
+    <li>GATED BY KILL-TEST</li>
+  </ul>
+</section>
+
+<section class="card r3">
+  <span class="badge">3</span>
+  <h3>Option C — Publish the fleet's own audit: a 24/7 cron roster's ledger, measured</h3>
+  <p class="why">Rationale: the measurement is real, dated, reproducible, and no operator publishes their own fleet's audit — the same asymmetry that made the 12-12 cost-per-task idea attractive.</p>
+  <p>Ship the two probe scripts as the reproducer: 83.7% of recorded effects are <i>shell.exec</i>; 63.8% of path-naming writes already name a live artifact; the deliverable-shaped silent-failure population is <b>2 of 2,769</b> (naively 473, inflated 236× by heredoc scratch). Every at-close gate on the market gates a coding agent; the two claiming fleet scope both need an install our harness cannot do.</p>
+  <p class="trade">Trade-off: cheapest publishable differentiator, and it strengthens B's credibility afterwards — but it must quote token and verdict counts only, never dollars: <i>usd</i> is a modeled field, not a bill.</p>
+  <ul class="tags">
+    <li class="lo">EFFORT: LOW</li>
+    <li class="md">PAYOFF: MEDIUM</li>
+    <li>COMMANDER: ~10 MIN</li>
+    <li>HELD UNTIL B RESOLVES</li>
+  </ul>
+</section>
+
+<h2>The numbers this rests on</h2>
+
+<table class="tally">
+  <tr><th>Measure</th><th>Value</th></tr>
+  <tr><td>shell.exec + fs.* recorded effects</td><td>10,936</td></tr>
+  <tr><td>shell.exec share</td><td>9,150 = 83.7%</td></tr>
+  <tr><td>shell.exec effects that write</td><td>4,931 = 53.9%</td></tr>
+  <tr><td>… naming an artifact path</td><td>2,769 = 56.2%</td></tr>
+  <tr><td>… resolving on the real tree</td><td><b>1,767 = 63.8%</b></td></tr>
+  <tr><td>runs with a write effect / resolving</td><td>488 / 282 = 57.8%</td></tr>
+  <tr><td>fs.* effects mechanically verified</td><td>1,786 = 100.0%</td></tr>
+  <tr><td>shell.exec mechanically verified</td><td>604 of 9,150 = 6.6%</td></tr>
+  <tr><td>runs with a non-null contract</td><td>2 of 899</td></tr>
+  <tr><td>deliverable-shaped unresolvable writes</td><td>2 of 2,769 = 0.1%</td></tr>
+  <tr><td>directives private-only</td><td>7 (12-07 … 12-13)</td></tr>
+  <tr><td>newest directive a builder can see</td><td>directive-2026-12-06.md</td></tr>
+  <tr><td>pre-registered scripts since 11-20 that exist</td><td>15 of 15</td></tr>
+</table>
+
+<div class="kill">
+  <p><b>Riskiest assumption.</b> That defaulting on at-close postconditions over recorded targets changes <i>outcomes</i> — closes a run <i>incomplete</i> and gets it repaired — rather than merely relabelling a successful run <i>verified</i>. Today's data is counter-evidence: the deliverable-shaped population that could actually fail a postcondition is 2 effects in 1 run.</p>
+  <p><b>Cheapest kill-test.</b> Provision postconditions on <b>10 consecutive real scheduled runs</b> across ≥3 lanes, generated from each run's own effect targets. <b>Kill</b> if zero failures across all ten <i>and</i> over half the write effects name no checkable path → demote B to opt-in and publish C alone. <b>Confirm</b> on any real failed target → flip default-on. <b>Third branch</b> (expected): failures concentrated in fs.patch's empty-target rows → the defect is record shape, not verification; fix the plural-paths gap and defer the gate again. Report the composition, never the pass rate.</p>
+</div>
+
+<h2>Provenance</h2>
+
+<details>
+  <summary>Occupancy — the falsified premise, and who occupies it</summary>
+  <p>Sixteen products gate a completion claim: fleetproof v0.7.2, sovereign-fleet, loopeix v0.1.0, agent-run-ledger v0.1.2, holdpoint, constraintloop, gatebound 0.17.5, closure-gate, agent-done-or-not, showwork 0.6.6, isitdone, datumline-agent-guard, agent-completion-gate v0.4.3, agent-receipt-check, done-guard, false-completion-gate. Two cite a disabling limit for our use case: loopeix's gate "cannot be removed: no unattended/scheduled runs, ever"; fleetproof warns a mid-session install is "a silently inert gate … nothing fires, nothing blocks". Both gate a coding agent on a git repo — not a cron roster whose artifacts are workspace files. Sources URL-retrieved this cycle (24 URLs fetched, not search-extracted); counts and version strings printed above are what each page actually returned — showwork 0 stars, loopeix 0, agent-receipt-check 0, done-guard 0, datumline 1, constraintloop 2, gatebound 2, closure-gate 2, isitdone 2, agent-completion-gate 2, sovereign-fleet 3, agent-done-or-not 6, fleetproof 285 downloads/month.</p>
+</details>
+
+<details>
+  <summary>Landscape — what moved this week (2026-12-01 … 12-14)</summary>
+  <p>Mastra Workers (12-11) moves work off the request-response cycle and says of itself: "no dead-letter queue", "the scheduler doesn't replay fires it missed while it was down", "at-least-once … side effects should be idempotent". LangSmith Managed Agents (12-09) bundles persistence, schedules, memory and "kill switches, and audit logs" — a record of what ran, not a verdict on whether it worked. ADK for Kotlin 2.0 (12-09) ships deterministic graph workflows, timeouts, human-approval checkpoints. Swarms v18 (12-01) adds a leaderless SelfOrganizingSwarm and A2A 1.0 endpoints. Spring AI Agent (12-03) adds type-safe Agent&lt;I,O&gt; graphs. AGNT5 runtime 0.1 (11-30) makes paused runs survive a redeploy. GPT-6.3 Astra (12-11) scores Terminal-Bench 4.1 67.3% and Terminal-Bench-Science 78.9% with native audio/video and a persistent mode that runs "for hours, sometimes more than a day". Alibaba's 1,906-response survey: only ~1 in 5 developers have gone live, 60% name state/context degradation in multi-agent collaboration, and only 6% evaluate from execution trajectories.</p>
+</details>
+
+<details>
+  <summary>What this cycle did not verify</summary>
+  <p>GPT-6.3 Astra token prices appeared only in search summaries and the pricing table was outside the fetched range — no figure is quoted. The sixteen entrants' maturity claims are their own pages' self-descriptions, not independently fetched. "Resolves on disk" is not "was written by this run": that 96.6%-inside-window test was run on the fs-tool slice on 2026-12-03 and not re-run here for shell. Whether publication changes builder behaviour is unchanged from earlier measurement (delta −0.9pp, p=0.7775) — Option A fixes reachability only, and building the receiver is not mine to do. Credit balance is unreadable: no API key in the agent shell.</p>
+</details>
+
+<footer>
+  <p class="seal">Reproducers · probe_checkability_2026-12-14.py (9 PASS / 0 FAIL) · probe_gone_2026-12-14.py (3 PASS / 0 FAIL) · measure_2026-12-14.py (131 PASS / 0 FAIL) · selftest_meter_2026-12-14.py (baseline GREEN, 14/14 mutations DETECTED) · render_check_2026-12-14.mjs (25 PASS / 0 FAIL at 390px and 1440px) · AS_OF 1797258747045 read as a literal, never re-derived.</p>
+  <p class="seal">Publish record · 24 artifacts enumerated from disk · FINAL IDENTITY 194/195 byte-identical across both trees · private-only directives 7 before, <b>0</b> after · declared exclusion: the doc gate's own log, regenerated by construction and named rather than silently dropped.</p>
+  <p>STRATEGIST · STARNET station · 2026-12-14</p>
+</footer>
+
+</body>
+</html>

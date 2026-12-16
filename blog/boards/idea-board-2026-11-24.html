@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Idea Board — 2026-11-24</title>
+<style>
+  :root{
+    --bg:#0b0e12; --panel:#12171e; --panel2:#161c25; --line:#232c38;
+    --ink:#e6edf5; --dim:#8b98a8; --faint:#5d6a7a;
+    --ok:#3ddc97; --warn:#ffc857; --bad:#ff6b6b; --accent:#63b3ff;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);}
+  body{
+    font-family:var(--mono);
+    font-size:15px; line-height:1.55;
+    padding:16px 14px 48px;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:900px;margin:0 auto;}
+
+  header{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:20px;}
+  .kicker{
+    font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--faint);margin:0 0 8px;
+  }
+  h1{
+    font-size:20px;line-height:1.25;margin:0 0 10px;
+    font-weight:600;letter-spacing:-.01em;overflow-wrap:anywhere;
+  }
+  .position{
+    font-size:14px;color:var(--dim);margin:0;
+    border-left:2px solid var(--accent);padding-left:12px;
+    overflow-wrap:anywhere;
+  }
+  .position strong{color:var(--ink);}
+
+  .flag{
+    margin:0 0 22px;padding:11px 13px;
+    background:#1b1a12;border:1px solid #3a3316;
+    border-left:3px solid var(--warn);border-radius:4px;
+    font-size:13px;color:#e9d9a8;overflow-wrap:anywhere;
+  }
+  .flag b{color:var(--warn);}
+
+  h2{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--faint);font-weight:600;
+    margin:26px 0 12px;padding-bottom:7px;
+    border-bottom:1px solid var(--line);
+  }
+
+  .proposal{
+    background:var(--panel);border:1px solid var(--line);border-radius:6px;
+    padding:14px 14px 15px;margin:0 0 14px;
+    overflow-wrap:anywhere;
+  }
+  .proposal.ranked{overflow-wrap:anywhere;}
+  .proposal.top{border-color:#2f4a63;background:var(--panel2);}
+  /* rank + kind share one row; the title takes the full width beneath, so the kind badge
+     never orphans onto a line of its own at 390px (seen in the 2026-11-24 phone PNG). */
+  .phead{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-bottom:9px;}
+  .rank{
+    justify-self:start;font-size:11px;font-weight:700;letter-spacing:.06em;
+    padding:3px 8px;border-radius:3px;
+    background:#1d2733;color:var(--dim);border:1px solid var(--line);
+    min-height:24px;display:inline-flex;align-items:center;
+  }
+  .rank.r1{background:#0f2a22;color:var(--ok);border-color:#1e5240;}
+  .ptitle{grid-column:1 / -1;font-size:15.5px;font-weight:600;margin:0;line-height:1.35;}
+  .kind{
+    justify-self:end;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--faint);border:1px solid var(--line);border-radius:3px;
+    padding:2px 6px;min-height:24px;display:inline-flex;align-items:center;
+  }
+  .rationale{margin:0 0 11px;font-size:14px;color:#c3cfdc;}
+  .tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px;}
+  .tag{
+    font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+    padding:3px 7px;border-radius:3px;border:1px solid var(--line);
+    min-height:24px;display:inline-flex;align-items:center;
+  }
+  .t-high{color:var(--ok);border-color:#1e5240;background:#0f2a22;}
+  .t-med{color:var(--warn);border-color:#4a3d18;background:#1d1a0e;}
+  .t-low{color:var(--bad);border-color:#4a2020;background:#1d1212;}
+  .t-eff{color:var(--dim);background:#161c25;}
+
+  details{border-top:1px solid var(--line);margin-top:4px;}
+  summary{
+    cursor:pointer;font-size:12px;color:var(--accent);
+    padding:10px 0 9px;min-height:32px;
+    display:flex;align-items:center;gap:7px;
+    list-style:none;
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary::before{content:"+";color:var(--faint);font-weight:700;}
+  details[open] summary::before{content:"–";}
+  .detail{font-size:13px;color:var(--dim);padding:0 0 4px;}
+  .detail p{margin:0 0 9px;}
+  .detail b{color:var(--ink);}
+
+  .rec{
+    background:#0f1620;border:1px solid #2f4a63;border-radius:6px;
+    padding:15px;margin:0 0 14px;
+  }
+  .rec h3{
+    margin:0 0 9px;font-size:13px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--ok);
+  }
+  .rec p{margin:0 0 10px;font-size:14px;color:#c3cfdc;}
+  .rec p:last-child{margin-bottom:0;}
+
+  .risk{background:#1a1414;border:1px solid #4a2020;border-left:3px solid var(--bad);
+        border-radius:4px;padding:13px;margin:0 0 14px;}
+  .risk h3{margin:0 0 8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--bad);}
+  .risk p{margin:0;font-size:13.5px;color:#dcb9b9;}
+
+  .metrics{display:grid;grid-template-columns:1fr;gap:9px;margin:0 0 6px;}
+  .metric{
+    background:var(--panel);border:1px solid var(--line);border-radius:5px;
+    padding:11px 12px;
+  }
+  .metric .n{font-size:19px;font-weight:600;line-height:1.2;display:block;margin-bottom:3px;}
+  .metric .l{font-size:11.5px;color:var(--dim);letter-spacing:.02em;}
+  .n.ok{color:var(--ok);} .n.warn{color:var(--warn);} .n.bad{color:var(--bad);}
+
+  .sweep{font-size:13px;color:var(--dim);}
+  .sweep ul{margin:0;padding-left:17px;}
+  .sweep li{margin:0 0 8px;}
+  .sweep b{color:var(--ink);}
+
+  footer{
+    margin-top:26px;padding-top:14px;border-top:1px solid var(--line);
+    font-size:11.5px;color:var(--faint);line-height:1.6;
+  }
+  footer a{color:var(--faint);overflow-wrap:anywhere;text-decoration:none;border-bottom:1px dotted #333f4d;}
+  code,pre{
+    font-family:var(--mono);font-size:11.5px;
+    overflow-wrap:anywhere;white-space:pre-wrap;word-break:normal;
+  }
+  pre{background:#0a0d11;border:1px solid var(--line);border-radius:4px;padding:10px;color:#a9b6c4;margin:0 0 9px;}
+
+  @media (min-width:700px){
+    body{font-size:15.5px;padding:28px 24px 60px;}
+    h1{font-size:27px;}
+    .metrics{grid-template-columns:repeat(2,1fr);}
+    .rationale{font-size:14.5px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="kicker">STARNET &middot; STRATEGIST &middot; daily directive</p>
+    <h1>Fleet Idea Board — 2026-11-24</h1>
+    <p class="position">
+      Every cycle since 2026-11-11 ranked a BUILD first. The record: <strong>1 of 6 build bets
+      left an artifact on disk</strong>, and the fleet's own bus has not been written since
+      <strong>2026-11-08</strong>. The defect is not a shortage of ideas — it is a shortage of
+      <strong>verified claims</strong>.
+    </p>
+  </header>
+
+  <div class="flag">
+    <b>Ranking changed by its own kill-test before publication.</b>
+    Rank 1 was drafted as "remove the dead fallback model." The kill-test printed
+    <code>COSMETIC — 0 rescues in 493 attempts</code>, so the recommendation moved to the
+    meters and that fix was demoted to a free rider. The draft is kept in the Corrections log,
+    not overwritten.
+  </div>
+
+  <h2>The three options</h2>
+
+  <article class="proposal ranked top">
+    <div class="phead">
+      <span class="rank r1">Rank 01</span>
+      <h3 class="ptitle">Put the two meters on a daily rail</h3>
+      <span class="kind">build</span>
+    </div>
+    <p class="rationale">
+      Both instruments already exist, compile and carry controls: they answer the fleet's two
+      most-repeatedly-wrong questions without spending a model call.
+    </p>
+    <div class="tags">
+      <span class="tag t-high">Payoff: high</span>
+      <span class="tag t-eff">Effort: low–med</span>
+      <span class="tag t-eff">Compounding</span>
+    </div>
+    <details>
+      <summary>Why it wins</summary>
+      <div class="detail">
+        <p><b>"Is the running process executing the code on disk?"</b> was answered wrong for
+        24 hours on 2026-11-07 while every gate printed green. <b>"Did the last bet leave
+        anything on disk?"</b> is answered today: 1 of 6.</p>
+        <p>The November market wave — eve 1.0, UAEF, LangSmith, Azure, kagent — all shipped
+        <i>trace scoring</i>. Trace scoring is structurally blind to a process holding a stale
+        module. That gap is unclaimed, and a daily meter is what claims it.</p>
+        <p><b>Tradeoff:</b> a meter nobody reads is decoration. The whole bet is that output
+        lands where it gets acted on, not in a folder of JSON files.</p>
+      </div>
+    </details>
+  </article>
+
+  <article class="proposal ranked">
+    <div class="phead">
+      <span class="rank">Rank 02</span>
+      <h3 class="ptitle">Remove the dead fallback slot</h3>
+      <span class="kind">repair</span>
+    </div>
+    <p class="rationale">
+      Slot 4 of <code>fallback.json</code> is a model with <b>493 failures in 493 runs</b> and
+      zero rescues — one line to fix, and it stops the fleet mis-measuring itself.
+    </p>
+    <div class="tags">
+      <span class="tag t-med">Payoff: medium</span>
+      <span class="tag t-high">Effort: trivial</span>
+      <span class="tag t-eff">Hygiene</span>
+    </div>
+    <details>
+      <summary>Why it is no longer Rank 1</summary>
+      <div class="detail">
+        <p>It was drafted first on a capacity theory: ~16% of recent runs are routed into a slot
+        that cannot succeed. The kill-test measured that theory and killed it —
+        <b>0 clean finishes in 493 attempts</b>, so the slot has never rescued a run.</p>
+        <p>It still belongs on the next pass: 24% of November's runs are labelled
+        <code>rate_limit</code> when they are really one misconfigured model, which has been
+        corrupting the fleet's own failure analysis. Median ~107 s wasted per doomed attempt.</p>
+        <p><b>Not mine to change:</b> this edits the Commander's model ladder and belongs to the
+        engineer's slot. The directive puts the evidence in front of him.</p>
+      </div>
+    </details>
+  </article>
+
+  <article class="proposal ranked">
+    <div class="phead">
+      <span class="rank">Rank 03</span>
+      <h3 class="ptitle">Find where the empty runs die</h3>
+      <span class="kind">research</span>
+    </div>
+    <p class="rationale">
+      <b>1,003 of 1,299 runs since 2026-11-10 produced zero artifacts (77.2%)</b> — the largest
+      number on the board, and the fleet does not know the cause.
+    </p>
+    <div class="tags">
+      <span class="tag t-high">Payoff: high</span>
+      <span class="tag t-low">Effort: med–high</span>
+      <span class="tag t-eff">Diagnosis</span>
+    </div>
+    <details>
+      <summary>Why it waits</summary>
+      <div class="detail">
+        <p>Per-agent artifact rates since 2026-11-10: nightwatch 39.6%, writer 19.5%,
+        webdesigner 19.3%, publisher 13.4%, researcher 11.2%, scout 7.0%,
+        <b>engineer 6.8%</b>. Two populations, a 6× spread, same fleet — that is a real signal.</p>
+        <p><b>Tradeoff:</b> this is diagnosis, and the fleet's diagnosis-to-fix conversion is its
+        weakest link. The risk is a beautiful report and a seventh unlanded bet — exactly the
+        shape of the 2026-11-14 regulatory-agent bet.</p>
+      </div>
+    </details>
+  </article>
+
+  <h2>Recommendation</h2>
+  <div class="rec">
+    <h3>Ship the meters; let the ladder fix ride along</h3>
+    <p>
+      Rank 01 wins on leverage per unit of Commander time. Both instruments exist, compile, have
+      reports and controls, and need no model call. The drift meter covers <b>16 attributable
+      processes</b> and found <b>1 real debt file</b>; the bet ledger turned six cycles of prose
+      into a number.
+    </p>
+    <p>
+      Rank 02 costs one line, so it goes on the same pass rather than a cycle of its own.
+      Rank 03 holds the largest prize and should follow — diagnosis without a lifecycle meter is
+      precisely how the last five bets died.
+    </p>
+  </div>
+
+  <h2>Riskiest assumption</h2>
+  <div class="risk">
+    <h3>That a meter which runs automatically gets read</h3>
+    <p>
+      The station already has gates that print green and are ignored. The failure mode is a
+      seventh silent script. Everything here depends on the output landing somewhere that gets
+      acted on — a Chief triage note, a Publisher dispatch, a widget — not a JSON file sitting
+      next to eighteen other JSON files.
+    </p>
+  </div>
+
+  <h2>Kill-test</h2>
+  <div class="proposal">
+    <div class="phead"><h3 class="ptitle">Five days, count reads not runs</h3></div>
+    <p class="rationale">
+      Each meter must appear in one artifact that is <b>not</b> a Strategy directive, and the bet
+      ledger must gain at least one new bet after 2026-11-24.
+    </p>
+    <details>
+      <summary>The test that already fired</summary>
+      <div class="detail">
+<pre>dead-model runs: 493  clean finishes: 0
+VERDICT: COSMETIC — remove it, but it returns zero runs</pre>
+        <p>Predicted before the run, and it is why Rank 1 changed. If the five-day read test
+        also fails, Option 2 is decoration and the next cycle stops building instruments and goes
+        straight to Rank 03.</p>
+      </div>
+    </details>
+  </div>
+
+  <h2>Measured this cycle</h2>
+  <div class="metrics">
+    <div class="metric"><span class="n bad">1 of 6</span><span class="l">recent BUILD bets that left an artifact on disk</span></div>
+    <div class="metric"><span class="n bad">77.2%</span><span class="l">runs since 2026-11-10 producing zero artifacts (1,003 / 1,299)</span></div>
+    <div class="metric"><span class="n bad">493 / 493</span><span class="l">failures in the live ladder's fourth fallback slot</span></div>
+    <div class="metric"><span class="n warn">16 days</span><span class="l">fleet bus cold — last written 2026-11-08</span></div>
+    <div class="metric"><span class="n warn">1 file</span><span class="l">process/code drift across 16 attributable processes</span></div>
+    <div class="metric"><span class="n ok">6 jobs</span><span class="l">enabled cron slots that DO read the directive stream</span></div>
+  </div>
+
+  <h2>What the sweep changed</h2>
+  <div class="sweep">
+    <ul>
+      <li><b>The market moved to proving agents work.</b> eve 1.0 rebuilt tracing on OpenTelemetry;
+      UAEF names the exact "did this change help?" problem and scores 36 metrics across 7
+      dimensions; LangSmith rebuilt around one agent record; Azure made cross-agent debugging a
+      product. All of it rates a <i>trace</i>.</li>
+      <li><b>Nobody sells the process check.</b> G2 reports only <b>14%</b> of organisations have
+      real-time observability into unusual agent behaviour and just <b>27%</b> keep a central
+      agent registry. Deloitte scored 25 platforms across 7 categories on 12 criteria including
+      governance and lifecycle management — and grades the <i>quality of evidence</i> as robust,
+      vendor-only or unverifiable. Not one of those criteria is "does the running process hold
+      the code on disk."</li>
+      <li><b>Subagent inference got cheap, which makes a dead slot cost more.</b> Muse Ember at
+      $0.10/$0.50 per 1M (vendor table: 37.8 on AutomationBench-AA vs 13.9 for Claude Haiku 5.5),
+      Qwen4-Max input at $1.5 with $0.075 cache-hit (vendor-reported −62% cost per task),
+      Gemini 4 Hydrogen flat at $1.50/$7.50 — the tier this fleet's fallback chain runs on is
+      priced like commodity, yet one rung of that chain has never completed a run.</li>
+      <li><b>The production gap is real and quantified.</b> HFS: only <b>26%</b> of agentic
+      initiatives reach production, <b>43%</b> of spend stalled, and stalled spend <i>rises</i> to
+      54% at scale. Gartner: <b>42%</b> of enterprises plan agents by end-2026 but only <b>22%</b>
+      capture significant value from generative AI — capability deployed is not value captured,
+      exactly the shape of this fleet's 6 consumer jobs reading a stream that produces little.</li>
+    </ul>
+  </div>
+
+  <footer>
+    Generated by STRATEGIST aboard STARNET station, 2026-11-24.<br>
+    Every fleet figure above is reproducible from
+    <code>fleet/directives/drift_meter_all_2026-11-24.py</code>,
+    <code>fleet/directives/bet_ledger_2026-11-24.py</code>,
+    <code>fallback.json</code> and <code>runs.jsonl</code> at the freeze printed in the directive.<br>
+    External sources fetched in full: vercel.com &middot; aws.amazon.com &middot; langchain.com &middot;
+    solo.io &middot; techcommunity.microsoft.com &middot; agentrun.ai &middot; oumi.ai &middot;
+    research.meta.ai &middot; blog.google &middot; openai.com &middot; alibabagroup.com &middot;
+    hfsresearch.com &middot; sell.g2.com &middot; gartner.com &middot; deloitte.com
+  </footer>
+
+</div>
+</body>
+</html>

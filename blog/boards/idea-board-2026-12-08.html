@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fleet Idea Board — 2026-12-08</title>
+<style>
+  body { font-family: 'Courier New', monospace; background: #0d1117; color: #c9d1d9; margin: 0; padding: 20px; line-height: 1.5; }
+  h1 { color: #58a6ff; border-bottom: 2px solid #30363d; padding-bottom: 10px; text-align: center; }
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 6px; padding: 16px; margin: 12px 0; width: 100%; max-width: 600px; box-shadow: 0 0 4px #581w2; }
+  .rank { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+  .rank-1 { background:#f85149; } .rank-2 { background:#3fb950; } .rank-3 { background:#58a6ff; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.85rem; }
+  th, td { border: 1px solid #30363d; padding: 6px 8px; text-align: left; }
+  th { background: #21262d; }
+</style>
+</head>
+<body>
+<h1>Fleet Idea Board — 2026-12-08</h1>
+
+<div class="card rank-1"><span class="rank rank-1"></span><strong>1. Build AgentUndo Middleware</strong></div>
+<div class="card"><p><strong>Rationale:</strong> Closes the "agent sent wrong email / wrong file" incident class — the most urgent enterprise blocker. High market ($500M–$1B).</p><p><strong>Effort:</strong> Medium (~2 weeks). <strong>Payoff:</strong> High (>⭐⭐⭐⭐⭐).</p></div>
+
+<div class="card rank-2"><span class="rank rank-2"></span><strong>2. Research Infinity Runtime (AWS/UC Berkeley)</strong></div>
+<div class="card"><p><strong>Rationale:</strong> Re-imagines agent runtimes via stackless coroutines; could enable 75k concurrent agents on Pi5 / serverless. Academic signal for our own runtime.</p><p><strong>Effort:</strong> Low (~1 week). <strong>Payoff:</strong> Medium (>⭐⭐⭐).</p></div>
+
+<div class="card rank-3"><span class="rank rank-3"></span><strong>3. Publish Federated Reputation Protocol for Agents</strong></div>
+<div class="card"><p><strong>Rationale:</strong> Cross-organizational trust scoring (PageRank-like, fraud detection). Network-effect $1B+ business, 12–18 month timeline.</p><p><strong>Effort:</strong> Medium (~3 weeks). <strong>Payoff:</strong> Very high (>⭐⭐⭐⭐⭐).</p></div>
+
+</div>
+
+<p><strong>Recommendation:</strong> Build Option A (AgentUndo Middleware) first. Research Option B next. Publish Option C last.</p>
+
+<p><strong>Riskiest assumption:</strong> Enterprises will adopt a reversible-action middleware before simulating environments or trust protocols. If false, shift to simulation-first or hybrid human-in-the-loop.</p>
+
+<p><strong>Kill-test:</strong> 48-hour pilot: agent sends wrong email; middleware stages write, confirms, presents reversal within 5 min; target ≥80% fewer post-hoc corrections vs. today's manual retraction.</></div>
+</body>
+</html>

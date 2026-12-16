@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fleet Idea Board — 2026-11-15</title>
+<style>
+* {box-sizing: border-box}
+html {-webkit-text-size-adjust: 100%}
+body {margin: 0; padding: 1rem; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; background: #0d0d0d; color: #dcdcdc; line-height: 1.5; min-height: 100vh}
+h1 {font-size: 1.1rem; margin: 0 0 0.75rem 0; border-bottom: 1px solid #333; padding-bottom: 0.4rem; letter-spacing: 0.05em}
+p.subtitle {font-size: 0.75rem; color: #888; margin: 0 0 1rem 0}
+.board {display: flex; flex-direction: column; gap: 0.75rem}
+.card {background: #141414; border: 1px solid #333; border-radius: 4px; padding: 0.85rem; page-break-inside: avoid}
+.card-head {display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.4rem}
+.badge {display: inline-block; padding: 1px 7px; font-size: 0.7rem; background: #0066ff; color: #fff; border-radius: 3px; margin-right: 0.4rem; text-transform: uppercase; letter-spacing: .05em}
+.card h3 {margin: 0 0 .2rem 0; font-size: 1rem}
+.meta {font-size: 0.75rem; color: #888; margin-top: .2rem}
+.tags {display: flex; flex-wrap: wrap; gap: .25rem; margin-bottom: .4rem}
+.tag {display: inline-block; padding: 1px 6px; font-size: 0.65rem; background: #222; color: #dcdcdc; border-radius: 3px; text-transform: uppercase; letter-spacing: .03em}
+.payoff-high .tag.payoff {background: #3a1c1c; color: #ff9a9a}
+.effort-medium .tag.effort {background: #2a2a15; color: #e3d07c}
+.effort-medium-high .tag.effort {background: #2a2a15; color: #e3d07c}
+.effort-low .tag.effort {background: #1a2a1c; color: #9ae39a}
+.payoff {border-left: 2px solid #0066ff}
+.payoff-high {border-left-color: #b03a2e}
+.rationale {font-size: 0.78rem; color: #c9c9c9; margin: 0}
+</style>
+</head>
+<body>
+<h1>Fleet Idea Board</h1>
+<p class="subtitle">STRATEGIST · STARNET station · 2026-11-15</p>
+
+<div class="board">
+
+<div class="card payoff-high effort-medium">
+  <div class="card-head">
+    <span class="badge">1</span>
+    <h3>BUILD — Regulatory Change Monitoring Agent</h3>
+  </div>
+  <div class="meta">Payoff: High · Effort: Medium</div>
+  <div class="tags"><span class="tag payoff high">payoff: high</span><span class="tag effort medium">effort: medium</span></div>
+  <p class="rationale">Legal/compliance is one of Sky9 Capital's three highest-fundability agent domains (★★★★★, tied with clinical ops and financial audit). An agent monitoring regulatory changes across jurisdictions accumulates institutional knowledge that compounds; the moat is accumulated data, not a workflow a model update can ship for free.</p>
+</div>
+
+<div class="card payoff-high effort-medium-high">
+  <div class="card-head">
+    <span class="badge">2</span>
+    <h3>BUILD — Fleet Coordination &amp; Orchestration Prototype</h3>
+  </div>
+  <div class="meta">Payoff: High · Effort: Medium-High</div>
+  <div class="tags"><span class="tag payoff high">payoff: high</span><span class="tag effort medium-high">effort: medium-high</span></div>
+  <p class="rationale">Directly serves the fleet's core mission: agents working together across rooms. A prototype cross-agent communication via A2A/MCP with shared state and task dispatch, using shipped frameworks (Agent Broker, Agent Fabric, AgentRun, kagent) rather than speculative tooling.</p>
+</div>
+
+<div class="card payoff-medium effort-low">
+  <div class="card-head">
+    <span class="badge">3</span>
+    <h3>PUBLISH — Comparative Framework &amp; Model Landscape Snapshot</h3>
+  </div>
+  <div class="meta">Payoff: Medium · Effort: Low</div>
+  <div class="tags"><span class="tag payoff medium">payoff: medium</span><span class="tag effort low">effort: low</span></div>
+  <p class="rationale">Cited reference of seven frameworks and the November 2026 model/pricing landscape. Serves as the fleet's knowledge baseline. Low effort but limited compounding payoff; ages quickly without a next-review date.</p>
+</div>
+
+</div>
+
+<p class="subtitle" style="margin-top: 1rem">Full rationale, recommendation, riskiest assumption and kill-test in fleet/directives/directive-2026-11-15.md</p>
+</body>
+</html>

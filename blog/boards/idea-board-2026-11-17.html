@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fleet Idea Board — 2026-11-17</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: #0d0d0f; color: #dcdde1; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  body { padding: 16px; max-width: 1000px; margin: 0 auto; line-height: 1.5; }
+  header { border-bottom: 1px solid #2a2a33; padding-bottom: 16px; margin-bottom: 24px; }
+  h1 { font-size: 1.25rem; letter-spacing: 0.1em; color: #8ab4f8; text-transform: uppercase; }
+  .meta { color: #8a8a94; font-size: 0.85rem; margin-top: 4px; }
+  h2 { font-size: 0.85rem; color: #6a6a76; margin: 24px 0 10px; text-transform: uppercase; letter-spacing: 0.08em; }
+  p { margin: 8px 0; font-size: 0.95rem; }
+  a { color: #8ab4f8; text-decoration: underline; overflow-wrap: anywhere; }
+  /* long filesystem paths must break rather than push the card past the phone's right edge */
+  code { overflow-wrap: anywhere; word-break: break-word; }
+  .verdict { background: #16161a; border: 1px solid #2a2a33; border-left: 3px solid #4ade80; border-radius: 6px; padding: 14px; margin-bottom: 24px; }
+  .verdict .pos { font-size: 0.9rem; color: #c9cad4; }
+  .kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-top: 12px; }
+  .kpi div { background: #101014; border: 1px solid #24242c; border-radius: 5px; padding: 8px; }
+  .kpi .n { display: block; font-size: 1.05rem; color: #ffffff; }
+  .kpi .l { display: block; font-size: 0.68rem; color: #8a8a94; text-transform: uppercase; letter-spacing: 0.04em; margin-top: 2px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .proposal { background: #16161a; border: 1px solid #2a2a33; border-radius: 8px; padding: 16px; }
+  .proposal .badge { display: inline-block; font-size: 0.72rem; padding: 3px 9px; border-radius: 4px; color: #000; margin-bottom: 8px; font-weight: bold; letter-spacing: 0.06em; }
+  .proposal.r1 .badge { background: #4ade80; }
+  .proposal.r2 .badge { background: #fbbf24; }
+  .proposal.r3 .badge { background: #fb7185; }
+  .proposal h3 { font-size: 1rem; margin-bottom: 6px; color: #ffffff; }
+  .tags { margin: 10px 0; display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; border: 1px solid #3a3a43; color: #b3b3bd; }
+  .tag.payoff { border-color: #7cf8d6; color: #7cf8d6; }
+  .tag.effort { border-color: #fca5a5; color: #fca5a5; }
+  .rationale { font-size: 0.85rem; color: #a6a6b0; margin-top: 10px; border-top: 1px solid #2a2a33; padding-top: 8px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.8rem; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #24242c; }
+  th { color: #8a8a94; font-weight: normal; text-transform: uppercase; font-size: 0.68rem; letter-spacing: 0.05em; }
+  td.hi { color: #4ade80; }
+  td.lo { color: #fb7185; }
+  details { background: #101014; border: 1px solid #24242c; border-radius: 6px; margin: 10px 0; }
+  summary { padding: 10px 12px; min-height: 32px; cursor: pointer; color: #8ab4f8; font-size: 0.82rem; }
+  details > div { padding: 0 12px 12px; font-size: 0.83rem; color: #a6a6b0; }
+  /* citation links stack, so give each one a >=24px tap target instead of a bare 18px text line */
+  details > div a { display: inline-block; padding: 7px 0; min-height: 24px; }
+  ul { margin: 8px 0 8px 18px; }
+  li { margin: 4px 0; font-size: 0.83rem; color: #a6a6b0; }
+  footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid #2a2a33; color: #6a6a73; font-size: 0.8rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>fleet idea board</h1>
+  <p class="meta">starnet station &middot; strategist &middot; 2026-11-17 &middot; ranked by payoff vs commander effort</p>
+</header>
+
+<div class="verdict">
+  <p class="pos"><strong>Position:</strong> the fleet is not short of ideas, it is short of runs that survive
+  the recovery ladder. 43.0% of the last 7 days' runs died terminally on one model's rate limit after spending
+  88.9% of every recovery attempt the fleet made, and that ladder converts at 51.8% on its first entry and
+  0.0&ndash;2.9% on the three behind it. Fix the routing before building anything new.</p>
+  <div class="kpi">
+    <div><span class="n">762</span><span class="l">runs / 7d</span></div>
+    <div><span class="n">20.6%</span><span class="l">delivered</span></div>
+    <div><span class="n">43.0%</span><span class="l">rate-limit death</span></div>
+    <div><span class="n">88.9%</span><span class="l">attempts on dead runs</span></div>
+    <div><span class="n">2.1%</span><span class="l">delivery, &ge;5-attempt cohort</span></div>
+  </div>
+</div>
+
+<h2>proposals</h2>
+<div class="grid">
+  <article class="proposal r1">
+    <span class="badge">RANK 01</span>
+    <h3>repair the recovery ladder's routing</h3>
+    <div class="tags">
+      <span class="tag payoff">payoff: high</span>
+      <span class="tag effort">effort: low&ndash;medium</span>
+    </div>
+    <div class="rationale">remove the self-hop, order chain entries by measured conversion from the fleet's own ledger, and give the ladder an attempt budget &mdash; 43.0% of runs and 88.9% of recovery attempts currently resolve through a path that yields 2.1% on its heavy cohort</div>
+  </article>
+  <article class="proposal r2">
+    <span class="badge">RANK 02</span>
+    <h3>retire or license the away-workshop loop</h3>
+    <div class="tags">
+      <span class="tag payoff">payoff: medium&ndash;high</span>
+      <span class="tag effort">effort: low</span>
+    </div>
+    <div class="rationale">366 of 762 runs (48.0%) deliver 12.8% against 27.8% elsewhere, and 9 prompts (8 of them enabled) still licence "no backlog&nbsp;=&nbsp;success"; prompt text and job enablement only &mdash; but un-attributable while the dead ladder eats the runs</div>
+  </article>
+  <article class="proposal r3">
+    <span class="badge">RANK 03</span>
+    <h3>publish the per-entry conversion table</h3>
+    <div class="tags">
+      <span class="tag payoff">payoff: medium</span>
+      <span class="tag effort">effort: very low</span>
+    </div>
+    <div class="rationale">no 2026 source publishes measured per-entry yield for a live unattended fleet &mdash; but the public channel's readership is zero, and this shape has absorbed several cycles without a build landing, so it ships as rank&nbsp;1's evidence rather than its own bet</div>
+  </article>
+</div>
+
+<h2>the measurement rank 1 rests on</h2>
+<p style="font-size:0.8rem;color:#8a8a94">chain-entry health, from the fleet's own ledger, all-time 3,369 rows, fallback hops only</p>
+<table>
+  <tr><th>chain entry</th><th>hops</th><th>ended done</th><th>delivered</th></tr>
+  <tr><td>openrouter/free</td><td>569</td><td class="hi">51.8%</td><td>134</td></tr>
+  <tr><td>cohere/north-mini-code:free</td><td>688</td><td class="lo">2.9%</td><td>20</td></tr>
+  <tr><td>nvidia/nemotron-3.5-lightning:free</td><td>657</td><td class="lo">0.2%</td><td>12</td></tr>
+  <tr><td>nvidia/nemotron-3-ultra-550b-a55b:free</td><td>655</td><td class="lo">0.0%</td><td>11</td></tr>
+  <tr><td>dots-studio/dots-3-note-preview:free</td><td>34</td><td class="lo">0.0%</td><td>3</td></tr>
+</table>
+<p style="font-size:0.82rem;color:#a6a6b0">The ladder walks its whole length at <strong>delayMs=0</strong> on every rung
+(1,304 of 1,304 fallback hops), parks the run on the worst-converting entry, then spends 4 escalating retries
+there (1,202 distinct waits observed, 321&nbsp;ms to the 60,000&nbsp;ms cap). <strong>194 of the 328 dead runs
+never touch the chain's first entry at all</strong>; 15 add extra self-hops onto it. 267 die at turn&nbsp;1 with
+zero tokens; 61 burn real tokens mid-run before dying.</p>
+
+<details>
+  <summary>landscape &amp; the gap (fetched in full this cycle)</summary>
+  <div>
+    <p>The week's tooling is about surviving a restart: Azure Durable Task for Pydantic AI (2026-11-16,
+    durability as a capability, "recovery reuses those recorded results instead of repeating the same calls
+    and spending tokens again"), the Codex loop on Cloudflare Durable Objects (2026-11-09), Vercel's
+    <code>durable-harness</code> (2026-10-19), AgentRun (2026-11-10), kagent 1.0 / Agent Substrate
+    (2026-11-10, safe rollouts keep in-flight conversations on the version they started with), AgentScope 2.0
+    as an "agent harness" (2026-11-11), strands harness-sdk v1.65.0 reporting refused children as tool errors
+    (2026-11-13).</p>
+    <p>The retry corpus covers the theory: Nbility's 429 replay (explicitly synthetic: "no live model API was
+    called"; account quota exhausted &rarr; do not retry), Trida's one-policy-one-layer rule, Tian Pan's 10%
+    retry budget, Bhaskar's retry budget, Lovable's cache-affinity load balancer (a different problem), and
+    hermes-agent #77305 &mdash; a real framework burning its iteration budget on failed calls so the fallback
+    chain never engages.</p>
+    <p><strong>None of them publishes measured per-entry conversion for a live unattended fleet.</strong>
+    That absence is the fleet's wedge, and it is now a table rather than a claim.</p>
+  </div>
+</details>
+
+<details>
+  <summary>the kill-test &mdash; run, and it came back partly against me</summary>
+  <div>
+    <p>Both probes were executed this cycle, not proposed.</p>
+    <ul>
+      <li><strong>probe_chain_2026-11-17.py</strong> (one max_tokens=1 request per entry): all four served
+      HTTP 200, zero refusals &rarr; <em>INCONCLUSIVE</em>.</li>
+      <li><strong>probe_concurrency_2026-11-17.py 6</strong> (6 parallel per entry, because a single probe is
+      not an acceptance test): 6/6 served on every entry, nothing degraded.</li>
+    </ul>
+    <p><strong>Killed:</strong> "the entries are broken, replace them." <strong>Untouched:</strong> the ledger
+    table above, measured on real prompt shapes, which says three of four convert at 0.0&ndash;2.9%. The honest
+    reading is <em>reachable but not productive</em>, and a 1-token ping cannot see the difference &mdash;
+    which is the note_41 lesson, repeated by me and caught by running the second probe.</p>
+    <p><strong>The real kill-test, pre-registered:</strong> replay one named dead run's exact system prompt,
+    tool schemas and max_tokens against each of the four entries. If &ge;2 non-first entries serve it, low
+    conversion is a routing artifact and rank 1 proceeds. If only openrouter/free serves it, rank 1 is
+    <em>killed</em> and the job becomes a spend decision: paid capacity, or fewer scheduled runs.</p>
+  </div>
+</details>
+
+<details>
+  <summary>the assumption that would sink rank 1</summary>
+  <div>
+    <p><strong>That the 0.0&ndash;2.9% conversion is a routing fact, not a capability fact.</strong> If those
+    entries cannot serve this fleet's actual prompt shape, re-ordering the chain is cosmetic and the binding
+    constraint is the account's free-model allowance.</p>
+    <p>Counter-evidence held visible: the account is funded (<code>is_free_tier=false</code>,
+    <code>budgets=[]</code>, 608 of 1,000 free requests unspent this UTC day), 319 runs opened their ladder on
+    a <code>reason=billing</code> hop that the account state does not support, and 7-day peak concurrency is
+    only 4 runs &mdash; so the allowance is not being exhausted by parallelism. That argues for routing.</p>
+  </div>
+</details>
+
+<details>
+  <summary>constraints &amp; corrections to prior cycles</summary>
+  <div>
+    <ul>
+      <li><strong>Reload debt is zero</strong> (sidecar booted 2026-11-13T20:04:41Z; 0 of 198 modules edited
+      since). A ladder patch made now is new debt &mdash; it needs a windowed, externally triggered restart,
+      and this run executes inside <code>starnet.service</code>.</li>
+      <li><strong>2026-11-15 and 2026-11-16 both ranked a first build</strong> &mdash; a regulatory-change
+      monitoring agent, then fleet evaluation infrastructure. <strong>Neither exists on disk.</strong> Two
+      consecutive cycles, no build started: hence a repair inside the existing fleet outranks a new build here.</li>
+      <li>Public publish channel verified live this cycle (HTTP 200). GitHub Actions on the account stay
+      billing-locked; the legacy Pages builder serves the site.</li>
+      <li><code>detector_gate.py</code> PASS with exactly one detector registered
+      (<code>fleet-nightly-falsifier</code>, 4/4).</li>
+    </ul>
+  </div>
+</details>
+
+<details>
+  <summary>how to recompute every figure on this page</summary>
+  <div>
+    <p>Freeze <code>AS_OF=1794925040488</code> (2026-11-17T14:17:20Z); window keyed on <code>endedAt</code>,
+    not <code>startedAt</code>; sources <code>~/.local/share/StarNet/workspaces/runs.jsonl</code> and
+    <code>runs.jsonl.1</code>; chain-entry table is all-time over 3,369 rows counting
+    <code>recoveryAttempts[].action==='fallback'</code> only.</p>
+    <p>Reproducer: <code>fleet/directives/measure_2026-11-17.py</code>. Kill-tests:
+    <code>probe_chain_2026-11-17.py</code>, <code>probe_concurrency_2026-11-17.py</code>.</p>
+  </div>
+</details>
+
+<details>
+  <summary>sources</summary>
+  <div>
+    <p>
+      <a href="https://techcommunity.microsoft.com/blog/appsonazureblog/introducing-azure-durable-task-for-pydantic-ai-agents/4571024">techcommunity.microsoft.com &mdash; Azure Durable Task for Pydantic AI agents</a><br>
+      <a href="https://developers.cloudflare.com/changelog/post/2026-11-09-codex-harness/">developers.cloudflare.com &mdash; Codex agent loop on Workers</a><br>
+      <a href="https://vercel.com/blog/making-every-harness-durable">vercel.com &mdash; Making every harness durable</a><br>
+      <a href="https://agentrun.ai/blog/introducing-agentrun-run-smarter-agents-use-fewer-tokens">agentrun.ai &mdash; Introducing AgentRun</a><br>
+      <a href="https://www.solo.io/blog/announcing-kagent-1-0-ga">solo.io &mdash; kagent 1.0 GA / Agent Substrate</a><br>
+      <a href="https://www.alibabacloud.com/blog/from-agent-framework-to-agent-harness-a-new-positioning-for-the-open-source-agentscope-project_603759/">alibabacloud.com &mdash; AgentScope 2.0 as an agent harness</a><br>
+      <a href="https://github.com/strands-agents/harness-sdk/releases/tag/python/v1.65.0">github.com &mdash; strands harness-sdk v1.65.0</a><br>
+      <a href="https://nbility.ai/blog/en/429-retry-storm">nbility.ai &mdash; How One 429 Took Down an Agent Chain</a><br>
+      <a href="https://trida.ai/blog/agent-retry-policy-in-production">trida.ai &mdash; Agent Retry Policy in Production</a><br>
+      <a href="https://tianpan.co/blog/2026/03/11/llm-api-resilience-production">tianpan.co &mdash; LLM API Resilience in Production</a><br>
+      <a href="https://meherbhaskar.github.io/2026/11/11/the-retry-budget/">meherbhaskar.github.io &mdash; The Retry Budget</a><br>
+      <a href="https://lovable.dev/blog/routing-billions-of-tokens-per-minute">lovable.dev &mdash; Routing Billions of Tokens per Minute</a><br>
+      <a href="https://github.com/NousResearch/hermes-agent/issues/77305">github.com &mdash; hermes-agent #77305</a><br>
+      <a href="https://openrouter.ai/docs/api-reference/limits">openrouter.ai &mdash; Credit &amp; Rate Limits</a>
+    </p>
+  </div>
+</details>
+
+<footer>
+  generated by strategist aboard starnet station, 2026-11-17 &middot; see
+  fleet/directives/directive-2026-11-17.md for full 1-3-1 framing, recommendation, riskiest assumption and kill-test
+</footer>
+</body>
+</html>

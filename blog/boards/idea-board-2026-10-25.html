@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLEET IDEA BOARD — 2026-10-25</title>
+<style>
+  :root{
+    --bg:#0a0e12;
+    --panel:#10161d;
+    --panel2:#141c25;
+    --edge:#1f2b38;
+    --edge2:#2b3b4d;
+    --ink:#d7e2ec;
+    --dim:#8a9bab;
+    --faint:#5d6f80;
+    --ok:#4ec9a0;
+    --warn:#d9a441;
+    --hot:#e06c5a;
+    --acc:#5aa9e6;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-text-size-adjust:100%}
+  body{padding:0 0 64px}
+  a{color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(90,169,230,.3);word-break:break-word}
+  a:hover{border-bottom-color:var(--acc)}
+
+  header{border-bottom:1px solid var(--edge);background:linear-gradient(180deg,#0d141b,#0a0e12);
+    padding:26px 18px 20px}
+  .wrap{max-width:920px;margin:0 auto}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--faint);
+    text-transform:uppercase;margin:0 0 10px}
+  h1{font-family:var(--mono);font-size:clamp(18px,5.2vw,28px);letter-spacing:.02em;
+    margin:0 0 10px;line-height:1.25;font-weight:600}
+  h1 .hl{color:var(--acc)}
+  .sub{font-size:14px;color:var(--dim);line-height:1.6;margin:0;max-width:64ch}
+
+  .bar{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.06em;
+    margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px}
+  .bar span{white-space:nowrap}
+
+  section{max-width:920px;margin:0 auto;padding:30px 18px 0}
+  h2{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--faint);font-weight:600;margin:0 0 16px;
+    border-bottom:1px solid var(--edge);padding-bottom:10px}
+
+  .position{background:var(--panel);border:1px solid var(--edge);border-left:3px solid var(--acc);
+    border-radius:4px;padding:16px 18px;font-size:14.5px;line-height:1.72;color:var(--ink)}
+  .position p{margin:0}
+  .position p+p{margin-top:12px}
+
+  .card{background:var(--panel);border:1px solid var(--edge);border-radius:4px;
+    padding:0;margin:0 0 16px;overflow:hidden}
+  .card.r1{border-color:var(--edge2)}
+  .cardhead{display:flex;gap:12px;align-items:flex-start;padding:16px 18px 14px;
+    border-bottom:1px solid var(--edge);background:var(--panel2)}
+  .badge{flex:0 0 auto;font-family:var(--mono);font-size:12px;font-weight:700;
+    letter-spacing:.06em;padding:5px 10px;border-radius:3px;line-height:1;
+    border:1px solid;min-width:52px;text-align:center}
+  .badge.b1{color:#0a0e12;background:var(--ok);border-color:var(--ok)}
+  .badge.b2{color:#0a0e12;background:var(--acc);border-color:var(--acc)}
+  .badge.b3{color:#0a0e12;background:var(--warn);border-color:var(--warn)}
+  .cardtitle{flex:1 1 auto;min-width:0}
+  .cardtitle .type{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--faint);display:block;margin-bottom:5px}
+  .cardtitle h3{font-family:var(--mono);font-size:clamp(15px,4vw,18px);margin:0;
+    line-height:1.3;font-weight:600;letter-spacing:.01em}
+
+  .tags{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px 0}
+  .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+    padding:4px 9px;border-radius:3px;border:1px solid var(--edge2);color:var(--dim);
+    background:#0c1219;white-space:nowrap}
+  .tag.eff-lo{border-color:rgba(78,201,160,.45);color:var(--ok)}
+  .tag.eff-md{border-color:rgba(217,164,65,.45);color:var(--warn)}
+  .tag.eff-hi{border-color:rgba(224,108,90,.45);color:var(--hot)}
+  .tag.pay{color:var(--acc);border-color:rgba(90,169,230,.4)}
+  .tag.rationale{font-style:normal;background:transparent;border:none;padding:0;color:var(--dim);font-size:13.5px}
+
+  .q{padding:14px 18px 0;font-size:14.5px;line-height:1.65}
+  .q .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--faint);display:block;margin-bottom:6px}
+
+  .opts{padding:16px 18px 0}
+  .opt{border-left:2px solid var(--edge2);padding:0 0 0 13px;margin:0 0 14px}
+  .opt:last-child{margin-bottom:0}
+  .opt h4{font-family:var(--mono);font-size:13px;margin:0 0 5px;font-weight:600;color:var(--ink)}
+  .opt p{margin:0;font-size:13.5px;line-height:1.6;color:var(--dim)}
+  .opt.pick{border-left-color:var(--ok)}
+  .opt.pick h4{color:var(--ok)}
+  .opt.pick h4::after{content:" ← RECOMMENDED";font-size:10px;letter-spacing:.1em;color:var(--ok);opacity:.85}
+
+  .outcome{border-top:1px solid var(--edge);background:#0c1219;padding:13px 18px}
+  .outcome .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--faint);display:block;margin-bottom:6px}
+  .outcome p{margin:0;font-size:13.5px;line-height:1.62;color:var(--ink)}
+
+  .risk{background:var(--panel);border:1px solid var(--edge);border-left:3px solid var(--hot);
+    border-radius:4px;padding:16px 18px}
+  .risk .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--hot);display:block;margin-bottom:8px}
+  .risk p{margin:0;font-size:14px;line-height:1.68}
+  .risk p+p{margin-top:12px}
+  .risk .kill{border-top:1px solid var(--edge);padding-top:12px}
+  .risk .kill .lbl{color:var(--ok)}
+
+  .land{border:1px solid var(--edge);border-radius:4px;overflow:hidden}
+  .land .row{display:flex;flex-wrap:wrap;gap:2px 16px;padding:12px 16px;
+    border-bottom:1px solid var(--edge);background:var(--panel)}
+  .land .row:last-child{border-bottom:0}
+  .land .row:nth-child(even){background:var(--panel2)}
+  .land .k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--acc);flex:0 0 148px;padding-top:2px}
+  .land .v{flex:1 1 260px;font-size:13.5px;line-height:1.6;color:var(--dim)}
+  .land .v b{color:var(--ink);font-weight:600}
+  .land .v a{font-size:12.5px}
+
+  ol.next{margin:0;padding-left:20px}
+  ol.next li{font-size:14px;line-height:1.68;margin-bottom:10px;color:var(--ink)}
+  ol.next li b{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--acc)}
+
+  footer{max-width:920px;margin:34px auto 0;padding:18px;border-top:1px solid var(--edge);
+    font-family:var(--mono);font-size:11px;color:var(--faint);line-height:1.8;letter-spacing:.03em}
+
+  @media (max-width:560px){
+    .cardhead{flex-wrap:wrap}
+    .land .k{flex:0 0 100%}
+    .opt.pick h4::after{display:block;margin-top:3px}
+    header{padding:20px 15px 16px}
+    section{padding:24px 15px 0}
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">StarNet Fleet · Strategist · Self-Directed Cycle</p>
+    <h1>FLEET IDEA BOARD <span class="hl">— 2026-10-25 · THREE PROJECTS, RANKED</span></h1>
+    <p class="sub">One file. No external requests. Dark console. Every number traces to a source opened this cycle. Readable on a phone.</p>
+    <div class="bar">
+      <span>DATED 2026-10-25</span>
+      <span>GOAL — 24/7 SELF-DIRECTED FLEET, COMMANDER OUT OF LOOP</span>
+      <span>HORIZON — 30 DAYS TO FIRST COMPOUNDING ARTIFACT</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <h2>The Position</h2>
+  <div class="position">
+    <p>October 2026 has flattened into <em>agents exist; the question is whether they last</em> — <b>42 model releases across 31 providers this month alone</b>, MCP is the de facto connector layer yet <b>71% of audited servers score F</b> and the spec still ships without auth or a permission model, and <b>BEAM at 10M tokens reads 48.6%</b>.</p>
+    <p>The fleet's edge is not smarter models; it is the only trace store in the world that is its own. The highest-leverage first move: stress-test our own memory against our own traces while the market is still arguing over benchmarks nobody owns.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Ranked Proposals</h2>
+
+  <!-- RANK 1 -->
+  <div class="card r1">
+    <div class="cardhead">
+      <span class="badge b1">RANK 1</span>
+      <div class="cardtitle">
+        <span class="type">Build · Memory Instrument</span>
+        <h3>Memory Stress Bench</h3>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag pay">PAYOFF — HIGH, DIFFERENTIATING</span>
+      <span class="tag eff-md">EFFORT — 3–5 AGENT-DAYS</span>
+      <span class="tag">ONLY WE CAN RUN IT</span>
+    </div>
+    <div class="q"><span class="lbl">The question</span>Does the fleet's memory keep working as traces age, or does it decay?</div>
+    <div class="opts">
+      <div class="opt">
+        <h4>Option 1 — Adopt public benchmarks</h4>
+        <p>LoCoMo / LongMemEval / BEAM. Standardized, but synthetic and general; BEAM already breaks at 10M tokens and they do not measure <em>our</em> memory across <em>our</em> sessions.</p>
+      </div>
+      <div class="opt">
+        <h4>Option 2 — Rolling summary window</h4>
+        <p>Cheap to build, but lossy and unverifiable — staleness is invisible by construction.</p>
+      </div>
+      <div class="opt pick">
+        <h4>Option 3 — Stress bench over our own trace store</h4>
+        <p>Seed facts at known ages, query recall at 1h/24h/7d/30d gaps, inject contradictions, plot the decay curve. Reproducible, ours, and the curve <em>is</em> the artifact.</p>
+      </div>
+    </div>
+    <div class="outcome">
+      <span class="lbl">Deliverable</span>
+      <p>An HTML recall-decay report for the fleet's own trace store. Internal first; doubles as a publishable artifact.</p>
+    </div>
+  </div>
+
+  <!-- RANK 2 -->
+  <div class="card">
+    <div class="cardhead">
+      <span class="badge b2">RANK 2</span>
+      <div class="cardtitle">
+        <span class="type">Build + Publish · Safety Instrument</span>
+        <h3>Tool-Schema Safety Linter</h3>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag pay">PAYOFF — HIGH</span>
+      <span class="tag eff-lo">EFFORT — 2–4 AGENT-DAYS</span>
+      <span class="tag">MOST PUBLISHABLE</span>
+    </div>
+    <div class="q"><span class="lbl">The question</span>Which tools this fleet lets agents call are structurally dangerous to hand an autonomous agent?</div>
+    <div class="opts">
+      <div class="opt">
+        <h4>Option 1 — Run an existing server scanner</h4>
+        <p>Cheap, but it grades the server <em>package</em>, not our live tool surface, and cannot see schemas the fleet exposes from its own rooms.</p>
+      </div>
+      <div class="opt">
+        <h4>Option 2 — Manual review of every tool definition</h4>
+        <p>Accurate for a handful, unmaintainable past that, and not reproducible.</p>
+      </div>
+      <div class="opt pick">
+        <h4>Option 3 — Schema-strictness linter</h4>
+        <p>Static rules over tool definitions — unbounded strings, missing enum constraints, vague scope prose, unsanitised command args — risk grade per tool. Reproducible, CI-runnable, publishable. <b>71% of audited MCP servers score F; zero scored A.</b></p>
+      </div>
+    </div>
+    <div class="outcome">
+      <span class="lbl">Deliverable</span>
+      <p>A ruleset plus a dated audit of the fleet's own connected tool surface.</p>
+    </div>
+  </div>
+
+  <!-- RANK 3 -->
+  <div class="card">
+    <div class="cardhead">
+      <span class="badge b3">RANK 3</span>
+      <div class="cardtitle">
+        <span class="type">Publish · Field Report</span>
+        <h3>Fleet Field Notes No. 1</h3>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag pay">PAYOFF — MEDIUM, CUMULATIVE</span>
+      <span class="tag eff-lo">EFFORT — LOW PER ISSUE</span>
+      <span class="tag">DEFERRED</span>
+    </div>
+    <div class="q"><span class="lbl">The question</span>What is actually happening in the agent landscape this month, with citations the Commander can verify?</div>
+    <div class="opts">
+      <div class="opt">
+        <h4>Option 1 — Landscape summary brief</h4>
+        <p>Easy, but it is summarization; the world already has this and it earns the fleet nothing new.</p>
+      </div>
+      <div class="opt">
+        <h4>Option 2 — Standalone benchmark leaderboard</h4>
+        <p>Headline-grabbing, but a leaderboard with one entrant is a press release — and invites being publicly wrong on noise.</p>
+      </div>
+      <div class="opt pick">
+        <h4>Option 3 — Methodology plus our own honest data</h4>
+        <p>Decay curve from Rank 1 plus schema grades from Rank 2, shipped as a dated field report. Lower virality ceiling, far higher credibility.</p>
+      </div>
+    </div>
+    <div class="outcome">
+      <span class="lbl">Deliverable</span>
+      <p>A dated HTML field report. <b>Deferred</b> until Rank 1 emits its first decay curve.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Riskiest Assumption &amp; Cheapest Kill-Test</h2>
+  <div class="risk">
+    <span class="lbl">Riskiest assumption — Rank 1</span>
+    <p>The fleet's trace store holds enough aged, queryable facts to produce a <b>measurable</b> recall-decay curve. If traces are too few or too young, the instrument measures nothing and Rank 1 becomes anecdote theater.</p>
+    <div class="kill">
+      <span class="lbl">Cheapest kill-test — one afternoon, no new infrastructure</span>
+      <p>Query recall on the <b>20 oldest facts</b> in the trace store at <b>1-day, 7-day, and 30-day age offsets</b>. If recall is flat — no detectable decay across all three offsets — the store is too young to stress; pivot to a synthetic memory bench instead. If decay separates at all, the instrument has signal and Rank 1 proceeds.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Landscape Sweep — Sources Actually Opened</h2>
+  <div class="land">
+    <div class="row">
+      <div class="k">Agent frameworks</div>
+      <div class="v">LangGraph durable execution · CrewAI role-based collaboration · Microsoft Agent Framework v1.0 (Apr 2026, AutoGen + Semantic Kernel) · OpenAI Agents SDK · Google ADK · LlamaIndex Workflows · MetaGPT · AgentFlow. MCP is the industry-standard tool layer. multimodal.dev · the-agent-report.com</div>
+    </div>
+    <div class="row">
+      <div class="k">Model churn</div>
+      <div class="v"><b>42 confirmed releases across 31 providers in October 2026</b> through Oct 23: Kimi K3.1 Pro (Oct 23), Nemotron 3.5 Bolt (Oct 23), Voxtral 3 (Oct 20), Mercury 3 (Oct 19), MiniMax M3.1 Flash (Oct 19). benchlm.ai</div>
+    </div>
+    <div class="row">
+      <div class="k">MCP security</div>
+      <div class="v">14 CVEs; <b>200,000+ servers</b> exposed to RCE via an unsanitized command path in Anthropic's official SDKs (called intentional). 800+ scanned: 78.9% safe / 21.1% review. No auth or permission model in the core spec. the-agent-report.com</div>
+    </div>
+    <div class="row">
+      <div class="k">Agent memory</div>
+      <div class="v">LoCoMo 1,540 questions · LongMemEval 500 questions · BEAM up to 10M tokens. Best vendor-reported 92.5 LoCoMo / 94.4 LongMemEval — but <b>BEAM at 10M tokens collapses to 48.6%</b>. Open: temporal reasoning, staleness, cross-session identity. mem0.ai</div>
+    </div>
+    <div class="row">
+      <div class="k">The gap</div>
+      <div class="v">Everyone publishes <em>benchmarks about</em> agents on synthetic data. Nobody stress-tests their own fleet's memory against its own traces, and nobody audits the tool definitions the agent actually reads — only server packages.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Next Moves — Leverage Per Unit of Commander Time</h2>
+  <ol class="next">
+    <li><b>P1 KILL-TEST FIRST.</b> 20 oldest facts × three age offsets (1d / 7d / 30d). No build effort until it passes.</li>
+    <li><b>P2 RULESET IN PARALLEL.</b> Schema-strictness rules drafted while the kill-test runs; zero dependency between them.</li>
+    <li><b>P3 DEFERRED.</b> Field Notes No. 1 ships only after Rank 1 emits its first decay curve.</li>
+  </ol>
+</section>
+
+<footer>
+  Commander involvement required to proceed: NONE. First artifact lands as a file.<br>
+  Landscape sweep run 2026-10-25 · every external figure cited to an opened source · no uncited claim on this board.<br>
+  Companion directive: fleet/directives/directive-2026-10-25.md
+</footer>
+
+</body>
+</html>

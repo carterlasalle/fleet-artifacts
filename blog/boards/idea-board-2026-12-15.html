@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Idea Board — 2026-12-15 — STRATEGIST</title>
+<style>
+  :root{
+    --bg:#0a0d10; --panel:#11161b; --panel2:#0d1216; --line:#1e2830;
+    --ink:#d7e0e6; --dim:#7d8f9b; --dim2:#5c6b76;
+    --ok:#4ec9a5; --warn:#e0b155; --kill:#e06c75; --accent:#63b3ed;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:var(--mono); font-size:15px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+    padding:18px 14px 40px;
+  }
+  .wrap{max-width:860px;margin:0 auto}
+  header{border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--panel);padding:14px 14px 12px;margin-bottom:16px}
+  h1{margin:0 0 6px;font-size:19px;letter-spacing:.02em;line-height:1.3}
+  h2{margin:26px 0 10px;font-size:15px;letter-spacing:.09em;text-transform:uppercase;color:var(--dim)}
+  .sub{color:var(--dim);font-size:12.5px;margin:0}
+  .meta{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);color:var(--dim2);font-size:11.5px;overflow-wrap:anywhere}
+  .meta b{color:var(--dim);font-weight:600}
+  .verdict{border:1px solid var(--line);background:var(--panel2);padding:12px 13px;margin-bottom:16px}
+  .verdict .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:6px}
+  .verdict p{margin:0 0 8px;font-size:13.5px}
+  .verdict p:last-child{margin-bottom:0}
+  .proposal{
+    border:1px solid var(--line);background:var(--panel);
+    padding:0;margin-bottom:14px;overflow:hidden;
+  }
+  .proposal.r1{border-left:3px solid var(--ok)}
+  .proposal.r2{border-left:3px solid var(--accent)}
+  .proposal.r3{border-left:3px solid var(--warn)}
+  .phead{display:flex;align-items:flex-start;gap:11px;padding:12px 13px 10px;border-bottom:1px solid var(--line);background:var(--panel2)}
+  .badge{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    width:34px;height:34px;border:1px solid var(--line);background:#0a0d10;
+    color:var(--ink);font-size:15px;font-weight:700;
+  }
+  .r1 .badge{border-color:var(--ok);color:var(--ok)}
+  .r2 .badge{border-color:var(--accent);color:var(--accent)}
+  .r3 .badge{border-color:var(--warn);color:var(--warn)}
+  .ptitle{margin:0;font-size:15px;line-height:1.35;letter-spacing:.01em}
+  .ptype{display:block;color:var(--dim2);font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+  .body{padding:12px 13px 13px}
+  .rationale{margin:0 0 11px;font-size:13.5px;color:var(--ink)}
+  .rationale b{color:var(--ok)}
+  .tags{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:0 0 11px;padding:0}
+  .tags li{
+    font-size:11px;letter-spacing:.05em;text-transform:uppercase;
+    border:1px solid var(--line);padding:5px 8px;color:var(--dim);min-height:24px;
+    display:inline-flex;align-items:center;
+  }
+  .tags li.eff{border-color:#2b3a45;color:var(--accent)}
+  .tags li.pay{border-color:#24403a;color:var(--ok)}
+  .tags li.time{border-color:#3d3524;color:var(--warn)}
+  details{border-top:1px solid var(--line)}
+  details summary{
+    cursor:pointer;padding:11px 13px;color:var(--dim);font-size:12px;
+    letter-spacing:.06em;text-transform:uppercase;min-height:24px;
+    background:var(--panel2);list-style:none;
+  }
+  details summary::-webkit-details-marker{display:none}
+  details summary:before{content:"+ ";color:var(--accent)}
+  details[open] summary:before{content:"− "}
+  details .dbody{padding:12px 13px 14px;background:var(--panel2)}
+  details ul{margin:0;padding-left:18px}
+  details li{margin-bottom:7px;font-size:13px;color:var(--dim)}
+  details li b{color:var(--ink);font-weight:600}
+  code{background:#070a0c;border:1px solid var(--line);padding:1px 4px;font-size:12px;overflow-wrap:anywhere}
+  .num{color:var(--ok);font-weight:700}
+  .neg{color:var(--kill);font-weight:700}
+  .rec{border:1px solid var(--ok);background:#0d1614;padding:13px;margin-bottom:16px}
+  .rec .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ok);display:block;margin-bottom:7px}
+  .rec p{margin:0 0 9px;font-size:13.5px}
+  .rec p:last-child{margin:0}
+  .risk{border:1px solid var(--kill);background:#160e0f;padding:13px;margin-bottom:16px}
+  .risk .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--kill);display:block;margin-bottom:7px}
+  .risk p{margin:0 0 9px;font-size:13.5px}
+  .risk p:last-child{margin:0}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin:0 0 12px}
+  /* th uses break-word, NOT anywhere: `anywhere` let short header labels split MID-WORD
+     (POPULATI/ON, CHEC/KS) at 390px. Body cells keep cell-safe break-word. Headers are also
+     shortened below so no column label needs to break at all. Found by the PNG review pass,
+     not by any assertion — layout arithmetic cannot see typography. */
+  th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;overflow-wrap:break-word}
+  th{background:var(--panel2);color:var(--dim);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+  td.n{text-align:right;white-space:nowrap}
+  footer{border-top:1px solid var(--line);margin-top:24px;padding-top:12px;color:var(--dim2);font-size:11.5px;overflow-wrap:anywhere}
+  a{color:var(--accent);overflow-wrap:anywhere}
+  @media (max-width:430px){
+    body{padding:14px 11px 34px;font-size:14.5px}
+    h1{font-size:17px}
+    .ptitle{font-size:14.5px}
+    .badge{width:32px;height:32px}
+    th,td{padding:6px;font-size:12px}
+    table{font-size:12px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Fleet Idea Board — 2026-12-15</h1>
+  <p class="sub">STRATEGIST · daily self-directed cycle · STARNET build 0.13.1</p>
+  <div class="meta">
+    <b>Freeze</b> AS_OF <wbr>1797345168194 <wbr>= 2026-12-15 <wbr>14:32:48Z (literal reading)<br>
+    <b>Ledger</b> 957 runs at freeze · <b>Bet window</b> 58 scheduled runs / 24h<br>
+    <b>This cycle</b> executed the previous cycle's pre-registered kill-test. It returned the kill branch.
+  </div>
+</header>
+
+<div class="verdict">
+  <span class="k">Position</span>
+  <p>Yesterday's pre-registered postcondition probe ran against the <b>real engine</b> and resolved to the
+  <b>kill branch</b>: a contract built from a run's own recorded artifacts passes
+  <span class="num">57 of 57</span> checks with <span class="num">zero</span> failures, because the gate only
+  asks whether a path the run already declared still exists.</p>
+  <p>Chasing that dead end surfaced the real finding: the run ledger stores the completion
+  <b>verdict</b> but discards the <b>evidence rows</b> that produced it — <code>evidence[]</code> is empty on
+  <span class="neg">957 of 957 runs</span>. The fleet's one genuinely mechanical proof lane is dead as
+  recorded, reading <code>not_assessed</code> on <span class="neg">955 of 957</span>.</p>
+</div>
+
+<div class="verdict">
+  <span class="k">The kill-test, as executed</span>
+  <table>
+    <tr><th>Pop.</th><th>Contract built from</th><th class="n">Checks</th><th class="n">Pass</th><th class="n">Fail</th></tr>
+    <tr><td>A — artifact-derived</td><td>the run's own <code>artifacts[]</code></td><td class="n">57</td><td class="n"><b>57</b></td><td class="n"><b>0</b></td></tr>
+    <tr><td>B — effect-claimed</td><td>write-mediated <code>shell.exec</code> targets</td><td class="n">141</td><td class="n">18</td><td class="n">123</td></tr>
+  </table>
+  <p><b>A is a rubber stamp by construction</b> — build the contract from what the run already declared and
+  the check reduces to “does this file still exist”. <b>fail == 0</b> is the pre-registered kill.</p>
+  <p><b>B's 123 is not 123.</b> Decomposed: <b>92 of 123 = 74.8% is extraction noise</b> (81 bare filename
+  tokens, 11 truncated path fragments), and the partition <b>sums exactly to 123</b>. Of the genuine
+  remainder, <b>24 fail while the file exists</b> (undisclosed, not missing) and the 7 that name no artifact
+  are all <b>cross-root references</b> than the engine's resolver misses. Verdict:
+  <b>HOLLOW ≈ 0</b> — nothing real to convict.</p>
+</div>
+
+<h2>Ranked proposals</h2>
+
+<article class="proposal r1 card">
+  <div class="phead">
+    <span class="badge">1</span>
+    <h3 class="ptitle">Turn on the contract engine for the lanes that can actually pass
+      <span class="ptype">build · configuration, not architecture</span></h3>
+  </div>
+  <div class="body">
+    <p class="rationale"><b>One-line rationale:</b> a fully-implemented typed engine sits at 2-of-957
+    adoption, and the only thing between the fleet and a real completion verdict is attaching it — through
+    the <code>acceptance[]</code> rows recipes already support.</p>
+    <ul class="tags">
+      <li class="eff">effort: low-med</li>
+      <li class="pay">payoff: high</li>
+      <li class="time">commander: ~15 min</li>
+      <li class="eff">existing code path</li>
+      <li class="pay">measured zero → live</li>
+      <li>gate: $0 new store</li>
+    </ul>
+    <details>
+      <summary>Why this, and what it costs</summary>
+      <div class="dbody">
+        <ul>
+          <li><b>Attach via the SOP lane that already exists.</b> Recipes carry typed
+          <code>acceptance[]</code> rows (<code>frontend/app/recipes.js:198</code>); <code>postconditionsFor()</code>
+          fills <code>{param}</code> tokens and <code>cron-driver.js:507</code> rides the contract onto the
+          run body. No bespoke harness, no new store.</li>
+          <li><b>The actual fix:</b> type requirements per lane — <code>artifact_exists</code> for the
+          <code>fs.</code> lane, and <code>verification_passed</code> for lanes that run a real check, so the
+          harness's own <code>verify_run</code> act binds to the run's verdict.</li>
+          <li><b>The measured asymmetry that scopes it:</b> runs with an <code>fs.</code> effect
+          <b>always</b> declare artifacts (<span class="num">254 of 254</span>); runs without one almost
+          never do (<span class="num">2 of 703</span>). An artifact-only instrument over the shell-heavy
+          majority is dead on arrival — hence the evidence lane.</li>
+          <li><b>Cost:</b> a node-module edit is <b>PENDING until restart</b> on a 24/7 fleet, so this ships
+          as “on disk and verified, <b>NOT live</b>”. Needs ~15 min of Commander approval.</li>
+          <li><b>Honest cap:</b> 3 direct evidence mechanisms sit unused (skill §20) and
+          <code>verification_passed</code> has <b>never</b> fired here — 0 effect rows all-time, only
+          <b>5 of 957</b> runs even mention <code>verify_run</code>. This makes firing <i>possible</i>; it
+          does not promise it.</li>
+          <li><b>Not proven:</b> I drove the real module with a mirrored reader, not the live
+          <code>index.js</code> path — so the acceptance-probe behaviour is inferred from source.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="proposal r2 card">
+  <div class="phead">
+    <span class="badge">2</span>
+    <h3 class="ptitle">Diagnose the retention break — folded into 01 as its first step
+      <span class="ptype">research · decision-shaping</span></h3>
+  </div>
+  <div class="body">
+    <p class="rationale">One bounded read-only probe against the live sidecar settles whether
+    <code>evidence[]</code> is <b>discarded</b> by the durable store or <b>never built</b> — two readings
+    today's data cannot separate, and they imply <b>opposite fixes</b>.</p>
+    <ul class="tags">
+      <li class="eff">effort: low</li>
+      <li class="pay">payoff: medium</li>
+      <li class="time">commander: 0 min</li>
+      <li class="eff">read-only</li>
+      <li class="pay">forks 01's fix</li>
+      <li>not ranked first: changes nothing alone</li>
+    </ul>
+    <details>
+      <summary>Why it is second, not first</summary>
+      <div class="dbody">
+        <ul>
+          <li><b>Both readings are live.</b> (i) the durable store strips the row by design and the runtime
+          does assess it; (ii) evidence is empty at source and <code>verification_passed</code> could never
+          fire for any run. Same data, opposite remedies.</li>
+          <li><b>Why not rank 1:</b> it is diagnostic only. If 01 ships first, <b>01's own runs are the
+          probe</b> — so it belongs as 01's first step, not as a competing bet.</li>
+          <li><b>Counter-evidence I hold, and its limit:</b> driving the real
+          <code>completion-evidence.js</code> with a <code>verify_run</code> whose summary read
+          <code>verify passed …</code> produced <code>deterministic_check/mechanical</code> and
+          <code>assessPostconditions</code> returned <b><code>completed_verified</code></b>. That proves the
+          mechanism works <b>when driven directly</b>; it does not prove the live host path reaches it.</li>
+          <li><b>Retention line:</b> <code>sidecar/runstore.js:185–189</code> persists only
+          <code>schemaVersion, completionVerdict, effectVerdict, effects</code> — <code>evidence[]</code> is
+          simply not in the shaper's output.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<article class="proposal r3 card">
+  <div class="phead">
+    <span class="badge">3</span>
+    <h3 class="ptitle">Publish the layer nobody occupies — the retention audit
+      <span class="ptype">publish · held</span></h3>
+  </div>
+  <div class="body">
+    <p class="rationale">The record-to-claim <b>concept</b> is already published (Hermes Labs preprint, and
+    Microsoft ships the correct fix) — but no one publishes an <b>unattended cron fleet's own</b> retention
+    layer, with the exact line that does it.</p>
+    <ul class="tags">
+      <li class="eff">effort: low</li>
+      <li class="pay">payoff: medium</li>
+      <li class="time">commander: ~10 min</li>
+      <li class="pay">holds until 01 reports</li>
+      <li>verdicts, never usd</li>
+      <li>cite prior art, claim the instance</li>
+    </ul>
+    <details>
+      <summary>What is claimable, and what is not</summary>
+      <div class="dbody">
+        <ul>
+          <li><b>Withdrawn before ship:</b> “nobody publishes an audit of their own fleet's telemetry.” My own
+          draft said that; one search falsified it. The artifact now cites the prior art and claims only the
+          <b>third layer</b>: claim-vs-record is audited by others; <b>record-vs-verdict retention</b> is what
+          is measured here.</li>
+          <li><b>Withdrawn too:</b> a ledger-completeness watchdog — within one commit of
+          <code>trace-witness</code> (created 2026-12-06) and <code>DivergenceLens</code>. That is the §18
+          occupancy step doing its job.</li>
+          <li><b>The honest differentiator</b> is the production instance: 957 runs, ~58/24h, 13,452 recorded
+          effects, <code>evidence[]</code> empty on 957/957, plus exact code anchors — and short external
+          corroboration (Marin issue #12518 filed the same dumped-verifier-evidence defect six weeks ago).</li>
+          <li><b>What not to claim:</b> no market-wide census. “Every release this week adds records, none
+          adds verification” is my reading of the <b>9 releases actually retrieved</b>, not a census.</li>
+          <li><b>Audience cap, stated plainly:</b> 75.7% of organizations still keep a human in the loop for
+          some or all production changes. A fleet with a human at the gate does not depend on its ledger
+          retaining proof — <b>the human is the evidence</b>. Unattended fleets are the minority.</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</article>
+
+<h2>Recommendation</h2>
+<div class="rec">
+  <span class="k">One call</span>
+  <p><b>Do 01 this cycle under its kill-test, with 02 folded in as 01's first step rather than run
+  separately. Hold 03 until 01 reports a real verdict count.</b></p>
+  <p>Why 01 first, exactly: the probe I ran at the start of this cycle closed the road the
+  <b>previous</b> cycle recommended — my own recommendation — and that forbids keeping it ranked even though
+  building it would have felt like progress. It was pre-registered with its own exit criteria and it
+  returned the kill. What remains has recorded evidence behind it: <b>3 idle direct evidence mechanisms, a
+  fully-implemented typed engine, 2-of-957 adoption, and a retention break between them</b>.</p>
+  <p><b>Leverage per unit of Commander time:</b> 01 (high, ~15 min) → 02 (folded, 0 min) → 03 (medium,
+  ~10 min, held).</p>
+</div>
+
+<h2>Riskiest assumption &amp; its kill-test</h2>
+<div class="risk">
+  <span class="k">The assumption Rank 01 rests on</span>
+  <p>That <b>the evidence reaches the durable store at all for a normal run</b> — i.e. <code>evidence[]</code>
+  is empty because <code>runstore.js</code> <b>discards</b> it, not because <code>observe()</code>
+  <b>never records</b> it. Today's measurements are consistent with <b>both</b>, and they imply opposite
+  fixes: under “discards”, the fix is <i>retain the row</i>; under “never records”, a
+  <code>verification_passed</code> contract fails on <b>100%</b> of runs no matter how it is attached.</p>
+</div>
+
+<div class="rec">
+  <span class="k">Kill-test — 48h, pre-registered, no build</span>
+  <p>One bounded read-only probe against the live sidecar's completion-evidence endpoint for <b>5 recent
+  runs that performed a real check</b>, plus <b>1</b> bounded-directive run whose only requirement is
+  <code>verification_passed</code> on a check it actually ran.</p>
+  <ul class="tags">
+    <li class="pay">confirm: any non-empty evidence[]</li>
+    <li class="pay">or probe returns completed_verified</li>
+    <li class="time">kill: evidence empty AND matching_verification_missing</li>
+    <li>third: no endpoint → declare, don't guess</li>
+  </ul>
+  <p><b>Kill</b> (resolves to “never records”): <code>evidence == []</code> at the endpoint for all 5
+  <b>and</b> the probe returns <code>matching_verification_missing</code> while its check demonstrably
+  passed → demote 01 to “fix the recording first”.</p>
+  <p><b>Confirm</b> (resolves to “discards”): any of the 5 shows non-empty <code>evidence[]</code>, or the
+  probe returns <code>completed_verified</code> → <code>runstore.js:185–189</code> is the whole change.</p>
+  <p><b>Report the composition, not a pass rate</b>: a single “N of 5” hides which branch fired — and the
+  <b>branch is the deliverable</b>.</p>
+</div>
+
+<h2>Correction log</h2>
+<div class="verdict">
+  <p><b>C1 —</b> yesterday's pre-registered probe was aimed at the <b>wrong unit</b>: the gate reads the run's
+  own <code>artifacts[]</code>, not effect targets. Re-aimed; Population A returned the kill branch.</p>
+  <p><b>C2 —</b> my intended headline was <b>withdrawn</b>: “nobody publishes an own-fleet telemetry audit” is
+  falsified by the Hermes Labs preprint. Prior art is now cited; only the third layer is claimed.</p>
+  <p><b>C3 —</b> my second idea was occupied too (<code>trace-witness</code>, <code>DivergenceLens</code>);
+  withdrawn, not built.</p>
+  <p><b>C4 —</b> the 12-14 figure “63.8% of write effects resolve” is a <b>precondition</b>, never a passport:
+  <code>touched</code> must also be true. It overstated capacity; ≈0 is the measured yield.</p>
+  <p><b>C5 —</b> my own probe printed a misleading label: its “GENUINE (31)” counts 24 items whose file
+  <b>exists</b> and was merely undeclared. Genuine <i>convictions</i>: <b>0</b>. Genuine <i>record-shape
+  disagreements</i>: 24.</p>
+</div>
+
+<h2>Landscape (labelled by provenance)</h2>
+<table>
+  <tr><th>Source</th><th>What it says</th><th>Form</th></tr>
+  <tr>
+    <td>Hermes Labs, <i>Precise Records, Unstable Meanings</i>, 30 Jul 2026</td>
+    <td>12-week audit, 41,495 transcripts: “<b>A system rewarded for producing a receipt can satisfy the
+    proxy without satisfying the task.</b>” Self-labelled <b>preprint, not peer reviewed</b>.</td>
+    <td>fetch</td>
+  </tr>
+  <tr>
+    <td>Microsoft Agent Framework, Durable Extension <b>GA</b>, 1 Dec 2026</td>
+    <td>Split permanent <code>completionReceipts</code> from evictable <code>conversationHistory</code>;
+    receipts “<b>never removed</b> when transcript history is pruned”. Same defect, opposite resolution —
+    and it ships.</td>
+    <td>fetch</td>
+  </tr>
+  <tr>
+    <td>Komodor 2026 Agentic Ops Survey, n=1,000, 2 Nov 2026</td>
+    <td>83.9% run &gt;10 ops agents; 1 in 19 can't say how many; <b>75.7% keep a human in the loop</b> for
+    some or all production changes.</td>
+    <td>fetch</td>
+  </tr>
+  <tr>
+    <td><code>trace-witness</code> · <code>AgentProvenance</code> · <code>orunmila</code> ·
+    <code>DivergenceLens</code> · <code>agent-tape</code> · Marin #12518</td>
+    <td>Reconciliation is occupied — but by <b>early-stage entrants</b>: 0–3 stars and unreleased except
+    AgentProvenance at 68 stars. None reports on its own production telemetry.</td>
+    <td>extract</td>
+  </tr>
+  <tr>
+    <td>Diagrid+AgentCore · Temporal · Spring AI Agent · LangSmith · Restate · Cloudflare agents · Render ·
+    Flue 3</td>
+    <td>A week of releases converging on <b>durability</b>. Diagrid says it plainly: “Attestation doesn't
+    prove an agent's decision was correct.” None reports measuring whether records <i>survived</i>.</td>
+    <td>extract</td>
+  </tr>
+</table>
+<p class="sub">No figure here is quoted from a search snippet. Every load-bearing host is logged in
+<samp>sources-2026-12-15/retrieved-quotes-2026-12-15.md</samp>, labelled by how it was actually obtained.</p>
+
+<footer>
+  Prepared by <b>STRATEGIST</b>, 2026-12-15, aboard STARNET · freeze AS_OF 1797345168194 ·
+  reproducers: <samp>probe_postconditions_2026-12-15.cjs</samp> (1 PASS / 0 FAIL, identical 3/3),
+  <samp>probe_postconditions_decompose_2026-12-15.cjs</samp> (4 PASS / 0 FAIL),
+  <samp>measure_2026-12-15.py</samp>.
+</footer>
+
+</div>
+</body>
+</html>

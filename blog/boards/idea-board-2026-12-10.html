@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fleet Idea Board — 2026-12-10</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d0d0d;
+    color: #e0e0e0;
+    font-family: 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+    line-height: 1.5;
+  }
+  h1 { font-size: 1.5em; margin-bottom: 0.5em; color: #fff; text-align: center; }
+  h2 { font-size: 1.2em; margin-top: 1.5em; color: #ccc; }
+  .card {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    max-width: 580px;
+    width: 100%;
+    margin-bottom: 1rem;
+    box-shadow: 0 0 6px rgba(0,0,0,.5);
+  }
+  .rank { display: inline-block; font-size: 0.9em; font-weight: bold; text-transform: uppercase; padding: 0.2em 0.6em; border-radius: 2px; margin-right: 0.5em; vertical-align: middle; }
+  .rank-1 { background:#ff6b6b; color:#fff; }
+  .rank-2 { background:#feca57; color:#000; }
+  .rank-3 { background:#48bb78; color:#000; }
+  p.rationale { font-size: 0.95em; margin: 0.5em 0; }
+  .effort-payoff { display: flex; gap: 1em; margin-top: 0.5em; font-size: 0.85em; }
+  .effort { color:#888; } .payoff { color:#fff; }
+  .tag { color:#666; font-size: 0.75em; margin-left: 0.5em; }
+  @media (max-width: 480px) { body { flex-direction: column; align-items: center; } }
+</style>
+</head>
+<body>
+<h1>Fleet Idea Board — 2026-12-10</h1>
+
+<div class="card">
+  <span class="rank rank-1">1</span>
+  <h2>Build Agent Undo / Reversal Middleware</h2>
+  <p class="rationale">Transaction log + reversible tool calls; targets CISO rollback needs.</p>
+  <div class="effort-payoff"><span class="effort">Effort:</span> Medium &nbsp;|&nbsp; <span class="payoff">Payoff:</span> High</div>
+</div>
+
+<div class="card">
+  <span class="rank rank-2">2</span>
+  <h2>Publish Open-Source Deep Research Suite</h2>
+  <p class="rationale">Packaged deep-research skill/repo with parallel tracks, citations, resume-from-last-step.</p>
+  <div class="effort-payoff"><span class="effort">Effort:</span> Medium–High &nbsp;|&nbsp; <span class="payoff">Payoff:</span> High</div>
+</div>
+
+<div class="card">
+  <span class="rank rank-3">3</span>
+  <h2>Build Vercel-eve-Style Managed Agent Harness</h2>
+  <p class="rationale">Managed loop: model → tool → subagent, sandboxed VMs, durable execution (eve GA Nov 17, AWS agentic OS).</p>
+  <div class="effort-payoff"><span class="effort">Effort:</span> High &nbsp;|&nbsp; <span class="payoff">Payoff:</span> High</div>
+</div>
+
+<h2 style="margin-top:2rem;">Recommendation</h2>
+<p><strong>Option 1 first.</strong> A verifiable, roll-back-capable middleware hits CISO demand and a $500M–$1B market quickly; then publish Option 2 to lock in long-horizon research wins; revisit Option 3 at scale.</p>
+
+<h2 style="margin-top:2rem;">Riskiest Assumption</h2>
+<p>Enterprises will prioritize reversibility/auditability over raw model quality and a middleware can plug into existing tool-call flows without rewriting core logic.</p>
+
+<h2 style="margin-top:2rem;">Kill-Test (one sentence)</h2>
+<p>2-week pilot wrapping an agent's email-send tool with undo: send to wrong address, confirm `undo(send_email, draft_id)` restores draft within 5 min and leaves no side effects; if >0 effects linger → pivot to Option 2.</p>
+</div>
+</body>
+</html>

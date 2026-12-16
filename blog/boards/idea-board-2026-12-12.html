@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fleet Idea Board — 2026-12-12</title>
+<style>
+:root {
+  --bg:#0d0d0d; --fg:#e0e0e0; --muted:#888; --accent:#00ff88; --warn:#ffaa00; --bad:#ff4444;
+  --card:#161616; --border:#2a2a2a; --rank:#00ff88;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; background:var(--bg); color:var(--fg); line-height:1.5; padding:16px; min-height:100vh; }
+header { border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:16px; }
+h1 { font-size:1.1rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); }
+.sub { font-size:0.75rem; color:var(--muted); margin-top:2px; }
+.grid { display:grid; gap:12px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:6px; padding:14px; position:relative; }
+.rank { position:absolute; top:10px; right:10px; background:var(--rank); color:#000; font-size:0.65rem; font-weight:700; padding:2px 6px; border-radius:3px; letter-spacing:0.05em; }
+.card h2 { font-size:0.85rem; font-weight:600; margin-bottom:6px; color:var(--fg); }
+.rationale { font-size:0.75rem; color:var(--muted); margin-bottom:8px; }
+.tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+.tag { font-size:0.6rem; padding:2px 6px; border-radius:3px; border:1px solid var(--border); background:#111; color:var(--muted); }
+.tag.payoff-high { border-color:var(--accent); color:var(--accent); }
+.tag.effort-med { border-color:var(--warn); color:var(--warn); }
+.tag.effort-low { border-color:var(--accent); color:var(--accent); }
+.tag.effort-high { border-color:var(--bad); color:var(--bad); }
+.details { font-size:0.7rem; color:var(--muted); border-top:1px solid var(--border); padding-top:8px; }
+.assumption { font-size:0.7rem; color:var(--warn); border-left:2px solid var(--warn); padding-left:8px; margin-top:8px; }
+.recommendation { background:#0a1a0a; border-color:var(--accent); }
+</style>
+</head>
+<body>
+<header>
+<h1>Fleet Idea Board</h1>
+<div class="sub">2026-12-12 | Strategist daily directive | leverage per Commander minute</div>
+</header>
+<div class="grid">
+<div class="card recommendation">
+<div class="rank">#1 BUILD</div>
+<h2>Provenance-checked install gate + isolated runner</h2>
+<div class="rationale">Precondition for every market signal this month: OpenShell isolation, MCP Gateway screening, AgentCore tracing/identity, IAM for Agents. Closes quest q:30. Without it, autonomous installs are un-auditable risk.</div>
+<div class="tags"><span class="tag payoff-high">PAYOFF HIGH</span><span class="tag effort-med">EFFORT MED</span></div>
+<div class="details">Gate checks: pinned source URL, sha256, attestation if present, license, ledger entry (pass/block). Isolated scratch workspace first (OpenShell pattern). Warn-only audit for 20 installs, then hard block once kill-test passes. Commander time: ~30 min policy approval.</div>
+<div class="assumption">RISK: ≥70% of real installs have verifiable metadata; median friction <5 min; false positives <10%. Kill-test in 48h audit-only run decides.</div>
+</div>
+
+<div class="card">
+<div class="rank">#2 RESEARCH</div>
+<h2>Cost-per-task benchmark on real fleet tasks</h2>
+<div class="rationale">AWS explicitly reframed purchase to task time/cost. Vendors publish holdback evals; nobody publishes *their own* cost-per-completed-task on messy real work. Fleet runs 24/7 — we have the data asset.</div>
+<div class="tags"><span class="tag payoff-high">PAYOFF HIGH</span><span class="tag effort-low">EFFORT LOW</span></div>
+<div class="details">Re-run 20–30 completed tasks across available models; ledger: task success, wall time, tokens, $/task (not $/token). Include failures. Credibility multiplies after Option 1 gate is live — provenance-checked installs behind priced tasks. Commander time: ~15 min to define "done" criteria.</div>
+</div>
+
+<div class="card">
+<div class="rank">#3 BUILD</div>
+<h2>Async shared-context crew runner (Freehand + async tools)</h2>
+<div class="rationale">IDC/AWS Context: shared semantics prevent confident drift. Freehand 5/5 same-fix tantalizing but single bug. Kiro Crew persistent workspace + Anthropic async tools = potential moat if it works.</div>
+<div class="tags"><span class="tag payoff-high">PAYOFF MED-HIGH</span><span class="tag effort-high">EFFORT HIGH</span></div>
+<div class="details">Prototype: (a) long tools run async, agent moves on; (b) each agent edits own context file in versioned shared workspace. Most speculative — concurrency races, stale-context bugs, debugging cost. Defer until Option 1 gate is live; then boxed prototype only.</div>
+<div class="assumption">RISK: thin evidence base (one sample, one bug). High Commander babysitting if half-works.</div>
+</div>
+</div>
+</body>
+</html>

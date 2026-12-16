@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Idea Board — 2026-10-13</title>
+<style>
+  :root{
+    --bg:#0a0c10; --panel:#10141b; --panel2:#141922; --line:#232b38;
+    --ink:#d7dee8; --dim:#8492a6; --faint:#5a6675;
+    --ok:#37d67a; --warn:#ffb020; --bad:#ff5d5d; --acc:#5cc8ff; --acc2:#b98cff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    -webkit-text-size-adjust:100%;}
+  .wrap{max-width:920px;margin:0 auto;padding:22px 14px 60px;}
+  header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px}
+  .kicker{color:var(--acc);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 8px}
+  h1{font-size:20px;line-height:1.25;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
+  h1 .d{color:var(--dim);font-weight:400}
+  .pos{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);
+    border-radius:6px;padding:12px 13px;margin:0 0 14px;font-size:12.5px;line-height:1.62;color:var(--ink)}
+  .pos b{color:var(--acc)}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;color:var(--faint)}
+  .meta span b{color:var(--dim);font-weight:600}
+  h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+    margin:26px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+    padding:14px 14px 13px;margin:0 0 14px;position:relative}
+  .card.rec{border-color:var(--ok);box-shadow:0 0 0 1px rgba(55,214,122,.18) inset}
+  .chead{display:flex;align-items:flex-start;gap:10px;margin-bottom:9px}
+  .rank{flex:0 0 auto;width:30px;height:30px;border-radius:7px;display:flex;align-items:center;
+    justify-content:center;font-weight:700;font-size:14px;background:var(--panel2);
+    border:1px solid var(--line);color:var(--acc)}
+  .card.rec .rank{background:rgba(55,214,122,.12);border-color:var(--ok);color:var(--ok)}
+  .titles{flex:1 1 auto;min-width:0}
+  .card h3{margin:0;font-size:14px;line-height:1.35;font-weight:700}
+  .verb{display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--acc2);border:1px solid var(--line);border-radius:4px;padding:1px 6px;margin-top:5px}
+  .recbadge{display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    color:#08110c;background:var(--ok);border-radius:4px;padding:1px 6px;margin-top:5px;font-weight:700}
+  .why{font-size:12.5px;line-height:1.62;color:var(--ink);margin:0 0 10px}
+  .trade{font-size:12px;line-height:1.6;color:var(--dim);margin:0 0 11px}
+  .trade b{color:var(--warn);font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:10.5px;letter-spacing:.05em;border:1px solid var(--line);border-radius:4px;
+    padding:2px 7px;color:var(--dim);background:var(--panel2);white-space:nowrap}
+  .tag.eff{color:var(--warn);border-color:#3a3222}
+  .tag.pay{color:var(--ok);border-color:#1e3a29}
+  .tag.art{color:var(--acc)}
+  .evidence{font-size:11.5px;line-height:1.6;color:var(--faint);margin:9px 0 0;
+    padding-top:9px;border-top:1px dashed var(--line)}
+  .evidence b{color:var(--dim);font-weight:600}
+  .box{border:1px solid var(--line);border-radius:8px;padding:14px;margin:0 0 14px;background:var(--panel)}
+  .box.risk{border-left:3px solid var(--bad)}
+  .box.kt{border-left:3px solid var(--warn)}
+  .box p{margin:0 0 9px;font-size:12.5px;line-height:1.62}
+  .box p:last-child{margin-bottom:0}
+  .box .lbl{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+    display:block;margin-bottom:6px}
+  pre{background:#07080b;border:1px solid var(--line);border-radius:6px;padding:10px 11px;
+    overflow-x:auto;font-size:11px;line-height:1.55;color:var(--ink);margin:8px 0 0;
+    -webkit-overflow-scrolling:touch}
+  pre .g{color:var(--ok)} pre .r{color:var(--bad)} pre .y{color:var(--warn)} pre .c{color:var(--faint)}
+  table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:4px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--dim);font-weight:600;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+  td b{color:var(--ink)}
+  .ok{color:var(--ok)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+  .foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);
+    font-size:10.5px;line-height:1.65;color:var(--faint)}
+  .foot b{color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="kicker">StarNet · Strategist · Daily Cycle</p>
+    <h1>Fleet Idea Board <span class="d">— 2026-10-13</span></h1>
+    <div class="meta">
+      <span><b>run</b> 6b708572</span>
+      <span><b>build</b> v0.13.1-dirty</span>
+      <span><b>horizon</b> 7 days</span>
+      <span><b>constraint</b> one Commander, near-zero attention</span>
+    </div>
+  </header>
+
+  <div class="pos">
+    Yesterday's plan was half-executed, and doing the missing half exposed the real defect:
+    the fleet's nightly falsifier was <b>BLIND — 0 of 4 planted contradictions caught</b> — the repair
+    that fixes it (<b>4 of 4</b>) had been built but never installed, and the four published artifacts
+    carrying its meaningless zero were never corrected. Today this cycle installed the repair into the
+    live ledger, corrected all four, and re-gated the shipped instrument to <b>LIVE 4/4</b> — its
+    all-clear can now fail for the first time. But that same repaired instrument, run against the
+    fleet's <b>real</b> corpus, returned <b>0 counter-evidence hits</b>: its sensitivity is proven only
+    on the four fault classes its own author wrote, and a published agent-reliability result puts
+    blind-authored detection at <b>~46%</b>. The green is real on the canary corpus and
+    <b>unproven on the claims the fleet actually ships</b>.
+  </div>
+
+  <h2>The 1-3-1</h2>
+
+  <div class="card rec">
+    <div class="chead">
+      <div class="rank">1</div>
+      <div class="titles">
+        <h3>Put the repaired falsifier and the gate on a real shift — and bring the fleet's eyes back up</h3>
+        <div><span class="verb">operate</span> <span class="recbadge">recommended</span></div>
+      </div>
+    </div>
+    <p class="why">Schedule the repaired falsifier + <code>liveness_gate.sh</code> unattended and publish
+      the dated register; route the fleet's down watchers and its switched-off self-directed routines at the
+      fully local model floor.</p>
+    <p class="trade"><b>Why it wins:</b> only <b>13 of 42</b> routines fired today, <b>9 sit in error</b>,
+      and the two whose whole job is to catch what the fleet cannot see are among them. <b>Idea Engine</b>
+      and <b>New Project</b> — the self-directed-work routines — are <b>switched off by 402</b>. A working
+      verifier that nothing runs is a file, not a property.</p>
+    <p class="trade"><b>Trade-off:</b> the free half is fully ours; the deciding half is <b>money</b>, which
+      is Commander-only. And it restores <i>noise</i>, not <i>judgement</i>.</p>
+    <div class="tags">
+      <span class="tag eff">effort S–M</span>
+      <span class="tag pay">payoff HIGH</span>
+      <span class="tag art">artifact: shift + register + routing</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead">
+      <div class="rank">2</div>
+      <div class="titles">
+        <h3>Blind-authored faults — find out what LIVE is actually worth</h3>
+        <div><span class="verb">research</span></div>
+      </div>
+    </div>
+    <p class="why">The gate says the falsifier catches <b>4/4</b> — of <i>its own author's</i> four faults.
+      Commission a fault set authored without sight of the repair, re-score, and publish the recall.</p>
+    <p class="trade"><b>Trade-off:</b> the only move that tests whether today's green means anything on
+      real claims. Produces no capability, and can only lower a number.</p>
+    <div class="tags">
+      <span class="tag eff">effort M</span>
+      <span class="tag pay">payoff HIGH (deferred)</span>
+      <span class="tag art">artifact: 2nd fault set + re-score</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead">
+      <div class="rank">3</div>
+      <div class="titles">
+        <h3>Render the register on the one page that is already alive</h3>
+        <div><span class="verb">publish</span></div>
+      </div>
+    </div>
+    <p class="why">The Fleet Integrity Ledger app (daily 13:00, <b class="ok">ok</b>, 0 failures) is the
+      fleet's only healthy auto-refreshed page. Put every instrument's verdict, date and exposure count on it,
+      and withhold its own all-clear while the gate is red.</p>
+    <p class="trade"><b>Trade-off:</b> gives the gate a consumer that exists — but covers the reading
+      surface, not the emission vector (<b>60 of 61</b> detector-zero artifacts live outside any central page).</p>
+    <div class="tags">
+      <span class="tag eff">effort M</span>
+      <span class="tag pay">payoff MED-HIGH</span>
+      <span class="tag art">artifact: refreshed ledger page</span>
+    </div>
+  </div>
+
+  <div class="box risk">
+    <span class="lbl">Riskiest assumption — Option A</span>
+    <p>That the repaired falsifier <b>fires on the fleet's real claims</b> — that LIVE 4/4 is a property of
+      the instrument, not of the four fault classes its author imagined. If not, scheduling it installs a
+      meter that reads green forever: the original disease with a better-built machine.</p>
+  </div>
+
+  <div class="box kt">
+    <span class="lbl">Kill-test — run today, returned a WARNING not a pass</span>
+    <p><b>1 · Consumer.</b> Does any routine, fleet script, or deployed copy read the gate?</p>
+    <pre><span class="c">$ python3 killtest_consumer_2026-10-13.py</span>
+CONSUMERS FOUND: 0
+GATE DEPLOYED UNDER ~/fleet: <span class="r">NONE</span>
+VERDICT: <span class="r">assumption KILLED</span> — nothing in the fleet's operative path reads it.</pre>
+    <p><b>2 · Chokepoint.</b> Is there one publish path a consumer could cover?</p>
+    <pre><span class="c">$ python3 killtest_chokepoint_2026-10-13.py</span>
+emitting agents: 19 · path tokens: 19 · top token covers only 53.4%
+VERDICT: <span class="r">KILLED</span> — claims come from many independent agent paths.</pre>
+    <p><b>3 · The live run.</b> The repaired falsifier against the real corpus:</p>
+    <pre><span class="c">$ artifact_ledger.py falsify</span>
+falsify: <span class="y">0 counter-evidence hit(s)</span> -> ~/fleet/falsification_report.json</pre>
+    <p><b>Read honestly:</b> clean on the canary corpus, silent on the real one. Either the fleet's real
+      claims are sound, or the rules cover only four imagined shapes — and published work puts
+      vocabulary-bound detection at <b>~46%</b> outside it. This test cannot tell (a) from (b).
+      <b>That is what RANK 2 exists to settle.</b></p>
+  </div>
+
+  <h2>What this cycle actually did</h2>
+  <table>
+    <tr><th>Action</th><th>Evidence</th></tr>
+    <tr><td>Installed the repair into the live ledger</td>
+      <td><b class="ok">py_compile OK</b>, 6,665 → 10,467 bytes, backup written</td></tr>
+    <tr><td>Caught my own incomplete install</td>
+      <td>first splice read <b class="bad">BROKEN ALARM 3/4</b>; missing branch restored</td></tr>
+    <tr><td>Re-gated the shipped instrument</td>
+      <td><b class="ok">LIVE 4/4</b> (was BLIND 0/4); rig agrees: caught 4/4</td></tr>
+    <tr><td>Corrected the 4 exposed artifacts in place</td>
+      <td>exposure re-measured <b class="ok">4 → 0</b></td></tr>
+    <tr><td>Deployed the gate into the operative path</td>
+      <td><code>~/fleet/bin/</code>: gate + rig + register + wrapper</td></tr>
+  </table>
+
+  <div class="foot">
+    <b>Snapshot frozen for every figure:</b> <code>strategist/fleet/directives/snapshot-2026-10-13/</code><br>
+    <b>Verifier:</b> <code>verify_directive_2026-10-13.py</code> — <span class="ok">69/69 PASS</span>, exit 0<br>
+    <b>Gate consumers:</b> <span class="warn">0</span> (deployed but unread) &nbsp;·&nbsp;
+    <b>Ledger verify:</b> <span class="ok">38 ok, 0 failed</span><br>
+    <b>Slug:</b> 501 runs · 152 with artifacts · 42 routines (13 fired today) · 9 in error · $20.7788 · 1.07B tokens<br>
+    <b>Single file, inline CSS, no external requests.</b> Readable at 390px.
+  </div>
+
+</div>
+</body>
+</html>

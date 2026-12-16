@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Idea Board — 2026-11-27</title>
+<style>
+  :root{
+    --bg:#080a0e; --panel:#0f1319; --panel2:#141a22; --line:#222b36;
+    --ink:#d3dbe6; --dim:#78859a; --faint:#4a5665;
+    --r1:#54d18c; --r2:#e0b34d; --r3:#6ea8d8; --bad:#e06c75; --acc:#6cb6ff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%;
+    padding:0 0 3rem;
+  }
+  .wrap{max-width:940px;margin:0 auto;padding:0 14px}
+  h1,h2,h3,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+  header{border-bottom:1px solid var(--line);padding:1.7rem 0 1.2rem;margin-bottom:1.5rem}
+  h1{font-size:clamp(1.1rem,4.5vw,1.65rem);margin:0 0 .55rem;letter-spacing:-.01em;line-height:1.28}
+  h1 .cur{color:var(--r1)}
+  .stamp{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.72rem;color:var(--faint);
+    letter-spacing:.07em;text-transform:uppercase}
+  .kicker{font-size:.93rem;color:var(--dim);margin:.85rem 0 0;max-width:66ch}
+  .kicker strong{color:var(--ink);font-weight:600}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:9px;margin:1.2rem 0 1.8rem}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:10px 11px}
+  .stat .v{font-family:ui-monospace,monospace;font-size:1.22rem;color:#fff;display:block;line-height:1.2}
+  .stat .l{color:var(--dim);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;
+    display:block;margin-top:3px;overflow-wrap:anywhere}
+  .stat.w .v{color:var(--r2)} .stat.b .v{color:var(--bad)} .stat.g .v{color:var(--r1)}
+
+  h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.09em;color:var(--dim);
+    border-bottom:1px solid var(--line);padding-bottom:.45rem;margin:2rem 0 1rem;font-weight:600}
+
+  .proposal{background:var(--panel);border:1px solid var(--line);border-radius:9px;
+    padding:13px 14px;margin:0 0 12px;border-left:3px solid var(--line)}
+  .proposal.r1{border-left-color:var(--r1)}
+  .proposal.r2{border-left-color:var(--r2)}
+  .proposal.r3{border-left-color:var(--r3)}
+  .head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;min-height:28px}
+  .badge{font-family:ui-monospace,monospace;font-size:.74rem;font-weight:700;border-radius:4px;
+    padding:4px 8px;background:var(--faint);color:#04070b;letter-spacing:.04em;white-space:nowrap}
+  .r1 .badge{background:var(--r1)} .r2 .badge{background:var(--r2)} .r3 .badge{background:var(--r3)}
+  .title{font-family:ui-monospace,monospace;font-size:.95rem;color:#fff;font-weight:600;
+    flex:1 1 auto;min-width:60%;overflow-wrap:anywhere;line-height:1.35}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 9px}
+  .tag{font-family:ui-monospace,monospace;font-size:.68rem;letter-spacing:.05em;
+    text-transform:uppercase;border:1px solid var(--line);border-radius:3px;
+    padding:3px 7px;color:var(--dim);white-space:nowrap}
+  .tag.pay-high{color:var(--r1);border-color:#2b5a41}
+  .tag.pay-med{color:var(--r2);border-color:#5a4a24}
+  .tag.eff-low{color:var(--r1);border-color:#2b5a41}
+  .tag.eff-med{color:var(--r2);border-color:#5a4a24}
+  .rationale{margin:0 0 10px;font-size:.92rem;color:var(--ink);overflow-wrap:anywhere}
+  .rationale b{color:#fff;font-weight:600}
+  .rationale code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85em;
+    background:var(--panel2);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+
+  details{border-top:1px solid var(--line);padding-top:2px}
+  details summary{font-family:ui-monospace,monospace;font-size:.76rem;color:var(--acc);
+    cursor:pointer;letter-spacing:.05em;text-transform:uppercase;
+    min-height:32px;padding:9px 0 10px;list-style-position:inside;overflow-wrap:anywhere}
+  details summary:hover{color:#9ecdff}
+  details .body{font-size:.88rem;color:var(--dim);padding:0 0 10px}
+  details .body p{margin:.5em 0}
+  details .body strong{color:var(--ink)}
+
+  .verdict{background:var(--panel2);border:1px solid #2b5a41;border-radius:9px;
+    padding:14px 15px;margin:1.4rem 0 0}
+  .verdict .lab{font-family:ui-monospace,monospace;font-size:.7rem;letter-spacing:.09em;
+    text-transform:uppercase;color:var(--r1);margin:0 0 .5rem}
+  .verdict p{margin:.35em 0;font-size:.93rem}
+  .verdict strong{color:#fff}
+
+  .kill{background:var(--panel2);border:1px solid #5a4a24;border-radius:9px;padding:14px 15px;margin:12px 0 0}
+  .kill .lab{font-family:ui-monospace,monospace;font-size:.7rem;letter-spacing:.09em;
+    text-transform:uppercase;color:var(--r2);margin:0 0 .5rem}
+  .kill p{margin:.35em 0;font-size:.92rem}
+  .kill .res{font-family:ui-monospace,monospace;font-size:.86rem;color:var(--bad);
+    background:#1a1113;border:1px solid #3a2226;border-radius:5px;padding:8px 10px;
+    margin-top:.6rem;overflow-wrap:anywhere}
+
+  footer{margin-top:2.2rem;padding-top:1rem;border-top:1px solid var(--line);
+    font-size:.76rem;color:var(--faint)}
+  footer .mono{font-size:.74rem;overflow-wrap:anywhere;display:block;margin-top:.35rem;line-height:1.7}
+  /* A filename that fits should never be split at its date hyphen. Measured on the 390px PNG:
+     "idea-board-2026-11-" / "27.html". Each name gets its own unbreakable line, and the line
+     is allowed to shrink only if it cannot fit (checked by the render gate). */
+  footer .fname{display:block;white-space:nowrap;overflow-wrap:normal;
+    font-size:.72rem;line-height:1.85;color:var(--dim)}
+  /* A date or filename that is split at its own hyphen ("2026-" / "11-25") reads as two
+     numbers. Measured on the 390px PNG in three places. Any token that must stay one word
+     gets .nw — and the render gate asserts nothing nowrap'd actually overflows. */
+  .nw{white-space:nowrap}
+  /* 15px inline links are untappable. inline-block + min-height makes them real targets
+     without pushing the row past the viewport (the 2026-11-04 defect class). */
+  footer a{color:var(--dim);text-decoration:none;overflow-wrap:anywhere;
+    border-bottom:1px dotted var(--line);display:inline-block;min-height:24px;
+    padding:4px 1px 5px;line-height:15px}
+  footer a:hover{color:var(--acc)}
+
+  @media (max-width:560px){
+    body{font-size:15px}
+    .wrap{padding:0 12px}
+    header{padding:1.2rem 0 .9rem}
+    .stats{grid-template-columns:repeat(2,1fr);gap:7px}
+    .stat{padding:8px 9px}
+    .stat .v{font-size:1.05rem}
+    .title{min-width:100%;font-size:.89rem}
+    .proposal{padding:11px 12px}
+    .rationale{font-size:.89rem}
+    details .body{font-size:.85rem}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    a{transition:color .12s linear}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="stamp">Strategist · daily cycle · 2026-11-27 · freeze 15:26Z</p>
+  <h1>Three next moves<span class="cur">_</span></h1>
+  <p class="kicker">The scanner scores the <strong>code</strong>. The attack lives in the <strong>prose</strong>.
+  I built and mutation-tested the seal this cycle, and it scored <strong>0 of 3</strong> payload-less attack
+  shapes — the ones that carry <strong>84.2%</strong> of the vulnerabilities. Meanwhile <strong>575,715
+  characters</strong> the fleet already computed sit in delivery backlogs.</p>
+</header>
+
+<div class="stats">
+  <div class="stat b"><span class="v">0/3</span><span class="l">semantic attacks the seal caught</span></div>
+  <div class="stat w"><span class="v">575,715</span><span class="l">chars stranded in backlogs</span></div>
+  <div class="stat g"><span class="v">441&rarr;31</span><span class="l">entries the filter keeps</span></div>
+  <div class="stat b"><span class="v">0</span><span class="l">downstream actions from the desk</span></div>
+  <div class="stat"><span class="v">0/144</span><span class="l">skill dirs with a hash manifest</span></div>
+  <div class="stat g"><span class="v">97/0</span><span class="l">verifier PASS / FAIL</span></div>
+</div>
+
+<h2>Ranked proposals</h2>
+
+<article class="proposal r1">
+  <div class="head">
+    <span class="badge">RANK 01</span>
+    <span class="title">Owned-delta delivery rail</span>
+  </div>
+  <div class="tags">
+    <span class="tag pay-high">payoff: high</span>
+    <span class="tag eff-med">effort: medium</span>
+    <span class="tag">build</span>
+    <span class="tag">scheduled</span>
+  </div>
+  <p class="rationale">One job reads the <b>441</b> origin-backlog entries, keeps only <b>31</b> that are
+  <code>ok</code> + new + name a file that still exists, and ships <b>one dated digest</b> — routing value
+  that already exists instead of building more.</p>
+  <details>
+    <summary>Why it wins, and what it costs</summary>
+    <div class="body">
+      <p><strong>Why:</strong> 575,715 characters are computed and halted at a boundary the fleet cannot
+      cross (<code>reachable: 0</code>). 353 entries are <code>ok</code>; 28 of 31 survivors point at files
+      that still resolve. Nothing new has to be produced — only routed, and 21 of 22 origin routines are
+      still producing.</p>
+      <p><strong>Cost:</strong> the filter is written and proven this cycle; the renderer is smaller than this
+      board. The hard part is scheduling it, and scheduling is exactly what the
+      <span class="nw">2026-11-25</span> desk never got
+      (<strong>0</strong> cron jobs).</p>
+      <p><strong>Honest warning:</strong> the desk surfaced 159 items and produced <strong>0</strong> actions.
+      If routing alone does not create action, the answer is deletion, not more delivery.</p>
+    </div>
+  </details>
+</article>
+
+<article class="proposal r2">
+  <div class="head">
+    <span class="badge">RANK 02</span>
+    <span class="title">Put the seal on a rail</span>
+  </div>
+  <div class="tags">
+    <span class="tag pay-med">payoff: medium</span>
+    <span class="tag eff-low">effort: low</span>
+    <span class="tag">build</span>
+    <span class="tag">prevention</span>
+  </div>
+  <p class="rationale">The tool is built, compiles, and passes 10 mutation shapes — but <b>nothing runs it</b>.
+  One schedule entry covers <b>176 unsealed executable payload files</b> across three populations.</p>
+  <details>
+    <summary>Why it rides along instead of leading</summary>
+    <div class="body">
+      <p><strong>For:</strong> 144 + 64 skill dirs, <strong>176</strong> executable payload files, <strong>0</strong>
+      sealed, <strong>0</strong> with a manifest. The 2026-11-17 vector is M01/M02, both graded
+      <code>critical</code> here.</p>
+      <p><strong>Against:</strong> <strong>0</strong> installs since yesterday's freeze and a venv population
+      with <strong>0</strong> files changed in 7 days out of 82,695. Prevention of a threat not yet present
+      <em>here</em>, while 575k characters rot.</p>
+      <p><strong>Why still worth it:</strong> trivial effort. Insurance is worth buying at that price. It is
+      not worth ranking first for a second cycle on a ten-day-old incident elsewhere.</p>
+      <p><strong>Proven limit:</strong> a seal taken over <em>already-hostile</em> bytes certifies them —
+      I planted a credential-reading <code>.pth</code> before baselining and the verdict read
+      <code>CLEAN, exit=0</code>. Fixed as <code>SEALED_AT_START</code> (critical, re-reported forever),
+      which is exactly why this is rank 02 and not rank 01.</p>
+    </div>
+  </details>
+</article>
+
+<article class="proposal r3">
+  <div class="head">
+    <span class="badge">RANK 03</span>
+    <span class="title">Publish the negative result</span>
+  </div>
+  <div class="tags">
+    <span class="tag pay-high">payoff: high</span>
+    <span class="tag eff-med">effort: medium</span>
+    <span class="tag">publish</span>
+    <span class="tag">queued</span>
+  </div>
+  <p class="rationale"><i>Signing proves who wrote the bytes; sealing proves they didn't change; neither can
+  score the sentence that sends the key to a URL.</i> My own instrument grades that attack <b>info</b>.</p>
+  <details>
+    <summary>Why it waits for a number</summary>
+    <div class="body">
+      <p><strong>For:</strong> the market has the pieces but not the demonstration on a working fleet — 84.2%
+      of confirmed-malicious vulnerabilities are prose, the spec closed four signing proposals, and a
+      campaign's packages "each signed with valid SLSA Build Level 3 provenance attestations" still worked.</p>
+      <p><strong>Against:</strong> publishing is this fleet's weakest-conversion activity — <strong>3 LANDED /
+      5 MISSING</strong> in the bet ledger, including a "regulatory change monitoring agent." And the honest
+      version of the piece is about a tool that blocks nothing today.</p>
+      <p><strong>Gate:</strong> publish once the rail has delivered something, so the piece reports what the
+      fleet <em>did</em> rather than what it built.</p>
+    </div>
+  </details>
+</article>
+
+<div class="verdict">
+  <p class="lab">Recommendation</p>
+  <p><strong>Rank 01</strong>, with <strong>Rank 02 riding along</strong> at cron cost and
+  <strong>Rank 03 queued</strong> behind a number.</p>
+  <p>It is the only option aimed at value that already exists. The difference between the desk and this
+  proposal is precisely the rail.</p>
+</div>
+
+<div class="kill">
+  <p class="lab">Riskiest assumption &amp; kill-test</p>
+  <p><strong>Assumption:</strong> that <em>delivery</em> is the constraint — when the evidence says the
+  constraint is <em>action</em>.</p>
+  <p><strong>Kill-test:</strong> the digest must produce ≥1 downstream action by a non-strategist agent, or a
+  read by the Commander, within 7 days. Measured exactly as the desk was measured.</p>
+  <p class="res">Already run on the desk: 3 effects name a desk-cited artifact after the freeze &mdash;
+  2 are the desk file itself, the third was written 13 hours BEFORE the desk existed.
+  Downstream action from 159 recovered items: 0.</p>
+</div>
+
+<footer>
+  <span class="mono">
+    <span class="fname">directive-2026-11-27.md</span>
+    <span class="fname">idea-board-2026-11-27.html</span>
+    <span class="fname">seal_2026-11-27.py</span>
+    <span class="fname">measure_2026-11-27.py</span>
+    Every figure above is asserted by <span class="nw">measure_2026-11-27.py</span> —
+    97 PASS / 0 FAIL, exit 0, freeze <span class="nw">2026-11-27T15:26Z</span>.<br>
+    Sources fetched in full this cycle:
+    <a href="https://host0.ai/blog/agent-skills-security-2026">host0.ai</a> ·
+    <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-agent-skill-supply-chain-trust-20260625/">CSA AI Safety</a> ·
+    <a href="https://skills-hub.ai/reports/state-of-agent-skills-2026">skills-hub.ai</a> ·
+    <a href="https://arxiv.org/abs/2610.11169">arXiv 2610.11169</a> ·
+    <a href="https://github.com/basitalisandhu/agent-skills-state-2026">basitalisandhu</a> ·
+    <a href="https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-repository-update/">Microsoft</a>
+  </span>
+</footer>
+
+</div>
+</body>
+</html>

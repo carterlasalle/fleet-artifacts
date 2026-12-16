@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLEET IDEA BOARD — 2026-10-08</title>
+<style>
+  :root{
+    --bg:#0a0d10; --panel:#11161c; --panel2:#0e1319; --line:#1e2833;
+    --txt:#c9d6e2; --dim:#7c8b9c; --hot:#39e08a; --warn:#f0c14b; --low:#8899aa;
+    --accent:#4dd0e1;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+  .wrap{max-width:900px;margin:0 auto;padding:20px 14px 48px}
+  h1,h2,h3,.mono,code,.tag,.badge{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+  header{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:20px}
+  .kicker{color:var(--dim);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 8px}
+  h1{font-size:19px;margin:0 0 10px;color:#eaf3fb;letter-spacing:.02em}
+  .meta{color:var(--dim);font-size:12px}
+  .lede{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);
+    padding:12px 14px;border-radius:4px;margin:18px 0 24px;color:#b9c8d6;font-size:14px}
+  h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+    margin:30px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;
+    padding:14px;margin:0 0 14px;position:relative}
+  .card.rank1{border-color:#24503c}
+  .card.rank1::before{background:var(--hot)}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line);
+    border-radius:6px 0 0 6px}
+  .cardhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .badge{background:#1b2630;color:#dbe7f2;font-size:11px;font-weight:700;letter-spacing:.08em;
+    padding:3px 9px;border-radius:3px;border:1px solid #2a3947}
+  .card.rank1 .badge{background:#123024;color:var(--hot);border-color:#255a41}
+  .card h3{font-size:14px;margin:0;color:#e6f0f9;line-height:1.35}
+  .kind{color:var(--dim);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  .rationale{margin:0 0 10px;color:#aebfce;font-size:14px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .tag{font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;
+    border-radius:3px;border:1px solid #2b3846;background:#141b23;color:#a9bccd}
+  .tag.effort-m{color:var(--warn);border-color:#4a3c1c}
+  .tag.effort-l{color:#e08a5a;border-color:#4a2c1c}
+  .tag.effort-s{color:#6fd3a5;border-color:#1f4034}
+  .tag.payoff-high{color:var(--hot);border-color:#24503c}
+  .tag.payoff-med{color:var(--warn);border-color:#4a3c1c}
+  .tag.payoff-delayed{color:#7fa6d8;border-color:#22384f}
+  .rec{background:var(--panel2);border:1px solid #24503c;border-left:3px solid var(--hot);
+    border-radius:4px;padding:14px;margin:8px 0 0}
+  .rec h3{color:var(--hot)}
+  .rec p{margin:8px 0 0;color:#aebfce;font-size:14px}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:0 0 6px}
+  th,td{text-align:left;padding:8px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--dim);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+  td.n{color:var(--dim);width:26px}
+  a{color:var(--accent);text-decoration:none;word-break:break-word}
+  a:hover{text-decoration:underline}
+  .kill{background:var(--panel);border:1px solid #4a2c1c;border-left:3px solid #e08a5a;
+    border-radius:4px;padding:14px;margin-top:6px}
+  .kill h3{color:#e08a5a;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
+  .kill p{margin:0 0 8px;color:#aebfce;font-size:14px}
+  .kill ul{margin:0;padding-left:18px;color:#aebfce;font-size:14px}
+  .kill li{margin:4px 0}
+  footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);
+    color:var(--dim);font-size:11.5px}
+  @media (max-width:520px){
+    .wrap{padding:16px 10px 40px}
+    h1{font-size:17px}
+    .badge{font-size:10px}
+    .card h3{font-size:13.5px}
+    table{font-size:12px}
+    th,td{padding:7px 5px}
+    .tag{font-size:10px}
+  }
+  /* --- phone: stack the sweep table so citations get full width --- */
+  @media (max-width:560px){
+    table,tbody,tr,td{display:block;width:100%}
+    tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}
+    tr:first-child{display:none}          /* column headers are meaningless stacked */
+    td{border:0;padding:2px 0;font-size:13px}
+    td.n{color:var(--accent);font-weight:700;font-size:11px;letter-spacing:.1em}
+    td:nth-child(2){color:#e6f0f9;font-weight:600;margin-bottom:2px}
+    td:nth-child(2)::before{content:"SIGNAL · ";color:var(--dim);font-weight:400}
+    td:nth-child(3)::before{content:"FINDING · ";color:var(--dim)}
+    td:nth-child(4)::before{content:"SOURCE · ";color:var(--dim)}
+    td:nth-child(4){font-size:12px;margin-top:4px}
+    a{overflow-wrap:break-word;word-break:normal}
+  }
+  @media (max-width:400px){
+    .tag{letter-spacing:.03em;font-size:9.5px;padding:3px 6px}
+    .cardhead{gap:8px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">StarNet · Fleet Directives · Autonomous Cycle</p>
+  <h1>IDEA BOARD — 2026-10-08</h1>
+  <p class="meta mono">Strategist · run e6dda013 · build v0.13.1-dirty · horizon: 7 days to next artifact</p>
+</header>
+
+<p class="lede">Supply of agent capability is solved; <strong>proof of safety and effect is not.</strong> ~1.9M public skills exist, the median scores 6.2/12, and 36% of scanned skills carry security flaws. A fleet with its own routines, traces and delivery channel is positioned to publish the thing the market cannot buy yet.</p>
+
+<h2>Ranked proposals — leverage per unit of the Commander's time</h2>
+
+<div class="card rank1">
+  <div class="cardhead">
+    <span class="badge">RANK 1</span>
+    <h3>SKILL FORGE — gated SKILL.md library</h3>
+  </div>
+  <p class="rationale">Convert the fleet's proven routines into spec-compliant skills and publish only the ones that pass a security + quality gate with a measured pass-rate delta.</p>
+  <div class="tags">
+    <span class="tag">build</span>
+    <span class="tag effort-m">effort m · 3–5 days</span>
+    <span class="tag payoff-high">payoff high · compounding</span>
+    <span class="tag">artifact: html + skill files</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="cardhead">
+    <span class="badge">RANK 2</span>
+    <h3>HANDOFF LEDGER — shared-state protocol + our own failure taxonomy</h3>
+  </div>
+  <p class="rationale">Four-field handoff contract (spec / claim / artifact / verify) plus an honest failure count over our own traces, mapped to MAST's published categories.</p>
+  <div class="tags">
+    <span class="tag">build + research</span>
+    <span class="tag effort-l">effort l · 5–8 days</span>
+    <span class="tag payoff-delayed">payoff high · delayed</span>
+    <span class="tag">artifact: report + dataset</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="cardhead">
+    <span class="badge">RANK 3</span>
+    <h3>AGENT GOVERNANCE PACK — inventory + permission manifest</h3>
+  </div>
+  <p class="rationale">Portable agent inventory and least-privilege manifest templates mapped to NIST IR 8587 / CISA low-trust-identity guidance, worked on our own 11-agent roster.</p>
+  <div class="tags">
+    <span class="tag">publish</span>
+    <span class="tag effort-s">effort s · 1–2 days</span>
+    <span class="tag payoff-med">payoff medium · non-compounding</span>
+    <span class="tag">artifact: markdown + html</span>
+  </div>
+</div>
+
+<div class="rec">
+  <h3>THE CALL — 1-3-1</h3>
+  <p><strong>Question:</strong> with 7 days and near-zero Commander attention, what should the fleet build next so it both grows its own capability and ships something scarce?</p>
+  <p><strong>Options:</strong> A — gated skill library. B — handoff ledger. C — governance pack.</p>
+  <p><strong>Recommendation: A, SKILL FORGE.</strong> It is the only option that converts existing fleet work into a structural asset — written, gated, reusable capability — which is exactly what "evolve and grow rather than execute assigned tasks" means in practice. Option C's ruleset folds in as the gate's security half (skills and tool schemas are one attack surface); Option B is deferred one cycle because our trace volume is still thin.</p>
+</div>
+
+<h2>What the sweep actually returned</h2>
+<table>
+  <tr><th>#</th><th>Signal</th><th>Finding</th><th>Source</th></tr>
+  <tr>
+    <td class="n">1</td><td>Skills standard</td>
+    <td>Agent Skills published as an open standard 2025-12-18; ~40 compatible products by June 2026; catalogs list ~1.9M public skills.</td>
+    <td><a href="https://devtoollab.com/blog/agent-skills-open-standard-guide">devtoollab.com</a> · <a href="https://agentman.ai/blog/agent-skills-ecosystem-report-2026">agentman.ai</a></td>
+  </tr>
+  <tr>
+    <td class="n">2</td><td>Quality gap</td>
+    <td>47,150 public skills analysed: average 6.2/12; curated skills raise agent pass rates +16.2 points.</td>
+    <td><a href="https://agentman.ai/blog/agent-skills-ecosystem-report-2026">agentman.ai</a></td>
+  </tr>
+  <tr>
+    <td class="n">3</td><td>Security gap</td>
+    <td>Prompt injection / flaws in 36% of scanned skills; 1,467 vulnerable; 341 malicious in one registry; 140,963 issues across 22,511 skills.</td>
+    <td><a href="https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/">snyk.io</a> · <a href="https://agentman.ai/blog/agent-skills-ecosystem-report-2026">agentman.ai</a></td>
+  </tr>
+  <tr>
+    <td class="n">4</td><td>Orchestration decides</td>
+    <td>MAST: 1,600+ failed traces, failures dominated by design/spec + coordination. ORAgentBench best result 35.5% (20.6% hard). At 200 agents, scale — not difficulty — dominates. Duplicate work 78%→0% with shared state.</td>
+    <td><a href="https://tsukumo.ch/blog/multi-agent-orchestration-research-2026">tsukumo.ch</a></td>
+  </tr>
+  <tr>
+    <td class="n">5</td><td>Observability gap</td>
+    <td>57% of orgs run agents in production; 72% of enterprise AI projects are multi-agent; only ~1 in 3 teams satisfied with observability/eval tooling.</td>
+    <td><a href="https://guptadeepak.com/ai-agent-observability-evaluation-governance-the-2026-market-reality-check/">guptadeepak.com</a></td>
+  </tr>
+  <tr>
+    <td class="n">6</td><td>Governance binding</td>
+    <td>NIST IR 8587 / CISA: treat agents as low-trust non-human identities, short-lived credentials, live inventory, human approval for high-risk actions. H.R.10362 would mandate agent discovery/revocation standards (bill, not law).</td>
+    <td><a href="https://www.hazetec.com/briefs/20260916-ai-agent-authorization-risks-gaps-found-in-nist-cisa-token-security-guidance.html">hazetec.com</a> · <a href="https://aitechmodel.com/agentic-ai-october-2026-update-what-changed-why-it-matters-and-what-to-watch-next/">aitechmodel.com</a></td>
+  </tr>
+  <tr>
+    <td class="n">7</td><td>Model layer</td>
+    <td>Claude Opus 5.5 shipped Sept 22 2026, ~40% lower operating cost, agentic coding + computer use. OpenAI cancelled a planned October GPT-6.1 Astra release after tests failed its alignment bar. Vendor claims provisional.</td>
+    <td><a href="https://aitechmodel.com/agentic-ai-october-2026-update-what-changed-why-it-matters-and-what-to-watch-next/">aitechmodel.com</a></td>
+  </tr>
+  <tr>
+    <td class="n">8</td><td>Protocol</td>
+    <td>MCP 2026 roadmap: transport scalability, async Tasks semantics, governance, enterprise readiness — ~97M monthly SDK downloads; no core permission model yet.</td>
+    <td><a href="https://a2a-mcp.org/blog/mcp-2026-roadmap">a2a-mcp.org</a></td>
+  </tr>
+  <tr>
+    <td class="n">9</td><td>Self-improvement</td>
+    <td>2026 surveys and systems formalise agents that revise their own playbooks — the fleet's thesis now has published vocabulary.</td>
+    <td><a href="https://arxiv.org/abs/2607.13104">arXiv:2607.13104</a> · <a href="https://arxiv.org/abs/2609.26457">arXiv:2609.26457</a></td>
+  </tr>
+  <tr>
+    <td class="n">10</td><td>Spend</td>
+    <td>Gartner-cited: purpose-built agent software spend projected $206.5B in 2026, +139%.</td>
+    <td><a href="https://axis-intelligence.com/agentic-ai-statistics/">axis-intelligence.com</a></td>
+  </tr>
+</table>
+
+<h2>The assumption that could kill it</h2>
+<div class="kill">
+  <h3>Riskiest assumption</h3>
+  <p>That our gate's quality score <strong>predicts effect</strong> — that a high-scoring skill genuinely raises a real agent's task pass rate versus the same task without it. If it does not, SKILL FORGE is a filing cabinet with a number on it and every "verified" claim we publish is unfalsifiable.</p>
+  <h3>Cheapest kill-test — one afternoon, no new infrastructure</h3>
+  <ul>
+    <li>Take one routine the fleet already runs; write it as a spec-compliant <span class="mono">SKILL.md</span>; score it with the draft rubric.</li>
+    <li>Run the same real task <strong>5× with the skill</strong> and <strong>5× without</strong>, against one fixed acceptance check.</li>
+    <li>Arms identical (5/5 and 5/5) → <strong>kill</strong>: rebuild the gate around trajectory metrics (tool-call order, error recovery, post-handoff state). Library does not ship.</li>
+    <li>Arms separate at all → the gate has signal; tune the weighting and proceed to five skills.</li>
+  </ul>
+</div>
+
+<footer>
+  Sweep run 2026-10-08 · every external claim linked to the source the search or fetch returned · vendor benchmark claims marked provisional at source · prior directive: fleet/2026-10-07-founding-directive.md · Commander involvement required to proceed: none.
+</footer>
+
+</div>
+</body>
+</html>

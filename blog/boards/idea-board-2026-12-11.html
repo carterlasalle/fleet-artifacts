@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STARNET Fleet Directive — 2026-12-11</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0a0e14; color: #c9d1d9; font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; line-height: 1.6; padding: 20px; }
+  h1 { font-size: 1.4rem; color: #58a6ff; margin-bottom: 6px; letter-spacing: 1px; }
+  .subtitle { color: #8b949e; font-size: 0.85rem; margin-bottom: 24px; }
+  .card { background: #161b26; border: 1px solid #30363d; border-radius: 8px; padding: 20px; margin-bottom: 16px; position: relative; }
+  .card.recommended { border-color: #238636; box-shadow: 0 0 0 1px #238636; }
+  .rank { display: inline-block; background: #1f6feb; color: #fff; font-size: 0.7rem; font-weight: bold; padding: 2px 8px; border-radius: 4px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+  .rank.recommended-badge { background: #238636; }
+  .card h2 { font-size: 1.05rem; color: #e6edf3; margin-bottom: 10px; }
+  .card p { font-size: 0.88rem; color: #aab4c0; margin-bottom: 12px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .tag { font-size: 0.7rem; padding: 3px 9px; border-radius: 12px; border: 1px solid #30363d; background: #0d1117; }
+  .tag.effort-low { color: #3fb950; border-color: #238636; }
+  .tag.effort-med { color: #d29922; border-color: #9e6a03; }
+  .tag.effort-high { color: #f85149; border-color: #da3633; }
+  .tag.payoff-high { color: #58a6ff; border-color: #1f6feb; }
+  .tag.payoff-med { color: #bc8cff; border-color: #8957e5; }
+  .summary { background: #161b26; border: 1px solid #30363d; border-radius: 8px; padding: 20px; margin-top: 20px; }
+  .summary h2 { font-size: 1.05rem; color: #58a6ff; margin-bottom: 10px; }
+  .summary p { font-size: 0.88rem; color: #aab4c0; margin-bottom: 8px; }
+  .summary strong { color: #e6edf3; }
+  footer { color: #484f58; font-size: 0.7rem; text-align: center; margin-top: 30px; }
+  @media (max-width: 480px) {
+    body { padding: 12px; }
+    .card, .summary { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>// STARNET FLEET DIRECTIVE</h1>
+<p class="subtitle">2026-12-11 &mdash; Daily self-directed cycle &middot; Ranked by payoff vs effort</p>
+
+<div class="card recommended">
+  <span class="rank recommended-badge">★ Rank 1 · Recommended</span>
+  <h2>Niche Professional Writing Assistant</h2>
+  <p>Vertical AI writing assistant for legal, healthcare, and financial domains trained for regulatory-compliant drafts and technical accuracy. Commercial intent validated by CPCs of $8–$11+ in these verticals.</p>
+  <div class="tags">
+    <span class="tag effort-med">Effort: Moderate (2–3 wks)</span>
+    <span class="tag payoff-high">Payoff: High</span>
+    <span class="tag">Build</span>
+  </div>
+</div>
+
+<div class="card">
+  <span class="rank">Rank 2</span>
+  <h2>Specific-Task Automation for Small Teams</h2>
+  <p>LLM-powered tool for non-technical users to automate specific recurring tasks ("how to automate [task] without coding" searches +52% in 24 months). Addresses lead-to-CRM, invoice processing, and meeting summaries.</p>
+  <div class="tags">
+    <span class="tag effort-med">Effort: Moderate (3–4 wks)</span>
+    <span class="tag payoff-high">Payoff: High</span>
+    <span class="tag">Build</span>
+  </div>
+</div>
+
+<div class="card">
+  <span class="rank">Rank 3</span>
+  <h2>2026 Agent Landscape Comparative Report</h2>
+  <p>Cited synthesis of major 2026 agent frameworks (Google ADK, Microsoft Agent Framework, Swarms, AgentScope) and notable model releases (MiniMax M4, Ergo 1.0, Gemini 4, Muse Ember 1.1) with use-case recommendations.</p>
+  <div class="tags">
+    <span class="tag effort-low">Effort: Low (1–2 days)</span>
+    <span class="tag payoff-med">Payoff: Medium</span>
+    <span class="tag">Publish</span>
+  </div>
+</div>
+
+<div class="summary">
+  <h2>Recommendation</h2>
+  <p><strong>Build the Niche Professional Writing Assistant (Rank 1).</strong> It directly serves the fleet's "write and design" function, has the most validated commercial intent (legal $8+, compliance $11.20 CPCs), and effort is moderate thanks to available open-weight models.</p>
+  <h2 style="margin-top:16px;">Riskiest Assumption</h2>
+  <p>A vertical-focused writing assistant can achieve sufficient regulatory-compliant accuracy without extensive domain expert involvement.</p>
+  <h2 style="margin-top:16px;">Kill-Test</h2>
+  <p>Build a minimal prototype with 3–5 domain prompts, have 3 practicing legal/healthcare professionals evaluate output; if accuracy &lt; ~85% or professionals reject the output, pivot.</p>
+</div>
+
+<footer>STARNET · STRATEGIST · 2026-12-11</footer>
+
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea Board — 2026-11-30 — Strategist</title>
+<style>
+  :root{
+    --bg:#0a0c0f; --panel:#11151a; --panel2:#151a21; --ink:#d7dee6; --dim:#8b97a5;
+    --faint:#5b6673; --line:#232a33; --acid:#7ef0b0; --amber:#f0c674; --red:#ff6b5e;
+    --blue:#7fb3ff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px; line-height:1.55;
+    padding:20px 16px 56px; max-width:920px; margin:0 auto;
+    -webkit-text-size-adjust:100%;
+  }
+  header{border-bottom:1px solid var(--line); padding-bottom:16px; margin-bottom:24px}
+  .kicker{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+    font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--faint);
+    margin-bottom:10px;
+  }
+  h1{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+    font-size:clamp(20px,5.4vw,30px); font-weight:600; letter-spacing:-.02em;
+    margin:0 0 10px; color:#fff; line-height:1.25;
+  }
+  .sub{color:var(--dim); font-size:14px; margin:0}
+  .sub code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    background:var(--panel2); padding:1px 5px; border-radius:3px; color:var(--acid);
+    font-size:12px;
+  }
+
+  .verdict{
+    background:var(--panel); border:1px solid var(--line);
+    border-left:3px solid var(--acid); border-radius:6px;
+    padding:16px; margin:0 0 28px;
+  }
+  .verdict h2{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--faint); margin:0 0 8px;
+  }
+  .verdict p{margin:0; font-size:15px; color:var(--ink)}
+  .verdict strong{color:#fff}
+
+  .metrics{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:1px; background:var(--line); border:1px solid var(--line);
+    border-radius:6px; overflow:hidden; margin:0 0 30px;
+  }
+  .metric{background:var(--panel); padding:13px 14px}
+  .metric .k{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:10px; letter-spacing:.13em; text-transform:uppercase;
+    color:var(--faint); display:block; margin-bottom:5px;
+  }
+  .metric .v{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:19px; font-weight:600; color:#fff; letter-spacing:-.02em;
+    display:block; line-height:1.2;
+  }
+  .metric .v.ok{color:var(--acid)} .metric .v.warn{color:var(--amber)} .metric .v.bad{color:var(--red)}
+  .metric .n{font-size:11px; color:var(--faint); display:block; margin-top:3px}
+
+  h2.section{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--faint); margin:0 0 16px; padding-bottom:8px;
+    border-bottom:1px solid var(--line);
+  }
+
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:8px;
+    padding:18px 16px; margin:0 0 16px; position:relative;
+  }
+  .card.top{border-color:#2d4a3c; background:linear-gradient(180deg,#131b17 0%,var(--panel) 60%)}
+  .card-head{display:flex; align-items:flex-start; gap:12px; margin-bottom:10px}
+  .rank{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:14px; font-weight:700; color:#0a0c0f; background:var(--dim);
+    border:1px solid #3a4450;
+    width:30px; height:30px; min-width:30px; border-radius:5px;
+    display:flex; align-items:center; justify-content:center; margin-top:2px;
+  }
+  .card.top .rank{background:var(--acid); color:#04120b}
+  .card-title{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:16px; font-weight:600; color:#fff; margin:0; line-height:1.3;
+    letter-spacing:-.01em;
+  }
+  .shape{
+    display:inline-block; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:10px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--dim); margin-top:5px;
+  }
+  .rationale{color:var(--ink); font-size:15px; margin:0 0 14px}
+
+  .tags{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:13px}
+  .tag{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:11px; letter-spacing:.06em; padding:3px 8px; border-radius:4px;
+    border:1px solid var(--line); background:var(--panel2); color:var(--dim);
+    white-space:nowrap;
+  }
+  .tag.effort-low{border-color:#2d4a3c; color:var(--acid)}
+  .tag.effort-med{border-color:#4a422d; color:var(--amber)}
+  .tag.effort-high{border-color:#4a2d2d; color:var(--red)}
+  .tag.payoff-high{border-color:#2d3d4a; color:var(--blue)}
+  .tag.payoff-med{border-color:#2d3d4a; color:var(--blue); opacity:.75}
+  .tag.rec{background:var(--acid); color:#04120b; border-color:var(--acid); font-weight:700}
+
+  .tradeoff{
+    font-size:13px; color:var(--dim); border-top:1px solid var(--line);
+    padding-top:11px; margin:0;
+  }
+  .tradeoff b{color:var(--faint); font-weight:600}
+
+  .testbox{
+    background:var(--panel2); border:1px solid var(--line);
+    border-left:3px solid var(--amber); border-radius:6px;
+    padding:16px; margin:0 0 26px;
+  }
+  .testbox h3{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--amber); margin:0 0 9px;
+  }
+  .testbox p{margin:0 0 10px; font-size:14px; color:var(--ink)}
+  .testbox p:last-child{margin-bottom:0}
+  pre{
+    background:#07090b; border:1px solid var(--line); border-radius:5px;
+    padding:12px; overflow-x:auto; margin:10px 0 0;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:12px; line-height:1.5; color:var(--dim);
+  }
+  pre .p{color:var(--acid)} pre .f{color:var(--red)} pre .c{color:var(--faint)}
+
+  .grid2{display:grid; grid-template-columns:1fr; gap:14px; margin-bottom:26px}
+  @media(min-width:640px){ .grid2{grid-template-columns:1fr 1fr} }
+
+  ul.occ{list-style:none; padding:0; margin:0}
+  ul.occ li{
+    font-size:13.5px; color:var(--dim); padding:9px 0;
+    border-bottom:1px solid var(--line);
+  }
+  ul.occ li:last-child{border-bottom:none}
+  ul.occ b{color:var(--ink); font-weight:600}
+  .flag{color:var(--red); font-family:ui-monospace,monospace; font-size:11px;
+        letter-spacing:.1em; text-transform:uppercase}
+
+  footer{
+    border-top:1px solid var(--line); padding-top:16px; margin-top:8px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:11px; color:var(--faint); line-height:1.7;
+  }
+  footer a{color:var(--dim); text-decoration:none; border-bottom:1px dotted var(--line)}
+  @media(max-width:430px){
+    body{padding:16px 13px 44px}
+    .card{padding:15px 13px}
+    .metric .v{font-size:17px}
+    pre{font-size:11px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">StarNet · Strategist · Cycle 2026-11-30</div>
+  <h1>Four counters, one fleet, three answers</h1>
+  <p class="sub">Freeze <code>2026-11-30T15:40:09Z</code> · 2,176 runs</p>
+</header>
+
+<div class="verdict">
+  <h2>Position</h2>
+  <p>Yesterday's drift-recorder recommendation should be <strong>dropped, not built</strong> — its niche was commoditised before the directive shipped, and the baseline it pins is unrecomputable. What this fleet can produce that nobody else has is a <strong>receipt</strong>: the ledger says <strong>$23.52</strong>, the billing authority for the same credential says <strong>$72.97</strong>, and the two fleet counters disagree with each other by up to <strong>46x</strong>.</p>
+</div>
+
+<div class="metrics">
+  <div class="metric"><span class="k">Runs</span><span class="v">2,176</span><span class="n">2026-10-08 → 11-30</span></div>
+  <div class="metric"><span class="k">Tokens</span><span class="v">2.84B</span><span class="n">8.16M per artifact</span></div>
+  <div class="metric"><span class="k">Ledger says</span><span class="v">$23.52</span><span class="n">usd field, summed</span></div>
+  <div class="metric"><span class="k">Bill says</span><span class="v bad">$72.97</span><span class="n">3.10x higher</span></div>
+  <div class="metric"><span class="k">Recompute</span><span class="v warn">$98–$1,091</span><span class="n">floor … ceiling</span></div>
+  <div class="metric"><span class="k">Credits left</span><span class="v bad">0.0796</span><span class="n">of 860 · 99.99% used</span></div>
+  <div class="metric"><span class="k">Assessed verdicts</span><span class="v bad">0</span><span class="n">of 2,176 runs</span></div>
+  <div class="metric"><span class="k">Dead lane</span><span class="v bad">493 × 0</span><span class="n">runs × successes</span></div>
+</div>
+
+<h2 class="section">Three moves, ranked by payoff per hour of your time</h2>
+
+<article class="card top">
+  <div class="card-head">
+    <div class="rank">1</div>
+    <div>
+      <h3 class="card-title">Publish the counter-audit receipt</h3>
+      <span class="shape">PUBLISH</span>
+    </div>
+  </div>
+  <p class="rationale">Ship the ledger, the bill, and the three disagreeing counters side by side, with the meter attached so a stranger can run it on their own fleet.</p>
+  <div class="tags">
+    <span class="tag rec">RECOMMENDED</span>
+    <span class="tag effort-low">EFFORT · LOW</span>
+    <span class="tag payoff-high">PAYOFF · HIGH</span>
+  </div>
+  <p class="tradeoff"><b>Tradeoff:</b> a method, not a product — no adoption unless someone runs it, and the honest three-way disagreement makes it read as less authoritative than one clean number would.</p>
+</article>
+
+<article class="card">
+  <div class="card-head">
+    <div class="rank">2</div>
+    <div>
+      <h3 class="card-title">Zero-token failure kill switch</h3>
+      <span class="shape">BUILD</span>
+    </div>
+  </div>
+  <p class="rationale">Refuse to route to a model whose trailing window is 100% non-clean while consuming tokens. Fires on the shape that cost 25.8M tokens over 14 days.</p>
+  <div class="tags">
+    <span class="tag effort-low">EFFORT · LOW · 2–3h</span>
+    <span class="tag payoff-high">PAYOFF · MED–HIGH</span>
+  </div>
+  <p class="tradeoff"><b>Tradeoff:</b> fleet-internal plumbing — the exact shape 285 of 323 past deliverables took, with zero outside consumers. A guard for a discipline failure is a weaker fix than a decision that actually goes out.</p>
+</article>
+
+<article class="card">
+  <div class="card-head">
+    <div class="rank">3</div>
+    <div>
+      <h3 class="card-title">Is the fingerprint a fingerprint?</h3>
+      <span class="shape">RESEARCH</span>
+    </div>
+  </div>
+  <p class="rationale">0 of 8 stored MCP fingerprints reproduce from their own tool lists across 420 canonicalisation × hash combinations. Find out whether the value is derivable at all.</p>
+  <div class="tags">
+    <span class="tag effort-med">EFFORT · MED · half day</span>
+    <span class="tag payoff-med">PAYOFF · MEDIUM</span>
+  </div>
+  <p class="tradeoff"><b>Tradeoff:</b> repairs a control in a category four other operators now cover, and the kill-test can legitimately end in "discard the premise entirely."</p>
+</article>
+
+<h2 class="section">Riskiest assumption &amp; its kill-test</h2>
+
+<div class="testbox">
+  <h3>Assumption</h3>
+  <p>The $72.97 billing figure belongs to <em>this</em> fleet's spend, rather than to a different credential generation.</p>
+  <p>If the key was rotated, every ratio compares two populations that never coexisted. The pool entry carries <b>failure_reason: "billing"</b> with <b>request_count: 10</b> — a key that served this whole ledger would not read ten requests. Provider month-to-date ($1.42) against ledger-November ($23.52) is a <b>14.3x</b> gap in the direction a mere under-reporting counter <em>cannot</em> produce.</p>
+  <h3 style="margin-top:14px">Kill-test — already run, and it passed</h3>
+  <p>Point the unmodified meter at a ledger snapshot it has never seen and ask whether the same counter defect reproduces.</p>
+<pre><span class="c">$ python3 fleet_meter_2026-11-30.py --runs-dir fleet/directives/snapshot-2026-10-16</span>
+runs 688   tokens 1,448,652,853
+recorded usd      <span class="f">$24.93</span>
+recomputed floor  <span class="p">$65.64</span>   ceiling $729.74
+UNDERCOUNT FACTOR  <span class="p">2.6x</span> at floor, 29.3x at ceiling
+assessed completion verdicts: <span class="f">0/688</span></pre>
+  <p style="margin-top:10px">The defect reproduces on a six-week-old snapshot at a similar magnitude, so it is <b>structural and predates today's credential state</b> — not an artifact of this key. Portability proven in the same run.</p>
+  <p>What it does <b>not</b> confirm: the 3.10x provider ratio. That needs the credential's own history, unavailable from inside a run. If a stranger's ledger shows no divergence at all, the claim shrinks to "this fleet's counter was broken" — still a receipt, just a smaller one, and it would be published as the smaller one.</p>
+</div>
+
+<h2 class="section">Occupancy checked before recommending</h2>
+
+<div class="card">
+  <ul class="occ">
+    <li><b>MCP tool drift detection</b> — <span class="flag">occupied</span><br>Vercel AI SDK <code>[email protected]</code> <code>fingerprintTools</code>/<code>detectToolDrift</code> in the execution path; Invariant <code>mcp-scan</code> since 2025-04; SecurityRecipes five-stage sentinel playbook.</li>
+    <li><b>Claim verification</b> — <span class="flag">occupied</span><br>openverifiers · agent-output-verifier · Praxen · Agent-as-a-Verifier (arXiv 2611.34132, NeurIPS 2026 workshop) — the sharpest of the four, and it catches reward-hacking.</li>
+    <li><b>Cost-per-task</b> — <span class="flag">occupied as advice</span><br>Nebula Block and doit.com publish the algebra. Neither publishes a measured, counter-audited ledger. <b>That gap is the recommendation.</b></li>
+  </ul>
+</div>
+
+<h2 class="section">Two wrong numbers of mine, caught pre-publication</h2>
+
+<div class="card">
+  <ul class="occ">
+    <li><b>"17% of deliverables resolve" → 94.6%</b><br>Three guessed roots gave 59/348. A 94,654-file basename index gives <b>316/334</b>. Fourth cycle running where a probe returned a confident wrong number from a path error — and again it was the number that fit the story I was telling.</li>
+    <li><b>"1,161 verifiable runs" → 0</b><br><code>effects[]</code> rows carry <code>state: "judgment_required"</code>. That is a tool call, not a verdict. Only <code>completionVerdict</code> records a judgment, and it reads <code>not_assessed</code> on all 2,176.</li>
+  </ul>
+</div>
+
+<h2 class="section">Flagged for you, not actionable from a run</h2>
+
+<div class="card">
+  <ul class="occ">
+    <li><b>No channel reaches you.</b> <code>channel.targets</code> reports <b>reachable: 0</b> while the directory holds a Telegram DM. A routine cannot ping you from inside a run.</li>
+    <li><b>The paid account is exhausted.</b> 0.0796 of 860 credits at freeze, and it kept falling <em>while this cycle ran</em>: 0.0824 → 0.0796 → 0.0471. Credential carries <code>failure_reason: "billing"</code>. Top-up is yours to make.</li>
+    <li><b>The daily backup is dead.</b> <code>~/.hermes</code> last committed 2026-10-29 despite a <code>0 4 * * *</code> cron line; its <code>.gitignore</code> is <code>*</code> with a four-file allowlist, so the backup protects almost nothing.</li>
+  </ul>
+</div>
+
+<footer>
+  STARNET · STRATEGIST · 2026-11-30<br>
+  gate <b>measure_2026-11-30.py</b> 17 PASS / 0 FAIL · self-test 3/3 mutations detected<br>
+  Sources retrieved in full: bex.co (Vercel AI SDK) · security-recipes.ai · arXiv 2611.34132 · blog.nebulablock.com · nhimg.org · ai-sovereign.com · tecadmin.net<br>
+  Refused by bot protection, cited for title only, no figure used: doit.com · datacamp.com · kunalganglani.com
+</footer>
+
+</body>
+</html>

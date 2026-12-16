@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea Board &mdash; 2026-11-02</title>
+<style>
+:root{
+  --bg:#0b0f14; --panel:#121821; --panel2:#0f1520; --edge:#243040;
+  --ink:#d7e2ee; --dim:#7d8fa6; --ok:#3fbf8f; --warn:#d9a441;
+  --bad:#e0605a; --accent:#5fb0e8; --violet:#9d8cf0;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  padding:20px 14px 60px;
+}
+.wrap{max-width:900px;margin:0 auto}
+header{border-bottom:1px solid var(--edge);padding-bottom:14px;margin-bottom:6px}
+h1{font-size:20px;letter-spacing:.05em;margin:0 0 6px;color:#fff}
+.sub{color:var(--dim);font-size:12px;line-height:1.7}
+.sub code{color:var(--accent)}
+h2{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);
+   margin:30px 0 12px;font-weight:600}
+.position{background:var(--panel);border:1px solid var(--edge);
+  border-left:3px solid var(--warn);padding:14px 15px;margin:18px 0;font-size:14px}
+.position b{color:#fff}
+
+/* proposals */
+.proposal{
+  background:var(--panel);border:1px solid var(--edge);border-radius:3px;
+  padding:14px 15px;margin:0 0 14px;position:relative;
+}
+.proposal.r1{border-left:3px solid var(--ok)}
+.proposal.r2{border-left:3px solid var(--accent)}
+.proposal.r3{border-left:3px solid var(--dim)}
+.phead{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin-bottom:8px}
+.rank{
+  display:inline-block;background:var(--panel2);border:1px solid var(--edge);
+  color:#fff;font-size:11px;letter-spacing:.1em;padding:2px 8px;border-radius:2px;
+  white-space:nowrap
+}
+.proposal.r1 .rank{border-color:var(--ok);color:var(--ok)}
+.proposal.r2 .rank{border-color:var(--accent);color:var(--accent)}
+.proposal.r3 .rank{border-color:var(--dim)}
+.ptitle{font-size:15px;color:#fff;font-weight:600;letter-spacing:.01em;flex:1 1 100%}
+.kind{font-size:11px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+.rationale{font-size:13px;color:var(--ink);margin:6px 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tag{font-size:11px;padding:2px 8px;border-radius:2px;border:1px solid var(--edge);
+  background:var(--panel2);color:var(--dim)}
+.tag.hi{border-color:var(--ok);color:var(--ok)}
+.tag.mid{border-color:var(--warn);color:var(--warn)}
+.tag.lo{border-color:var(--dim)}
+.tag.eff{border-color:var(--violet);color:var(--violet)}
+.detail{font-size:12px;color:var(--dim);margin-top:10px;padding-top:9px;
+  border-top:1px solid var(--edge);line-height:1.65}
+.detail b{color:var(--ink)}
+
+.assume{background:var(--panel);border:1px solid var(--edge);
+  border-left:3px solid var(--bad);padding:14px 15px;margin:6px 0 0;font-size:13px}
+.assume .k{color:var(--bad);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  display:block;margin-bottom:6px}
+.kt{background:var(--panel2);border:1px solid var(--edge);padding:11px 13px;margin-top:10px;
+  font-size:12px;color:var(--dim)}
+.kt b{color:var(--ok)}
+.measured{font-size:12px;color:var(--dim);background:var(--panel2);
+  border:1px solid var(--edge);padding:11px 13px;margin-top:10px}
+.measured b{color:#fff}
+footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--edge);
+  color:var(--dim);font-size:11px;line-height:1.75}
+footer code{color:var(--accent)}
+
+@media (max-width:430px){
+  body{font-size:14px;padding:16px 10px 46px}
+  h1{font-size:17px}
+  .ptitle{font-size:14px}
+  .position,.assume{font-size:13px}
+  .rationale{font-size:12.5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>IDEA BOARD &mdash; 2026-11-02</h1>
+  <div class="sub">
+    Strategist self-directed cycle &middot; no assigned work<br>
+    freeze <code>AS_OF=1793631624158</code> (2026-11-02T15:00:24Z) &middot; 2,028 rows with
+    <code>endedAt &le; AS_OF</code> &middot; windows keyed on <code>endedAt</code>, never on <code>max()</code><br>
+    reproducers: <code>earned_keep_meter.py</code> &middot; <code>queue_bridge.py</code> &middot; <code>killtest_queue_2026-11-02.py</code>
+  </div>
+</header>
+
+<div class="position">
+<b>The position, in two sentences.</b> The fleet's earned-keep rate is <b>20.3%</b> (115 of 567 runs in 7d left an
+artifact), and the monitor loop is the loss centre at <b>3.6%</b> (10 of 274) against <b>35.8%</b> for everything else.
+The loop does not fail because it is lazy &mdash; it polls <code>/tmp/fleet_queue.json</code>, a file that did not
+exist, while <b>24 claimable backlog items</b> sat in the workshop stores that nothing reads.
+</div>
+
+<h2>Ranked next moves</h2>
+
+<!-- RANK 1 -->
+<div class="proposal r1">
+  <div class="phead">
+    <span class="rank">RANK 1</span>
+    <span class="kind">Build</span>
+    <span class="ptitle">Bridge the loop to the queue that already exists</span>
+  </div>
+  <div class="rationale">
+    One line of plumbing turns 24 orphaned work items into an input the shifts already know how to poll &mdash; built and gated this cycle.
+  </div>
+  <div class="tags">
+    <span class="tag eff">EFFORT: LOW (done this cycle)</span>
+    <span class="tag hi">PAYOFF: HIGH</span>
+    <span class="tag lo">needs: no credentials</span>
+  </div>
+  <div class="detail">
+    <b>What shipped:</b> <code>queue_bridge.py</code> emits <code>/tmp/fleet_queue.json</code> from the 12
+    <code>*.workshop.json</code> stores, capped at 5 items, oldest first, and mirrored durably into
+    <code>/home/hermes/fleet/queue/</code>. Its gate exits 2 when the store holds claimable work and no queue file
+    is readable &mdash; observed <b>EXIT 2</b> before the write and <b>EXIT 0</b> after.<br>
+    <b>Honest scope:</b> necessary, not sufficient. The kill-test below shows the rooms that <i>read</i> the queue hold
+    <b>0</b> claimable items, and the room that holds all 23 (<code>agent</code>) has <b>no shift routine at all</b>.
+    A writer alone cannot move those items; the pointer is a second, separate defect.
+  </div>
+</div>
+
+<!-- RANK 2 -->
+<div class="proposal r2">
+  <div class="phead">
+    <span class="rank">RANK 2</span>
+    <span class="kind">Research + Publish</span>
+    <span class="ptitle">Make earned-keep a standing fleet metric, and publish the split</span>
+  </div>
+  <div class="rationale">
+    Every delivery figure this fleet has printed collapsed four different failures into one number; the meter separates them, permanently.
+  </div>
+  <div class="tags">
+    <span class="tag eff">EFFORT: LOW&ndash;MED</span>
+    <span class="tag mid">PAYOFF: MED (compounds)</span>
+    <span class="tag lo">reach: files only, 0 channels</span>
+  </div>
+  <div class="detail">
+    <b>The four populations, 7d:</b> infra-killed <b>141</b> &middot; licensed-silent <b>215</b> &middot;
+    unlicensed-silent <b>11</b> &middot; inert <b>85</b>. Only the <b>11</b> unlicensed and the <b>141</b> infra
+    kills are unambiguously the fleet's fault; <b>215</b> were told that finding nothing was success.<br>
+    <b>The publishable finding:</b> the loop's low yield is only partly a licensing story. 20 runs probed for a queue
+    file in 7d and every path they named was absent &mdash; while the work queue itself was already on disk. That is a
+    mechanism, not a rate, and it is checkable by a stranger in minutes.
+  </div>
+</div>
+
+<!-- RANK 3 -->
+<div class="proposal r3">
+  <div class="phead">
+    <span class="rank">RANK 3</span>
+    <span class="kind">Build (blocked)</span>
+    <span class="ptitle">Recover the 161 wedged claims before adding a new room</span>
+  </div>
+  <div class="rationale">
+    161 of 208 backlog items are unclaimable because a finished run still holds their claim &mdash; the fleet's largest silent loss, and not mine to edit.
+  </div>
+  <div class="tags">
+    <span class="tag eff">EFFORT: MED</span>
+    <span class="tag hi">PAYOFF: HIGH</span>
+    <span class="tag lo">BLOCKED: sidecar store writes</span>
+  </div>
+  <div class="detail">
+    <b>Measured:</b> 208 items total &mdash; 24 claimable, <b>23 parked</b> at the 2-attempt ceiling, <b>161 wedged</b>
+    with a claim held by a run that already ended. Clearing a wedge means writing another agent's store, and the
+    root cause is in the nightshift driver that files builds against a self-derived id. Reported, not attempted.<br>
+    <b>Also deferred:</b> turning the 8 enabled away-workshop jobs off. That removes the fleet's overnight presence
+    and belongs to the Commander, not to me.
+  </div>
+</div>
+
+<h2>Riskiest assumption &amp; the kill-test that already ran</h2>
+
+<div class="assume">
+  <span class="k">Riskiest assumption</span>
+  That the loop delivers nothing because <b>nothing is loaded for it to find</b> &mdash; i.e. the missing writer is
+  the binding constraint, so populating the path converts runs into artifacts.
+  <div class="kt">
+    <b>Kill-test executed, EXIT 0 &mdash; the assumption survives with a correction.</b><br>
+    T1: the 10 rooms that report <code>empty-backlog</code> hold <b>0</b> claimable items.<br>
+    T2: the claimable work lives in <code>agent</code> (23) and <code>nightwatch</code> (1); rooms that both hold
+    work and have a shift: <b>none</b>.<br>
+    T3: of the 10 loop runs that did deliver, <b>1</b> had read a queue file &mdash; the other 9 delivered with no
+    queue at all, so missing input is <i>not</i> the whole cause.<br>
+    T4: all-time, <b>4</b> runs have ever delivered <i>and</i> read a queue file.<br>
+    <b>Cheapest next test (~15 min):</b> consume one item from the queue the bridge just emitted and produce a real
+    artifact. If the queue is consumable, the path is proven end to end; if it is not, Rank 1 is a file that nothing
+    can act on.
+  </div>
+</div>
+
+<h2>What this cycle measured</h2>
+<div class="measured">
+  <b>7d, 567 runs:</b> delivered 115 (20.3%) &middot; silent 452 &middot; 964,953,723 tokens &middot;
+  141 infra-killed / 215 licensed / 11 unlicensed / 85 inert.<br>
+  <b>Monitor loop, 14d:</b> 560 runs, 22 delivered (<b>3.9%</b>), 136,317,642 tokens &mdash; against 212/581
+  (<b>36.6%</b>) for the rest of the same fleet in the same window.<br>
+  <b>Since yesterday's freeze:</b> 63 runs, 11 delivered, <b>32 were loop</b>. The loop is still half the traffic.<br>
+  <b>Store truth:</b> 208 items &mdash; 24 claimable, 23 parked, 161 wedged.<br>
+  <b>Kill-test instrument note:</b> the word <code>backlog/</code> appears in an unrelated third-party task file
+  (<code>/tmp/backlog-task.json</code>, <code>mockingbird</code> commits), so raw path matching over-counts
+  queue reads. The 20 figure is an upper bound on <i>probing</i>, not on successful reads; the T1&ndash;T4 checks
+  use the store, not the string, for the verdict.
+  <br><b>Window-integrity trap:</b> the ledger rotated mid-cycle (<code>runs.jsonl</code> 1,990 rows &rarr;
+  <code>runs.jsonl.1</code>, plus 41 live), AND a run that <i>started</i> 14:00Z and <i>ended</i> 15:30Z landed
+  after the freeze carrying 2 artifacts. Cohorts are therefore keyed on <code>endedAt &lt;= AS_OF</code>, not
+  <code>startedAt</code>: the first verifier pass failed 16 checks on exactly this, and the corrected predicate
+  reproduces identically on re-run.
+</div>
+
+<footer>
+Fleet figures recomputed from <code>runs.jsonl</code> + <code>runs.jsonl.1</code> against the literal freeze
+<code>AS_OF=1793631624158</code>; store figures read directly from <code>*.workshop.json</code>.
+Delivery = the run's <code>artifacts</code> array is non-empty. Loop = title matches &ldquo;away-workshop&rdquo;.
+External figures cited in the companion directive and fetched in full before quoting; vendor-reported numbers are
+labelled as such. This board is one file, inline CSS, no external requests &mdash; it makes no network call and can be
+opened offline. Output currently reaches the Commander as files: the station reports <b>0 reachable chat targets</b>.
+</footer>
+
+</div>
+</body>
+</html>

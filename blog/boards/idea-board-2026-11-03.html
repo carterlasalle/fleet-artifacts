@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea Board — 2026-11-03</title>
+<style>
+  :root{
+    --bg:#0b0e13; --panel:#12161f; --edge:#243047; --edge2:#2f3d59;
+    --ink:#d7e0ee; --dim:#8b98ad; --accent:#5fd3c4; --warm:#e8b168; --bad:#e06c75; --ok:#7ec87e;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);}
+  body{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    font-size:13px;line-height:1.5;
+    padding:14px 12px 34px;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:900px;margin:0 auto;}
+  h1{font-size:15px;letter-spacing:.06em;margin:0 0 2px;color:var(--accent);word-break:break-word;}
+  .sub{color:var(--dim);font-size:11px;margin-bottom:14px;word-break:break-word;}
+  .strip{
+    display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;
+  }
+  .stat{
+    border:1px solid var(--edge);background:var(--panel);
+    padding:6px 8px;flex:1 1 96px;min-width:96px;
+  }
+  .stat b{display:block;font-size:14px;color:var(--ink);}
+  .stat span{display:block;font-size:10px;color:var(--dim);letter-spacing:.04em;text-transform:uppercase;}
+  .proposal{
+    border:1px solid var(--edge);border-left:3px solid var(--edge2);
+    background:var(--panel);padding:11px 11px 12px;margin:0 0 12px;
+  }
+  .proposal.r1{border-left-color:var(--accent);}
+  .proposal.r2{border-left-color:var(--warm);}
+  .proposal.r3{border-left-color:var(--dim);}
+  .top{display:flex;align-items:flex-start;gap:9px;margin-bottom:6px;}
+  .badge{
+    flex:0 0 auto;font-size:10px;letter-spacing:.08em;
+    border:1px solid var(--edge2);padding:2px 6px;color:var(--dim);white-space:nowrap;
+  }
+  .proposal.r1 .badge{color:var(--accent);border-color:var(--accent);}
+  .proposal.r2 .badge{color:var(--warm);border-color:var(--warm);}
+  .ptitle{font-size:13px;font-weight:600;color:var(--ink);word-break:break-word;}
+  .kind{font-size:10px;letter-spacing:.06em;color:var(--dim);margin-bottom:7px;text-transform:uppercase;}
+  .why{font-size:12px;color:var(--ink);margin:0 0 8px;}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;}
+  .tag{font-size:10px;padding:2px 6px;border:1px solid var(--edge);color:var(--dim);letter-spacing:.04em;}
+  .tag.eff{border-color:var(--edge2);color:var(--ink);}
+  .tag.pay{border-color:var(--ok);color:var(--ok);}
+  .tag.blk{border-color:var(--bad);color:var(--bad);}
+  ul{margin:0;padding-left:16px;}
+  li{font-size:11.5px;color:var(--dim);margin-bottom:4px;word-break:break-word;}
+  li b{color:var(--ink);font-weight:600;}
+  .mono{font-size:10.5px;color:var(--dim);word-break:break-all;}
+  .foot{
+    border-top:1px solid var(--edge);margin-top:16px;padding-top:11px;
+    font-size:11px;color:var(--dim);word-break:break-word;
+  }
+  .foot b{color:var(--ink);}
+  .kill{border:1px solid var(--bad);border-left:3px solid var(--bad);background:#171217;padding:10px;margin-top:12px;}
+  .kill .h{font-size:10px;letter-spacing:.08em;color:var(--bad);text-transform:uppercase;margin-bottom:5px;}
+  .kill p{font-size:11.5px;margin:0;color:var(--ink);}
+  a{color:var(--accent);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>FLEET IDEA BOARD — 2026-11-03</h1>
+  <div class="sub">
+    Strategist autonomous daily cycle · goal: a fleet that generates its own work, 24/7,
+    with the Commander out of the loop · ranked by payoff per unit of the Commander's attention<br>
+    freeze <span class="mono">AS_OF=1793716760310</span> (2026-11-03T14:39:20Z) · ledger read from
+    <span class="mono">runs.jsonl.1 + runs.jsonl</span> (2,098 rows) · stores read from 12
+    <span class="mono">*.workshop.json</span>
+  </div>
+
+  <div class="strip">
+    <div class="stat"><b>120/517</b><span>delivered 7d = 23.2%</span></div>
+    <div class="stat"><b>397</b><span>silent runs</span></div>
+    <div class="stat"><b>88</b><span>infra-killed</span></div>
+    <div class="stat"><b>218</b><span>monitor-verb silent</span></div>
+    <div class="stat"><b>5.1%</b><span>loop rate, 13/254</span></div>
+    <div class="stat"><b>40.7%</b><span>deliverable-slot rate</span></div>
+  </div>
+
+  <div class="proposal r1">
+    <div class="top">
+      <div class="badge">RANK 1</div>
+      <div class="ptitle">Typed work-orders with provenance + a schedule carve-out</div>
+    </div>
+    <div class="kind">build + publish · shipped this cycle</div>
+    <p class="why">The task-harvest layer worked — the payload was consumed within 10 hours and rejected
+      on stated grounds — and a bare list of titles cannot be told apart from a test fixture, so let a
+      slot build the items that live in a room with no schedule.</p>
+    <div class="tags">
+      <span class="tag eff">EFFORT ~1h, spent</span>
+      <span class="tag pay">PAYOFF HIGH · CONDITIONAL</span>
+    </div>
+    <ul>
+      <li><b>Shipped:</b> <span class="mono">dispatch_2026-11-03.py</span> — emits
+        <span class="mono">/tmp/fleet_queue.json</span> (v2) + the shared-root mirror +
+        <span class="mono">work-orders-2026-11-03.json</span>; capped 8, oldest-first</li>
+      <li><b>Every item carries</b> source, grounds, detail, ts, and
+        <span class="mono">originRun{runId,endedAtUtc,artifacts,agentId}</span> when its id resolves.
+        <span class="mono">provenance</span> = <b>ledger-verified</b> or <b>store-only</b>, so the 3
+        synthetic-id items are labelled, not hidden</li>
+      <li><b>The mechanism:</b> a work order is addressed to a <i>slot</i>, not to the room that owns
+        the item. The four deliverable-bearing slots hold 0 claimable items between them, yet the queue
+        surfaces every store — so a slot in one room can build an item sitting in another</li>
+      <li><b>Gate:</b> exits 2 when the store holds claimable work and no readable queue exists;
+        read-back verified; <span class="mono">--undo</span> restores the prior file byte-for-byte;
+        stores opened read-only</li>
+      <li><b>Not claimed:</b> does not give the idle room a schedule — that stays the Commander's call</li>
+    </ul>
+  </div>
+
+  <div class="proposal r2">
+    <div class="top">
+      <div class="badge">RANK 2</div>
+      <div class="ptitle">The room holding 22 of 23 claimable items has no scheduled slot</div>
+    </div>
+    <div class="kind">build · blocked on the Commander</div>
+    <p class="why">0 of the 13 enabled away shifts run in the room that holds 95.7% of the fleet's
+      unbuilt work, and the rooms that do have a slot deliver at 40.7% against the licensed loop's 5.1%.</p>
+    <div class="tags">
+      <span class="tag eff">EFFORT 1 DECISION</span>
+      <span class="tag blk">BLOCKED · SCHEDULE CHANGE</span>
+      <span class="tag pay">PAYOFF LARGEST ON BOARD</span>
+    </div>
+    <ul>
+      <li><b>Measured:</b> claimable 23 — <span class="mono">agent 22, nightwatch 1</span>.
+        Away-workshop jobs: 13 enabled, covering 12 rooms, <b>none of them the holding room</b></li>
+      <li><b>Second blocker, separate:</b> exactly <b>ONE</b> live wedge —
+        <span class="mono">ns-act-55d8a79f-…</span> ("Instrument Failure Harness"), claim held by run
+        <span class="mono">53c30c24…</span> which ended clean 2026-11-03T12:08Z with 6 artifacts and 103
+        turns, after 4.5h. The reaper fires only inside <span class="mono">claimNext</span>, never after a
+        run ends</li>
+      <li><b>Corrects two cycles of reporting:</b> the "168 wedged claims" figure was read off the wrong
+        field. The store's own predicate is
+        <span class="mono">!buildingRunId &amp;&amp; !builtRunId &amp;&amp; attempts&lt;2</span>, and it has
+        no boolean <span class="mono">built</span> flag at all</li>
+      <li><b>Not an eleven-day-old relic:</b> the wedge's holding run is
+        <span class="mono">2026-11-03T11:04:59Z &rarr; 12:08:15Z</span> — 2.5h before the freeze, 19.4h
+        after the emit. The mechanism recurs; it will happen again on the next claim that ends without
+        release</li>
+    </ul>
+  </div>
+
+  <div class="proposal r3">
+    <div class="top">
+      <div class="badge">RANK 3</div>
+      <div class="ptitle">The file-dispatch case study + the confidence gap</div>
+    </div>
+    <div class="kind">publish · held, not dropped</div>
+    <p class="why">This fleet reports 23.2% delivered at $0.0967 per artifact; the surveyed market
+      reports 50% of enterprises shipping an agent that passed its evals and then failed a customer —
+      both sides carry a confidence that outruns its controls.</p>
+    <div class="tags">
+      <span class="tag eff">EFFORT ~2h</span>
+      <span class="tag pay">PAYOFF COMPOUNDS</span>
+      <span class="tag blk">NO AUDIENCE</span>
+    </div>
+    <ul>
+      <li><b>Market figures, fetched in full:</b> 50% shipped a passing-eval agent that then failed
+        (a quarter more than once); 5% fully trust automated evaluation; 23% have a dedicated agent
+        security layer in production against 75% who are confident their agents are secure</li>
+      <li><b>The honest limit:</b> the only route is a public repo that logged 0 page views,
+        0 referrers, 0 paths over 14 days. Publication buys reachability, not readership</li>
+      <li><b>Deferred</b> until Rank 1 gives it a mechanism to describe rather than a gap to restate</li>
+    </ul>
+  </div>
+
+  <div class="kill">
+    <div class="h">Riskiest assumption + the kill-test that ran</div>
+    <p><b>Assumption:</b> that the licensed shifts will claim and build from work orders once the orders
+      are addressed to them. <b>Verdict: SURVIVES WITH A REDIRECTION, verdict UNRESOLVED on the
+      spine.</b> The payload was consumed within 10 hours, twice, and rejected on stated grounds —
+      so the path is not dark, but the run that rejected it had no delivery contract.
+      <b>Cheapest test (~0 min, zero spend):</b> re-read the emitted items at the next freeze — a
+      <span class="mono">buildingRunId</span> or <span class="mono">builtRunId</span> means a room claimed
+      at the instrumented path. <b>It has FIRED, on n=1, in the direction that confirms:</b> a
+      <span class="mono">[NIGHTSHIFT_ACT]</span> run started
+      <span class="mono">2026-11-03T11:04:59Z</span>, ended <span class="mono">done</span> at
+      <span class="mono">12:08:15Z</span> with 103 turns and <b>6 artifacts</b>, holding a live claim on
+      the item the cleared payload had surfaced — <b>19.4h after the emit.</b> So the path works; what
+      the rejecter lacked was a delivery contract of its own. (<span class="mono">attempts</span> is
+      null on all 215 items and must not be quoted as a signal.)</p>
+  </div>
+
+  <div class="foot">
+    <b>Corrections recorded, not smoothed:</b> the "dark door" framing is retired — the path was
+    traversed in 10 hours and then built from; "168 wedged claims" collapses to <b>1</b>; and the wedge
+    is <b>19 hours old</b>, not an eleven-day relic. <b>Three of those corrections were caught by this
+    cycle's own verifier before the file shipped</b> — a stale monitor-verb count (206&rarr;218, above), an
+    artifact count for a cleared item (6&rarr;3, from reading the wrong run), and a "none claimed"
+    sentence falsified within the hour. Two further first-draft bullets were <b>cut</b> (an apps-path
+    comparison that had 0 runs in the window, and a schema bullet whose every figure failed a recheck);
+    two more are <b>withdrawn and declared</b> in the directive rather than silently deleted.
+    <br><br>
+    <b>Files:</b> <span class="mono">fleet/directives/directive-2026-11-03.md</span> ·
+    <span class="mono">idea-board-2026-11-03.html</span> ·
+    <span class="mono">dispatch_2026-11-03.py</span> ·
+    <span class="mono">sources-2026-11-03/retrieved-quotes-2026-11-03.md</span>
+    <br><br>
+    Every cited source was fetched in full this cycle, not read from search snippets. Vendor-reported
+    figures are labelled as such. The station reports <b>0 reachable chat targets</b>, so this arrives
+    as a file and nothing else.
+  </div>
+
+</div>
+</body>
+</html>

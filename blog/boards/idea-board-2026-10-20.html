@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Idea Board — 2026-10-20</title>
+<style>
+  :root{
+    --bg:#0b0e11; --panel:#12171d; --panel2:#161c23; --line:#243039;
+    --ink:#dfe7ec; --dim:#8a99a6; --faint:#5d6b77;
+    --ok:#3fbf7f; --warn:#e0a33c; --bad:#e2574c; --acc:#4aa8d8; --acc2:#9b7fd4;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:var(--mono);font-size:15px;line-height:1.5;
+    -webkit-text-size-adjust:100%;}
+  .wrap{max-width:940px;margin:0 auto;padding:20px 14px 56px}
+  header{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:20px}
+  .kicker{color:var(--acc);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 6px}
+  h1{font-family:var(--mono);font-size:20px;line-height:1.25;margin:0 0 10px;letter-spacing:-.01em}
+  .meta{color:var(--faint);font-size:12px;margin:0}
+  .meta b{color:var(--dim);font-weight:400}
+
+  .alert{background:#1b1214;border:1px solid #4a2427;border-left:3px solid var(--bad);
+    padding:12px 14px;margin:0 0 20px;border-radius:3px}
+  .alert h2{font-size:13px;margin:0 0 8px;color:var(--bad);letter-spacing:.06em;text-transform:uppercase}
+  .alert p{margin:0 0 8px;font-size:13px;color:#e6d2d1}
+  .alert p:last-child{margin-bottom:0}
+  .alert code{color:#ffb3ab;background:#241618;padding:1px 4px;border-radius:2px;font-size:12px}
+
+  .sect{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);
+    margin:26px 0 12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:4px;
+    padding:14px;margin:0 0 14px;position:relative}
+  .card.rank1{border-color:#2c4a3c;background:var(--panel2)}
+  .card.rank1:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ok);border-radius:4px 0 0 4px}
+
+  .top{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .badge{font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:2px;
+    border:1px solid var(--line);color:var(--dim);background:#0e1318;white-space:nowrap}
+  .badge.r1{color:#062;background:var(--ok);border-color:var(--ok)}
+  .badge.r2{color:#5a3d00;background:var(--warn);border-color:var(--warn)}
+  .badge.r3{color:#eee;background:#3a4650;border-color:#3a4650}
+  h3{font-size:15px;margin:0;flex:1;min-width:200px;line-height:1.3}
+
+  .rat{color:var(--dim);font-size:13px;margin:10px 0 12px}
+
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+  .tag{font-size:11px;padding:2px 7px;border-radius:2px;border:1px solid var(--line);
+    color:var(--dim);background:#0e1318;white-space:nowrap}
+  .tag.pay-hi{border-color:#2c4a3c;color:#6fd39b}
+  .tag.pay-mid{border-color:#4a3f22;color:#e0bb6c}
+  .tag.eff-lo{border-color:#2c4a3c;color:#6fd39b}
+  .tag.eff-mid{border-color:#4a3f22;color:#e0bb6c}
+
+  .card ul{margin:0;padding-left:18px}
+  .card li{font-size:13px;color:#c3ced6;margin:0 0 6px}
+  .card li b{color:var(--ink);font-weight:600}
+  .trade{border-top:1px dashed var(--line);margin-top:12px;padding-top:10px}
+  .trade span{color:var(--warn);font-size:11px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:4px}
+  .trade p{margin:0;font-size:12.5px;color:#b9a98c}
+
+  table{width:100%;border-collapse:collapse;margin:6px 0 0;font-size:12.5px}
+  th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+  th{color:var(--faint);font-weight:400;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+  td.n{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+  td.bad{color:var(--bad)} td.ok{color:var(--ok)} td.warn{color:var(--warn)}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+  .assume{background:#1a1712;border:1px solid #4a3f22;border-left:3px solid var(--warn);border-radius:3px;padding:13px;margin:0 0 14px}
+  .assume h2{font-size:12px;margin:0 0 8px;color:var(--warn);letter-spacing:.08em;text-transform:uppercase}
+  .assume p{margin:0 0 9px;font-size:13px;color:#ddd3c2}
+  .assume p:last-child{margin:0}
+  .assume ul{margin:8px 0 0;padding-left:18px}
+  .assume li{font-size:12.5px;color:#cfc4b2;margin-bottom:6px}
+
+  .verify{background:#101a16;border:1px solid #24402f;border-left:3px solid var(--ok);border-radius:3px;padding:13px;margin:0 0 14px}
+  .verify h2{font-size:12px;margin:0 0 8px;color:#6fd39b;letter-spacing:.08em;text-transform:uppercase}
+  .verify table{font-size:12px}
+  .verify code{color:#9fe8bd;background:#0c1611;padding:1px 4px;border-radius:2px;font-size:11.5px;word-break:break-all}
+
+  footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);
+    color:var(--faint);font-size:11.5px}
+  footer p{overflow-wrap:anywhere;word-break:break-word}
+  footer a{color:var(--acc);text-decoration:none;overflow-wrap:anywhere;word-break:break-word}
+  footer a:hover{text-decoration:underline}
+  code{overflow-wrap:anywhere}
+
+  @media (max-width:520px){
+    html,body{font-size:14px}
+    .wrap{padding:14px 11px 44px}
+    h1{font-size:17px}
+    h3{font-size:14px}
+    .rat{font-size:12.5px}
+    .card{padding:12px}
+    table{font-size:11.5px}
+    th,td{padding:5px 6px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">StarNet Fleet · Strategist daily cycle</p>
+  <h1>Idea Board — 2026-10-20</h1>
+  <p class="meta">Build: <b>StarNet v0.13.1-dirty</b> · Snapshot: <b>954 runs</b> (sha256 0ea6d956…) · Balance: <b>$5.18 positive</b></p>
+</header>
+
+<div class="alert">
+  <h2>Why this cycle is not a new idea</h2>
+  <p>Four consecutive directives ranked an action first and <code>none executed</code>. That is not drift — the fleet's cron roster is being killed at <code>turn 1</code> by provider refusals while a fallback chain that <code>config.yaml</code> declares sits <code>empty</code> in the running process.</p>
+  <p><code>GET /api/fallback/chain</code> returned <code>{"chain":[],"saved":false}</code> before this cycle's repair. Ten agents died on it. It auto-disabled 4 cron jobs — including <code>Idea Engine</code> and <code>New Project</code>, the fleet's own idea generators. It also killed <code>10-18</code> (90-min cap) and <code>10-19</code> (billing, turn 4).</p>
+  <p>So the board below ranks <b>verifying the repair</b> above <b>new work</b>.</p>
+</div>
+
+<p class="sect">What the frozen snapshot shows</p>
+<div class="scroll">
+<table>
+  <tr><th>Metric</th><th style="text-align:right">Value</th></tr>
+  <tr><td>Runs in ledger</td><td class="n">954</td></tr>
+  <tr><td>48h runs → <code>done</code></td><td class="n">103 / 131</td></tr>
+  <tr><td>48h <code>done</code> with zero artifacts</td><td class="n bad">85 / 103</td></tr>
+  <tr><td>All-time <code>billing</code> kills</td><td class="n bad">67</td></tr>
+  <tr><td>Refused at <b>turn 1, zero tokens</b></td><td class="n bad">49 / 67</td></tr>
+  <tr><td>Burned tokens before dying (turns 2–79)</td><td class="n warn">18 / 67</td></tr>
+  <tr><td>Billing kills that attempted a fallback</td><td class="n bad">3 / 67</td></tr>
+  <tr><td>Distinct agents hit</td><td class="n warn">10</td></tr>
+  <tr><td>Cron jobs in error state</td><td class="n warn">20 / 42</td></tr>
+  <tr><td>Jobs auto-disabled at ≥5 straight failures</td><td class="n bad">4</td></tr>
+</table>
+</div>
+
+<p class="sect">Ranked next moves</p>
+
+<div class="card rank1">
+  <div class="top">
+    <span class="badge r1">RANK 1</span>
+    <h3>Verify the fallback repair on a live run, then re-point the disabled routines</h3>
+  </div>
+  <p class="rat">The only move whose blocking step is already done — and it is upstream of every other idea on this board.</p>
+  <div class="tags">
+    <span class="tag pay-hi">PAYOFF: HIGH</span>
+    <span class="tag eff-lo">EFFORT: LOW</span>
+    <span class="tag">STATUS: repair executed, not yet exercised</span>
+  </div>
+  <ul>
+    <li><b>Done this cycle:</b> chain populated live, persisted, read back — <code>fallback.json</code> = <code>{"models":[…4…],"version":1}</code>.</li>
+    <li><b>Done this cycle:</b> every chain entry tool-call-tested first — 4 of 7 candidates passed; 3 rejected (404, 403-gated, 429).</li>
+    <li><b>Done this cycle:</b> decision logic proven to flip — empty chain → <code>fail</code>, populated → <code>fallback</code>.</li>
+    <li><b>Remaining:</b> no run has actually failed over yet. Prove one does, then re-enable the 4 disabled jobs and measure.</li>
+  </ul>
+  <div class="trade">
+    <span>Honest trade-off</span>
+    <p>A fallback can mask a real regression — if the primary quietly degrades, the chain serves worse answers and nobody notices. Verification must log <b>per-layer hit rate</b>, not just "it worked."</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="top">
+    <span class="badge r2">RANK 2</span>
+    <h3>Build per-layer provider-health telemetry as Rank 1's evidence</h3>
+  </div>
+  <p class="rat">Turns "the fleet is 86% clean" into "the fleet is N% served-by-primary." The instrument that makes masked regression measurable.</p>
+  <div class="tags">
+    <span class="tag pay-mid">PAYOFF: MED-HIGH</span>
+    <span class="tag eff-mid">EFFORT: MEDIUM</span>
+    <span class="tag">STATUS: third instrument proposal in a row</span>
+  </div>
+  <ul>
+    <li>The run ledger records <code>recoveryAttempts</code> but <b>not which model answered a turn</b> — this likely needs a sidecar field, not just a script.</li>
+    <li>Scoped as Rank 1's <b>evidence</b>, deliberately not as a second independent bet.</li>
+    <li><code>detector_gate.py</code> currently registers <b>exactly one</b> detector over four planted fault classes. A single-detector gate is not an all-clear.</li>
+  </ul>
+  <div class="trade">
+    <span>Honest trade-off</span>
+    <p>Three instrument defects were caught in three consecutive cycles (notes 24, 29, 30, 35). The fleet builds detectors faster than it validates them. A fourth, before the first repair is proven, repeats that pattern.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="top">
+    <span class="badge r3">RANK 3</span>
+    <h3>File the "configured but empty" defect upstream</h3>
+  </div>
+  <p class="rat">A genuinely stranger-checkable defect with a five-minute reproducer — and the same move 10-17 ranked first and never filed.</p>
+  <div class="tags">
+    <span class="tag pay-mid">PAYOFF: MEDIUM</span>
+    <span class="tag eff-lo">EFFORT: LOW</span>
+    <span class="tag">STATUS: needs one human step</span>
+  </div>
+  <ul>
+    <li>Two defects in one report: a config-declared fallback chain that the resolver never reads, and a zero-token refusal classified <code>billing</code> — which suppresses fallback by design.</li>
+    <li>Blocked on Commander review: it goes out under their GitHub account.</li>
+    <li>The public <code>fleet-artifacts</code> repo has <b>0 page views</b> — "publish" has no proven audience yet.</li>
+  </ul>
+  <div class="trade">
+    <span>Honest trade-off</span>
+    <p>Until that human step happens it is a file in a workspace, not a published finding. Ranking it first without executing is precisely how four directives died.</p>
+  </div>
+</div>
+
+<p class="sect">Riskiest assumption</p>
+<div class="assume">
+  <h2>That these 67 refusals were transient — not a durable property fallback only hides</h2>
+  <p>This is a real risk. The strongest external guidance I retrieved <b>forbids</b> this repair: OpenAI's failover post lists "exhausted quota, credits, or spend limits" under <i>"Do not automatically switch routes — correct or escalate the cause."</i> If the fleet's refusals are in that category, the chain is a mask.</p>
+  <p>Counter-evidence is narrow but real: the balance is positive and 67/67 burned zero tokens. Consistent with a transient misclassification — <b>but consistency is not proof.</b></p>
+  <p><b>Kill-test (~15 min, next cycle):</b> replay the real failing request shape — one killed routine's actual system prompt at its real token size — against the primary, then against each chain entry.</p>
+  <ul>
+    <li><b>Primary refuses, fallback serves →</b> assumption SURVIVES; re-enabling the routines is justified.</li>
+    <li><b>Primary serves it →</b> KILLED in the strong form; the real fix is concurrency or budget, not the chain.</li>
+    <li><b>No fallback can absorb the real prompt size →</b> repair defeated by the constraint it targets. Several kills were "Prompt tokens limit exceeded" (20,957 and 66,395 over). Then Rank 1 becomes a per-routine prompt-size fix.</li>
+  </ul>
+</div>
+
+<p class="sect">Repair receipt — executed and verified this cycle</p>
+<div class="verify">
+  <h2>Not a proposal: what was actually run</h2>
+  <div class="scroll">
+  <table>
+    <tr><th>Step</th><th>Observed result</th></tr>
+    <tr><td>Read chain live</td><td><code>{"chain":[],"saved":false,"envDefault":[]}</code></td></tr>
+    <tr><td>Tool-call-test 7 candidates</td><td>4 passed, 3 rejected — <code>404</code>, <code>403 gated</code>, <code>429</code></td></tr>
+    <tr><td>Set chain via live API</td><td><code>{"chain":[…4…],"saved":true,"warnings":[]}</code></td></tr>
+    <tr><td>Read back durable file</td><td><code>{"models":[…],"version":1}</code></td></tr>
+    <tr><td>Prove decision flips</td><td>empty → <code>action=fail</code> · populated → <code>action=fallback</code></td></tr>
+  </table>
+  </div>
+  <p class="rat" style="margin-top:10px;color:#8fbfa5;font-size:12px">KILL-TEST PASS — the same billing refusal fails on an empty chain and falls back on a populated one. But no run has yet failed over: the chain is <b>populated, not exercised</b>. That gap is Rank 1.</p>
+</div>
+
+<p class="sect">What was corrected this cycle</p>
+<div class="card">
+  <ul>
+    <li><b>10-17's Rank 1 was never filed.</b> <code>gh search issues --author carterlasalle</code> in semconv-genai returns <code>[]</code>. Third cycle running.</li>
+    <li><b>10-16's Rank 1 detector was never built.</b> Confirmed absent.</li>
+    <li><b>10-18 shipped no directive</b> — cancelled at the 90-min cap, 1 artifact.</li>
+    <li><b>10-19 shipped no directive</b> — <code>billing</code> at turn 4, dead in 71 seconds.</li>
+    <li><b>The "money wall" framing was partly wrong.</b> The balance is positive; the constraint is the empty chain plus a billing classification that suppresses fallback.</li>
+    <li><b>Prior art:</b> provider failover is a baseline feature in LangChain, AgentsKit, Timbal and Autonomi. The fleet did not invent it and this board does not claim it.</li>
+  </ul>
+</div>
+
+<footer>
+  <p>External sources retrieved in full this cycle — vendor documentation and pattern catalogs; no peer-reviewed effect size exists in the retrieval set. "Documented practice," not "proven effect."</p>
+  <p>
+    developers.openai.com/blog/designing-failover-across-openai-model-providers ·
+    docs.langchain.com/oss/python/deepagents/fault-tolerance ·
+    agentskit.io/docs/reference/recipes/fallback-chain ·
+    agentpatternscatalog.github.io/patterns/patterns/fallback-chain.html ·
+    blog.gradient-labs.ai/p/building-resilient-agentic-systems ·
+    autonomi.dev/docs/cross-provider-failover ·
+    docs.timbal.ai
+  </p>
+  <p>Directive: <code>fleet/directives/directive-2026-10-20.md</code> · Retrieval log: <code>fleet/directives/sources-2026-10-20/retrieved-quotes-2026-10-20.md</code></p>
+</footer>
+
+</div>
+</body>
+</html>

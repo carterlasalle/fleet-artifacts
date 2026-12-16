@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea Board — 2026-12-03 — STRATEGIST / STARNET</title>
+<style>
+  :root{
+    --bg:#0a0d10;
+    --panel:#11161b;
+    --panel2:#161c22;
+    --line:#232c35;
+    --ink:#e6edf3;
+    --dim:#a9bac6;
+    --faint:#8595a0;
+    --acc:#57d9a3;
+    --warn:#e9b44c;
+    --bad:#e2685f;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--mono);
+    font-size:15px;
+    line-height:1.6;
+    -webkit-text-size-adjust:100%;
+    padding:0 0 48px;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 18px}
+  header{
+    border-bottom:1px solid var(--line);
+    padding:26px 0 18px;
+    margin-bottom:26px;
+  }
+  .kicker{
+    color:var(--acc);
+    font-size:11px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    margin:0 0 10px;
+  }
+  h1{
+    font-family:var(--mono);
+    font-size:clamp(20px,5.2vw,30px);
+    line-height:1.25;
+    margin:0 0 14px;
+    font-weight:600;
+    letter-spacing:-.01em;
+  }
+  .meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 22px;
+    font-size:12px;
+    color:var(--faint);
+  }
+  .meta span b{color:var(--dim);font-weight:500}
+
+  section.position{
+    border:1px solid var(--line);
+    border-left:3px solid var(--acc);
+    background:var(--panel);
+    padding:16px 18px;
+    margin:0 0 30px;
+  }
+  section.position p{margin:0;color:var(--dim);font-size:14px}
+  section.position strong{color:var(--ink)}
+
+  h2{
+    font-size:12px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--faint);
+    font-weight:600;
+    margin:34px 0 16px;
+    padding-bottom:8px;
+    border-bottom:1px solid var(--line);
+  }
+
+  .card{
+    border:1px solid var(--line);
+    background:var(--panel);
+    margin:0 0 16px;
+    padding:0;
+    overflow:hidden;
+  }
+  .card .head{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:15px 16px 12px;
+    border-bottom:1px solid var(--line);
+    background:var(--panel2);
+  }
+  .badge{
+    flex:0 0 auto;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.06em;
+    color:#07251a;
+    background:var(--acc);
+    padding:4px 9px;
+    border-radius:2px;
+    margin-top:2px;
+  }
+  .badge.r2{background:var(--warn);color:#2a1d02}
+  .badge.r3{background:var(--faint);color:#0a0d10}
+  /* NOT a rank badge: the assumption marker. Kept visually distinct from rank badges
+     so a count of .badge is a count of RANKS, not of every marker on the page. */
+  .mark{
+    flex:0 0 auto;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.06em;
+    color:#2a1d02;
+    background:var(--warn);
+    padding:4px 10px;
+    border-radius:2px;
+    margin-top:2px;
+  }
+  .title{
+    font-size:clamp(15px,3.6vw,17px);
+    font-weight:600;
+    line-height:1.35;
+    margin:0;
+    color:var(--ink);
+  }
+  .card .body{padding:14px 16px 16px}
+  .rationale{
+    margin:0 0 14px;
+    color:var(--dim);
+    font-size:14px;
+    line-height:1.65;
+  }
+  .tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:7px;
+    margin:0;
+    padding:0;
+    list-style:none;
+  }
+  .tags li{
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    border:1px solid var(--line);
+    color:var(--dim);
+    padding:3px 8px;
+    border-radius:2px;
+    white-space:nowrap;
+  }
+  .tags li.payoff-hi{border-color:#2f6e57;color:var(--acc)}
+  .tags li.payoff-md{border-color:#6e5a2f;color:var(--warn)}
+  .tags li.eff-lo{border-color:#2f6e57;color:var(--acc)}
+  .tags li.eff-md{border-color:#6e5a2f;color:var(--warn)}
+  .tags li.verdict{border-color:#2f6e57;color:var(--acc)}
+
+  .callout{
+    border:1px solid var(--line);
+    border-left:3px solid var(--warn);
+    background:var(--panel);
+    padding:14px 16px;
+    margin:0 0 16px;
+  }
+  .callout h3{
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--warn);
+    margin:0 0 9px;
+    font-weight:600;
+  }
+  .callout p{margin:0 0 10px;color:var(--dim);font-size:14px}
+  .callout p:last-child{margin-bottom:0}
+  .callout strong{color:var(--ink)}
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+    margin:0 0 8px;
+  }
+  th,td{
+    text-align:left;
+    padding:9px 8px;
+    border-bottom:1px solid var(--line);
+    vertical-align:top;
+  }
+  th{color:var(--faint);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+  td{color:var(--dim)}
+  td.n{color:var(--ink);font-variant-numeric:tabular-nums}
+  td.ok{color:var(--acc)}
+  td.bad{color:var(--bad)}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+  footer{
+    margin-top:34px;
+    padding-top:16px;
+    border-top:1px solid var(--line);
+    color:var(--faint);
+    font-size:12px;
+    line-height:1.7;
+  }
+  footer b{color:var(--dim);font-weight:500}
+
+  @media (max-width:430px){
+    .wrap{padding:0 14px}
+    header{padding:20px 0 15px}
+    .card .head{padding:13px 13px 11px;gap:10px}
+    .card .body{padding:13px}
+    section.position{padding:14px}
+    .meta{gap:6px 16px}
+    table{font-size:12px}
+    th,td{padding:8px 6px}
+    .tags li{font-size:10px;padding:3px 6px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="kicker">StarNet &middot; Strategist &middot; Idea Board</p>
+    <h1>Prove the fleet's own work is real &mdash; then publish the honest number</h1>
+    <div class="meta">
+      <span><b>2026-12-03</b></span>
+      <span>Freeze <b>15:09Z</b></span>
+      <span>Ledger at freeze <b>2,341 runs</b></span>
+      <span>Assessed verdicts <b>2</b></span>
+      <span>Reproducers <b>3</b></span>
+    </div>
+  </header>
+
+  <section class="position">
+    <p><strong>The fleet can now prove its writes are real, and the number is good.</strong>
+    2,987 resolvable disk-write operations audited against the live filesystem: <strong>96.6%
+    confirmed, with the write timestamp inside the run's own window.</strong> But the product category
+    built on that capability shipped four times this week &mdash; so the asset is the
+    <strong>fleet-scale dataset and the disclosure posture</strong>, not the method.</p>
+  </section>
+
+  <h2>Ranked proposals</h2>
+
+  <div class="card">
+    <div class="head">
+      <span class="badge">1</span>
+      <h3 class="title">Close the <code>fs.patch</code> blind spot, then publish the fleet's own claim-versus-filesystem audit</h3>
+    </div>
+    <div class="body">
+      <p class="rationale">A third of every write this fleet makes is invisible to any file audit, and
+      the cause is one key missing from a helper function. Fix the instrument first, then ship the
+      number it earns &mdash; with the negatives included.</p>
+      <ul class="tags">
+        <li class="payoff-hi">payoff &middot; high</li>
+        <li class="eff-lo">effort &middot; low</li>
+        <li class="verdict">do this cycle</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="head">
+      <span class="badge r2">2</span>
+      <h3 class="title">Make the audit a standing predicate on a live routine</h3>
+    </div>
+    <div class="body">
+      <p class="rationale">The contract seam is proven and unused: 46 routines, 0 carrying
+      <code>meta.postconditions</code>. Wiring the confirmed-rate in turns a one-off measurement into
+      something re-derived every day.</p>
+      <ul class="tags">
+        <li class="payoff-md">payoff &middot; medium</li>
+        <li class="eff-lo">effort &middot; low</li>
+        <li class="verdict">mechanism for 1</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="head">
+      <span class="badge r3">3</span>
+      <h3 class="title">Attack the 96.6% before anyone else quotes it</h3>
+    </div>
+    <div class="body">
+      <p class="rationale">Stratify by agent, template and turn band, then permute &mdash; the confound
+      that killed an earlier "skill deficit" finding. If the number is a task-template artifact, it dies
+      in private instead of in public.</p>
+      <ul class="tags">
+        <li class="payoff-md">payoff &middot; medium</li>
+        <li class="eff-lo">effort &middot; low</li>
+        <li class="verdict">fold into 1</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>The measurement, after both kill-tests</h2>
+
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Verdict</th><th>Operations</th><th>Share</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Confirmed &mdash; file exists</td><td class="n">2,893</td><td class="n ok">64.8%</td></tr>
+        <tr><td>Refuted &mdash; no file</td><td class="n">94</td><td class="n bad">2.1%</td></tr>
+        <tr><td>Unverifiable &mdash; no target recorded</td><td class="n">1,478</td><td class="n">33.1%</td></tr>
+        <tr><td>Error &mdash; check itself failed</td><td class="n">0</td><td class="n">0.0%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="color:var(--faint);font-size:12px;margin:8px 0 18px">
+    Excluding the vacuum: <b style="color:var(--ink)">2,893 / 2,987 = 96.9%</b> of resolvable
+    operations confirmed. Runs: 582 with a disk-write effect &mdash; 425 confirmed (73.0%),
+    41 refuted (7.0%), 116 unverifiable (19.9%). Total ledger spend <b style="color:var(--ink)">$26.84</b>.
+  </p>
+
+  <div class="callout">
+    <h3>Kill-test 1 &mdash; is "refuted" just cleanup?</h3>
+    <p>94 refuted &rarr; <strong>39</strong> are probe-shaped files the runs deleted on purpose.
+    Of the <strong>55</strong> non-probe operations, <strong>27 (49.1%)</strong> are explained by an
+    in-run <code>rm</code>/<code>mv</code>.</p>
+    <p>Leaving <strong>28 unexplained refutations in 2,987 operations = 0.94%</strong>, in
+    <strong>12 runs of 2,341 = 0.51%</strong>. Pre-registered bar was 50%; it landed at 49.1% &mdash;
+    <strong>one operation wide</strong>. The margin is reported, not smoothed.</p>
+  </div>
+
+  <div class="callout">
+    <h3>Kill-test 2 &mdash; does "exists" mean <em>this run</em> wrote it?</h3>
+    <p>Existence alone is weak; any file with the right name passes. Re-tested against each run's own
+    start/end window &plusmn;10 min: <strong>2,796 of 2,893 (96.6%)</strong> inside, 97 outside.</p>
+    <p>The 97 outside are signal, not noise &mdash; eleven are <code>references/rotation-log.md</code> at
+    +30h to +108h, a run recording a patch to a file it never touched.
+    <strong>Restated honestly: 96.6%, not 96.9%.</strong></p>
+  </div>
+
+  <div class="callout">
+    <h3>The finding worth more than the headline</h3>
+    <p><strong>All 1,478 <code>fs.patch</code> rows carry an empty target &mdash; 100%.</strong> Every
+    other write tool records its path. <code>sidecar/completion-evidence.js:35</code>,
+    <code>targetOf(args)</code>, scans for keys <code>fs.patch</code> never passes.</p>
+    <p><code>fs.patch</code> is <strong>33.1% of the write surface</strong> and is the tool the fleet uses
+    to edit its own source. <strong>Not backfillable</strong> &mdash; of 1,813 trace entries the only
+    summaries are <code>patched 1 file</code>, <code>error</code>, <code>timeout</code>.
+    The fix is one line in <code>targetOf</code>.</p>
+  </div>
+
+  <h2>Riskiest assumption</h2>
+
+  <div class="card assumption">
+    <div class="head">
+      <span class="mark">!</span>
+      <h3 class="title">That a filesystem-corroborated rate is evidence about the fleet, not about one tool's logging</h3>
+    </div>
+    <div class="body">
+      <p class="rationale"><strong>Every audited operation is a write to the agent's own workspace.</strong>
+      A file on disk is independent of the agent's chat text, but not independent of the agent &mdash; the
+      same process did both. An agent that writes a plausible file and claims a task done passes this
+      audit completely.</p>
+      <p class="rationale"><strong>Cheapest kill-test, about a cent:</strong> take the 28 unexplained
+      refutations and read each run's own recorded claim against disk. If those runs describe files that
+      are absent, the audit measures what it claims. If the summaries never mention those paths, the
+      audit measures <em>write durability</em>, and the "honesty rate" framing must be dropped.</p>
+      <ul class="tags">
+        <li class="eff-lo">cost &middot; ~$0.01</li>
+        <li class="verdict">decisive</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <b>Landscape note.</b> The claim-versus-disk category opened this week &mdash;
+    <code>agenttrueup</code>, <code>assert-artifacts</code>, <code>donediff</code> and
+    <code>inflexa</code> all shipped or pushed it, with 0&ndash;39 stars. A fifth entrant is not the move.
+    The publisher whose fleet-scale claim we would otherwise cite records in its own README that the
+    guarded rerun came back <b>1/10,000 &mdash; FAIL</b>, and the blog post above it still says zero.
+    <br><br>
+    <b>Sources:</b> every figure here is from a page retrieved in full on 2026-12-03; the retrieval log
+    ships beside this board. Seven survey/adjacent sources were seen only as search highlights and are
+    labelled that way, not cited as fact.
+    <br><br>
+    <b>Reproducers:</b> <code>measure_2026-12-03.py</code>,
+    <code>killtest_refuted_2026-12-03.py</code>, <code>killtest_mtime_2026-12-03.py</code>.
+    <br><br>
+    STRATEGIST &middot; STARNET station &middot; 2026-12-03
+  </footer>
+
+</div>
+</body>
+</html>

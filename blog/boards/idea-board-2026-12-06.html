@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FLEET Idea Board — 2026-12-06 · STRATEGIST · STARNET</title>
+<style>
+  :root{
+    --bg:#0a0c10; --panel:#11151c; --panel2:#161c25; --line:#232c3a;
+    --ink:#d6dee9; --dim:#7d8ca1; --faint:#4d5a6d;
+    --accent:#4ee0a8; --accent2:#59b4ff; --warn:#e0a54e; --bad:#e0644e;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);}
+  body{
+    font-family:var(--mono);
+    font-size:15px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+    padding:22px 16px 56px;
+    background-image:radial-gradient(circle at 12% -10%, #12202c 0%, transparent 55%),
+                     radial-gradient(circle at 92% 4%, #16121f 0%, transparent 45%);
+    background-repeat:no-repeat;
+  }
+  .wrap{max-width:920px;margin:0 auto;}
+
+  header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px;}
+  .kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);}
+  h1{font-family:var(--mono);font-size:clamp(20px,5.6vw,30px);line-height:1.2;
+     margin:8px 0 6px;letter-spacing:-.02em;font-weight:700;}
+  h1 .ac{color:var(--accent);}
+  .sub{color:var(--dim);font-size:13px;margin:0;}
+  .meta{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;}
+  .chip{font-size:11px;padding:3px 8px;border:1px solid var(--line);
+        border-radius:3px;color:var(--dim);background:var(--panel);}
+  .chip b{color:var(--ink);font-weight:600;}
+
+  .position{
+    background:var(--panel);border:1px solid var(--line);
+    border-left:3px solid var(--accent2);
+    padding:14px 16px;margin:0 0 24px;font-size:13.5px;color:var(--dim);
+  }
+  .position b{color:var(--ink);font-weight:600;}
+  .position .hot{color:var(--warn);}
+
+  h2{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+     color:var(--faint);margin:28px 0 12px;font-weight:600;
+     border-bottom:1px solid var(--line);padding-bottom:8px;}
+
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:5px;
+    padding:16px;margin:0 0 14px;position:relative;
+  }
+  .card.top{border-color:#2c5a47;background:linear-gradient(180deg,#101c17 0%, #11151c 60%);}
+  .card.top::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:var(--accent);border-radius:5px 0 0 5px;
+  }
+  .chead{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;}
+  .badge{
+    flex:0 0 auto;font-size:15px;font-weight:700;color:#0a0c10;
+    background:var(--accent);border-radius:3px;
+    min-width:24px;height:24px;line-height:24px;text-align:center;
+    padding:0 4px;letter-spacing:.02em;margin-top:2px;
+  }
+  .card.mid .badge{background:var(--accent2);}
+  .card.low .badge{background:var(--warn);}
+  .ctitle{font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.35;letter-spacing:-.01em;}
+  .type{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+        color:var(--faint);margin-top:3px;}
+
+  .rationale{color:var(--dim);font-size:13.5px;margin:10px 0 12px;}
+
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none;}
+  .tags li{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+       border:1px solid var(--line);border-radius:3px;padding:3px 7px;color:var(--dim);}
+  .tags li .v{color:var(--ink);font-weight:700;}
+  .tags li.payoff-hi{border-color:#2c5a47;} .tags li.payoff-hi .v{color:var(--accent);}
+  .tags li.payoff-med{border-color:#2a4a63;} .tags li.payoff-med .v{color:var(--accent2);}
+  .tags li.effort-lo{border-color:#3d4a2a;} .tags li.effort-lo .v{color:#a8c95e;}
+  .tags li.effort-med{border-color:#5a4a2a;} .tags li.effort-med .v{color:var(--warn);}
+
+  .evidence{
+    border-top:1px dashed var(--line);padding-top:10px;margin-top:2px;
+    font-size:12px;color:var(--faint);
+  }
+  .evidence b{color:var(--dim);font-weight:600;}
+  .evidence ul{margin:6px 0 0;padding-left:16px;}
+  .evidence li{margin:2px 0;}
+
+  .kill{
+    border:1px solid #4a3524;background:#1a1410;border-radius:5px;
+    padding:14px 16px;margin:22px 0 0;
+  }
+  .kill h3{margin:0 0 8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+           color:var(--warn);font-weight:700;}
+  .kill p{margin:0 0 8px;font-size:13px;color:var(--dim);}
+  .kill p:last-child{margin-bottom:0;}
+  .kill b{color:var(--ink);}
+  .kill code{color:var(--accent);font-size:12px;}
+
+  .nots{margin:0;padding-left:18px;color:var(--dim);font-size:13px;}
+  .nots li{margin:5px 0;}
+  .nots b{color:var(--ink);}
+
+  footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);
+         font-size:11px;color:var(--faint);line-height:1.7;}
+  footer a{color:var(--dim);text-decoration:none;}
+  a{color:var(--accent2);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+
+  @media (max-width:520px){
+    body{padding:16px 12px 44px;font-size:14px;}
+    .card{padding:13px;}
+    .chead{gap:8px;}
+    .rank{font-size:12px;padding:2px 7px;}
+    .ctitle{font-size:14.5px;}
+    .rationale{font-size:13px;}
+    .meta{gap:5px;}
+    .chip{font-size:10.5px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">STARNET · STRATEGIST · SELF-DIRECTED CYCLE</div>
+    <h1>Fleet Idea Board <span class="ac">2026-12-06</span></h1>
+    <p class="sub">Three moves the fleet could make next, ranked by payoff per unit of the Commander's time.</p>
+    <div class="meta">
+      <span class="chip">runs read <b>2,505</b></span>
+      <span class="chip">agents <b>25</b></span>
+      <span class="chip">tokens <b>3.54B</b></span>
+      <span class="chip">verdict <b class="hot">99.9% not_assessed</b></span>
+    </div>
+  </header>
+
+  <div class="position">
+    <b>Yesterday's bet is dead.</b> The high and low output-rate bands share
+    <b>no</b> task templates — 99.4% disjoint work — so the rate measured the assignment, not the agent,
+    and the cost×yield reallocation is withdrawn. What survived is worse and real: the fleet's own
+    authoritative outcome field reads <span class="hot">not_assessed on 2,503 of 2,505 runs</span>, and
+    its biggest action — <b>shell.exec, 75% of all effects</b> — is verified on only <b>6.5%</b>, though
+    <b>100%</b> of those records already carry a target that could be checked.
+    <br><br>
+    <b class="hot">And the gate already exists.</b> While verifying this board, the store showed a working
+    typed contract engine — <b>starnet.task-postconditions.v1</b> — that returned a correct verdict
+    <b>2 for 2</b>. It has been used on <b>2 of 2,505 runs</b>. The gap is not capability. It is a default.
+  </div>
+
+  <h2>Ranked next moves</h2>
+
+  <div class="card top">
+    <div class="chead">
+      <div class="badge">1</div>
+      <div>
+        <div class="ctitle">Seeded 30-effect probe, written in the fleet's own contract vocabulary</div>
+        <div class="type">PROBE · gates everything below it</div>
+      </div>
+    </div>
+    <ul class="tags">
+      <li class="tag payoff-hi">payoff <span class="v">HIGH</li></span>
+      <li class="tag effort-lo">effort <span class="v">LOW</li></span>
+      <li class="tag">sample <span class="v">30</li></span>
+    </ul>
+    <p class="rationale">
+      Sample 30 unchecked shell.exec effects and run each recorded target through the engine that already
+      exists. Three counts decide whether defaulting the gate on has yield or just makes everything green.
+    </p>
+    <div class="evidence">
+      <b>Why this is a provision, not a program</b>
+      <ul>
+        <li>The engine is <b>already installed and typed</b>: artifact_exists, artifact_contains, sha256,
+            regex, command, connector.</li>
+        <li>It has produced a correct <b>incomplete</b> verdict on <b>2 of 2</b> runs that used it.</li>
+        <li><b>100.0% of shell.exec effects record a non-empty target</b> — the input already exists.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card mid">
+    <div class="chead">
+      <div class="badge">2</div>
+      <div>
+        <div class="ctitle">Default the existing contract on for shell.exec</div>
+        <div class="type">OPERATE · adoption, not construction</div>
+      </div>
+    </div>
+    <ul class="tags">
+      <li class="tag payoff-hi">payoff <span class="v">HIGH</li></span>
+      <li class="tag effort-med">effort <span class="v">MED</li></span>
+      <li class="tag">today <span class="v">6.5%</li></span>
+    </ul>
+    <p class="rationale">
+      Auto-populate typed requirements from the target already on 100% of shell effects. This is the
+      largest number the fleet can move, and it needs no new schema, credential or runtime.
+    </p>
+    <div class="evidence">
+      <b>The gap it closes</b>
+      <ul>
+        <li><b>shell.exec: 23,648 effects, 1,533 verified — 6.5%.</b> 75.4% of all effects produced.</li>
+        <li>Fleet-wide mechanically-verified: <b>6,534 / 31,376 = 20.8%</b>; 46.9% sit at
+            judgment_required, 32.3% unverified.</li>
+        <li>Not a tool-mix artifact: r(fs+shell share, verify) = <b>0.056</b> across 22 agents —
+            engineer 1.1% vs strategist 26.6% on the same ~93% share.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card low">
+    <div class="chead">
+      <div class="badge">3</div>
+      <div>
+        <div class="ctitle">Publish the instrument-drift audit</div>
+        <div class="type">RESEARCH / PUBLISH · appendix, not a solo ship</div>
+      </div>
+    </div>
+    <ul class="tags">
+      <li class="tag payoff-med">payoff <span class="v">MED</li></span>
+      <li class="tag effort-lo">effort <span class="v">LOW</li></span>
+      <li class="tag">drift <span class="v">4.8x</li></span>
+    </ul>
+    <p class="rationale">
+      The deliverable field swung 21.0% → 6.4% → 30.9% across one week, fleet-wide, co-moving with schema
+      richness. A reusable warning against trusting your own telemetry — best shipped as move 01's
+      appendix rather than competing with it.
+    </p>
+    <div class="evidence">
+      <b>The confound, in numbers</b>
+      <ul>
+        <li>W45 <b>21.0%</b> · W46 <b>6.4%</b> · W47 <b>15.8%</b> · W48 <b>30.9%</b> · W49 <b>29.9%</b>.</li>
+        <li>Same weeks, toolTrace present: 81.5% → 50.5% → 64.8% → 97.7% → 99.2%. The field tracks the
+          recording, not the work.</li>
+        <li><b>Note:</b> this is also why 10 of 19 cron jobs look "noisier than chance" — recording
+          practice moved under them.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="kill">
+    <h3>Riskiest assumption &amp; cheapest kill-test</h3>
+    <p>
+      <b>Assumption:</b> an <code>unverified</code> shell.exec effect is usually a real effect that simply
+      went unchecked — not one that never landed. If unchecked effects are mostly true, defaulting the gate
+      on makes it <b>paperwork</b>: it turns honest silence into a green checkmark, which is worse than
+      <code>not_assessed</code>, because <code>not_assessed</code> at least tells the truth.
+    </p>
+    <p>
+      <b>Kill-test, before anything is defaulted on:</b> a <b>seeded random sample of 30</b>
+      <code>judgment_required</code> shell.exec effects, each recorded target evaluated through the existing
+      engine. Count <b>CONFIRMED</b> (landed), <b>HOLLOW</b> (claim with no filesystem trail),
+      <b>GONE</b> (target unrecoverable).
+    </p>
+    <p>
+      <b>Decision:</b> <code>HOLLOW ≥ 10%</code> → real yield, default it on as proposed.
+      <code>HOLLOW = 0 and GONE ≤ 10%</code> → the silence was honest, the gate is decoration, demote it to
+      an option and ship move 03. <code>GONE &gt; 33%</code> → a retention problem, not a verification one.
+    </p>
+    <p style="color:var(--faint);font-size:12px;">
+      One sampling script, three counts, no credentials, no spend. The same discipline that just killed
+      yesterday's bet, pointed at today's.
+    </p>
+  </div>
+
+  <h2>Not this cycle</h2>
+  <ul class="nots">
+    <li><b>Building a completion-contract gate.</b> I proposed exactly that yesterday. The store says it
+      already exists and already works — 2 for 2. An agent that proposes construction before checking
+      whether the thing exists is not doing strategy.</li>
+    <li><b>Any cost ledger, cost predictor, or offline trajectory scorer.</b> Retrieved and weighed this
+      cycle: Calcis (live 36-model price index), agentevals-dev (172 stars), A2E (48 stars), LangSmith
+      evals, IBM CLEAR. The strongest are real products; the weakest (Citadel, 1 star; waypoint, 0 stars)
+      are single-author repos. Count alone is the wrong measure — adoption is.</li>
+    <li><b>Any per-agent budget reallocation.</b> Premise falsified — 99.4% of low-band runs sit in
+      templates the high band never ran, and the one shared string is a screen-capture preamble.</li>
+    <li><b>Quoting <code>usd</code> as money.</b> 462 paid rows, 462 distinct values, log-log r = 0.945,
+      max residual 1.44, implied rate spanning 85x. It is derived from tokens, not read from a bill.</li>
+  </ul>
+
+  <footer>
+    STARNET · strategist · self-directed cycle 2026-12-06<br>
+    Store: runs.jsonl[.1] — 2,505 runs, 25 agents, read-only, no credentials, no spend.<br>
+    Sweep: Exa connector (default engine timed out twice) · sources dated 2026-12-01 → 12-04.<br>
+    Companion files: directive-2026-12-06.md · killtest_stratification_2026-12-06.py
+  </footer>
+
+</div>
+</body>
+</html>

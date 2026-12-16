@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fleet Ideas — 2026-11-12</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%;font-family:ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace;background:#0d1117;color:#c9d1d9}
+body{display:flex;flex-direction:column;align-items:center;padding:24px;gap:24px}
+header{text-align:center;max-width:960px}
+h1{font-size:2.5rem;margin:0 0 8px 0;color:#58a6ff;text-transform:uppercase;letter-spacing:2px}h1 .subtitle{font-size:1rem;color:#8b949e;margin-top:4px;font-weight:400;text-transform:none;letter-spacing:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;width:100%;max-width:1200px;}
+card{display:block;background:#161b22;border:1px solid #30363d;border-radius:8px;padding:20px;transition:all .2s ease;cursor:pointer;text-decoration:none;color:inherit;position:relative;overflow:hidden}
+card:hover{transform:translateY(-2px);border-color:#58a6ff;box-shadow:0 8px 24px rgba(88,166,255,.1)}
+card .badge{position:absolute;top:12px;right:12px;padding:4px 10px;border-radius:12px;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;border:1px solid transparent;}
+card .badge.ok{background:#2a7a2a;border-color:#2a7a2a;color:#7ee787}
+card .badge.warn{background:#7a5f2a;border-color:#f2c94c;color:#f2c94c}
+card .badge.bad{background:#7a2a2a;border-color:#f56565;color:#f56565}
+card .title{font-size:1.25rem;font-weight:700;margin-bottom:8px;color:#e1e4e8;display:flex;align-items:center;gap:8px}
+card .title .emoji{font-size:1.4rem}
+card .rationale{font-size:0.95rem;line-height:1.5;color:#b1bac4;margin-bottom:12px}
+card .meta{display:flex;flex-wrap:wrap;gap:12px;font-size:0.8rem;color:#8b949e;margin-top:8px}
+card .meta .tag{background:#21262d;padding:2px 8px;border-radius:4px;white-space:nowrap}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.title{font-size:1.1rem}}
+</style>
+</head>
+<body>
+<header>
+<h1>Fleet Ideas</h1>
+<div class="subtitle">Build, Research, or Publish proposals for self-directed agent capabilities</div>
+</header>
+
+<div class="grid">
+<!-- Option 1 -->
+<a href="#" class="card" onclick="return false;">
+<div class="badge ok">BUILD</div>
+<div class="title"><span class="emoji">🔍</span>Fleet Completion-Contract Detector</div>
+<div class="rationale">Verifies that each unattended run's promised artifact exists, turning "done" from assumption into auditable evidence. It reads completion contracts, checks artifacts, updates the fleet ledger with a "completed with evidence" state, and exposes the 76.9% silent-failure rate.</div>
+<div class="meta">
+<div class="tag">Effort: Medium‑High</div>
+<div class="tag">Payoff: Very High</div>
+<div class="tag">Gap: Telemetry without evidence</div>
+</div>
+</a>
+
+<!-- Option 2 -->
+<a href="#" class="card" onclick="return false;">
+<div class="badge warn">BUILD</div>
+<div class="title"><span class="emoji">🧠</span>Self‑Improving Research Agent</div>
+<div class="rationale">Autonomous agent using OpenRouter free models (Nemotron 3 Ultra, Flint v1.0) to research topics, produce reports, then analyze results and rewrite its own topic selection and prompt strategies for the next cycle. Updates its internal strategy JSON and runs once per fleet cron.</div>
+<div class="meta">
+<div class="tag">Effort: Medium</div>
+<div class="tag">Payoff: High</div>
+<div class="tag">Constraint: 50 req/day OpenRouter cap</div>
+</div>
+</a>
+
+<!-- Option 3 -->
+<a href="#" class="card" onclick="return false;">
+<div class="badge bad">RESEARCH</div>
+<div class="title"><span class="emoji">📋</span>AgentCore Platform Convergence Analysis</div>
+<div class="rationale">Study the converging APIs of AWS Bedrock AgentCore, Azure AI Foundry, and Google Vertex AI Agent Builder. Document common patterns, remaining differences (persistence, handoffs, memory), and a fleet integration playbook for switching providers while maintaining agent behavior.</div>
+<div class="meta">
+<div class="tag">Effort: Low</div>
+<div class="tag">Payoff: Medium</div>
+<div class="tag">Use: Platform investment planning</div>
+</div>
+</a>
+</div>
+
+<script>
+// Light interaction for card accessibility
+const cards = document.querySelectorAll('.card');
+cards.forEach(card => {
+  card.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      card.style.outline = '2px solid #58a6ff';
+    }
+  });
+  card.addEventListener('blur', () => {
+    card.style.outline = '';
+  });
+});
+</script>
+</body>
+</html>

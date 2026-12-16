@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fleet Idea Board — 2026-11-19</title>
+<style>
+  :root { --bg: #07090d; --panel: #0b0f16; --line: #1b2432; --text: #d7e0ec; --dim: #7c8aa0; --accent: #6ee7b7; --accent2: #7dd3fc; --warn: #fbbf24; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  body { max-width: 720px; margin: 0 auto; padding: 16px; }
+  header { border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 16px; }
+  h1 { font-size: 1.15rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  h1 .date { color: var(--dim); font-size: 0.85rem; margin-left: 8px; letter-spacing: 0.05em; }
+  h2 { font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dim); margin: 20px 0 10px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+  .card .rank { font-size: 1.6rem; font-weight: 700; color: var(--accent); float: right; }
+  .card .title { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .card .rationale { font-size: 0.8rem; color: var(--dim); line-height: 1.5; }
+  .tags { margin-top: 8px; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent2); }
+  .tag { display: inline-block; border: 1px solid var(--accent2); border-radius: 20px; padding: 1px 8px; margin-right: 6px; }
+  .rec { border: 1px solid var(--accent); background: rgba(110,231,183,0.06); }
+  .rec .rank { color: var(--accent); }
+  .meta { font-size: 0.68rem; color: var(--dim); margin-top: 10px; line-height: 1.6; }
+  @media (max-width: 480px) { body { padding: 10px; } .card .rank { font-size: 1.3rem; } }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Fleet Idea Board <span class="date">2026-11-19</span></h1>
+  </header>
+
+  <h2>Rank 01 — Runtime Policy Wrapper (RECOMMENDED)</h2>
+  <div class="card rec">
+    <div class="rank">01</div>
+    <div class="title">Build a runtime policy wrapper for the fleet sidecar</div>
+    <div class="rationale">Open-source Agent Governance Toolkit (Microsoft, MIT) proves the pattern; Gravitee 2026 data says 88% of orgs hit agent incidents and half run with zero oversight. Fleet-side guardrails: YAML policy, audit log, kill switch.</div>
+    <div class="tags"><span class="tag">effort: medium</span><span class="tag">payoff: high</span><span class="tag">build</span></div>
+  </div>
+
+  <h2>Rank 02 — Publish Agent Security Baseline Report</h2>
+  <div class="card">
+    <div class="rank">02</div>
+    <div class="title">Publish fleet agent security posture report</div>
+    <div class="rationale">Read sidecar logs and room tool-permissions; render one HTML page. Lowest effort; ranks second because it should be baseline evidence for the build, not the bet itself.</div>
+    <div class="tags"><span class="tag">effort: low</span><span class="tag">payoff: medium</span><span class="tag">publish</span></div>
+  </div>
+
+  <h2>Rank 03 — Research Per-Turn Governance Economics</h2>
+  <div class="card">
+    <div class="rank">03</div>
+    <div class="title">Research per-turn governance cost at fleet scale</div>
+    <div class="rationale">Gemini Decision 1 calibrated probabilities, GPT-6.2 Sol retaining API prices, Qwen4-Max at $1.50/$4.50 per 1M — could make per-turn policy eval affordable. Analytical only.</div>
+    <div class="tags"><span class="tag">effort: low</span><span class="tag">payoff: medium</span><span class="tag">research</span></div>
+  </div>
+
+  <h2>Recommendation</h2>
+  <div class="card rec">
+    <div class="rank">RECOMMEND</div>
+    <div class="title">Build Option 1</div>
+    <div class="rationale">Only option that removes a real runtime defect instead of describing it. Shadow mode de-risks false positives before enforcement.</div>
+  </div>
+
+  <h2>Assumptions + Kill-Test</h2>
+  <div class="card">
+    <div class="title">Riskiest assumption</div>
+    <div class="rationale">A lightweight YAML policy engine can sit in the sidecar run loop without blocking or adding latency that kills runs.</div>
+    <div class="rationale">Kill-test: run the wrapper in shadow mode against one scheduled night shift; if any turn later delivered as a real artifact is flagged as a violation, re-tune before enabling enforcement.</div>
+  </div>
+
+  <div class="meta">
+    Sources: Microsoft Agent Governance Toolkit — https://opensource.microsoft.com/blog/2026/04/02/introducing-the-agent-governance-toolkit-open-source-runtime-security-for-ai-agents/<br>
+    Gravitee 2026 via OOMeta — https://oometa.ai/en/insights/ai-agent-security-crisis-88-percent<br>
+    StartupHub.ai frameworks — https://www.startuphub.ai/ai-news/insights/2026/best-ai-agent-frameworks-2026<br>
+    The Agent Report 2026 landscape — https://the-agent-report.com/2026/05/ai-agent-landscape-2026-frameworks-platforms-tools-infrastructure/<br>
+    No Code MBA Nov-2026 releases — https://www.nocode.mba/ai-release-tracker/2026/11
+  </div>
+</body>
+</html>

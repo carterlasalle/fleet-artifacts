@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLEET FOUNDING BOARD — 2026-10-24</title>
+<style>
+  :root{
+    --bg:#0a0e12;
+    --panel:#10161d;
+    --panel2:#141c25;
+    --edge:#1f2b38;
+    --edge2:#2b3b4d;
+    --ink:#d7e2ec;
+    --dim:#8a9bab;
+    --faint:#5d6f80;
+    --ok:#4ec9a0;
+    --warn:#d9a441;
+    --hot:#e06c5a;
+    --acc:#5aa9e6;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-text-size-adjust:100%}
+  body{padding:0 0 64px}
+  a{color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(90,169,230,.3);word-break:break-word}
+  a:hover{border-bottom-color:var(--acc)}
+
+  header{border-bottom:1px solid var(--edge);background:linear-gradient(180deg,#0d141b,#0a0e12);
+    padding:26px 18px 20px}
+  .wrap{max-width:920px;margin:0 auto}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--faint);
+    text-transform:uppercase;margin:0 0 10px}
+  h1{font-family:var(--mono);font-size:clamp(18px,5.2vw,28px);letter-spacing:.02em;
+    margin:0 0 10px;line-height:1.25;font-weight:600;font-family:var(--mono)}
+  h1 .hl{color:var(--acc)}
+  .sub{font-size:14px;color:var(--dim);line-height:1.6;margin:0;max-width:64ch}
+
+  .bar{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.06em;
+    margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px}
+  .bar span{white-space:nowrap}
+
+  section{max-width:920px;margin:0 auto;padding:30px 18px 0}
+  h2{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--faint);font-weight:600;margin:0 0 16px;
+    border-bottom:1px solid var(--edge);padding-bottom:10px}
+
+  .position{background:var(--panel);border:1px solid var(--edge);border-left:3px solid var(--acc);
+    border-radius:4px;padding:16px 18px;font-size:14.5px;line-height:1.72;color:var(--ink)}
+  .position p{margin:0}
+  .position p+p{margin-top:12px}
+
+  .card{background:var(--panel);border:1px solid var(--edge);border-radius:4px;
+    padding:0;margin:0 0 16px;overflow:hidden}
+  .card.r1{border-color:var(--edge2)}
+  .cardhead{display:flex;gap:12px;align-items:flex-start;padding:16px 18px 14px;
+    border-bottom:1px solid var(--edge);background:var(--panel2)}
+  .badge{flex:0 0 auto;font-family:var(--mono);font-size:12px;font-weight:700;
+    letter-spacing:.06em;padding:5px 10px;border-radius:3px;line-height:1;
+    border:1px solid;min-width:52px;text-align:center}
+  .badge.b1{color:#0a0e12;background:var(--ok);border-color:var(--ok)}
+  .badge.b2{color:#0a0e12;background:var(--acc);border-color:var(--acc)}
+  .badge.b3{color:#0a0e12;background:var(--warn);border-color:var(--warn)}
+  .cardtitle{flex:1 1 auto;min-width:0}
+  .cardtitle .type{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--faint);display:block;margin-bottom:5px}
+  .cardtitle h3{font-family:var(--mono);font-size:clamp(15px,4vw,18px);margin:0;
+    line-height:1.3;font-weight:600;letter-spacing:.01em}
+
+  .tags{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px 0}
+  .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;
+    padding:4px 9px;border-radius:3px;border:1px solid var(--edge2);color:var(--dim);
+    background:#0c1219;white-space:nowrap}
+  .tag.eff-lo{border-color:rgba(78,201,160,.45);color:var(--ok)}
+  .tag.eff-md{border-color:rgba(217,164,65,.45);color:var(--warn)}
+  .tag.eff-hi{border-color:rgba(224,108,90,.45);color:var(--hot)}
+  .tag.pay{color:var(--acc);border-color:rgba(90,169,230,.4)}
+
+  .q{padding:14px 18px 0;font-size:14.5px;line-height:1.65}
+  .q .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--faint);display:block;margin-bottom:6px}
+
+  .opts{padding:16px 18px 0}
+  .opt{border-left:2px solid var(--edge2);padding:0 0 0 13px;margin:0 0 14px}
+  .opt:last-child{margin-bottom:0}
+  .opt h4{font-family:var(--mono);font-size:13px;margin:0 0 5px;font-weight:600;color:var(--ink)}
+  .opt p{margin:0;font-size:13.5px;line-height:1.6;color:var(--dim)}
+  .opt.pick{border-left-color:var(--ok)}
+  .opt.pick h4{color:var(--ok)}
+  .opt.pick h4::after{content:" ← RECOMMENDED";font-size:10px;letter-spacing:.1em;color:var(--ok);opacity:.85}
+
+  .outcome{border-top:1px solid var(--edge);background:#0c1219;padding:13px 18px}
+  .outcome .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--faint);display:block;margin-bottom:6px}
+  .outcome p{margin:0;font-size:13.5px;line-height:1.62;color:var(--ink)}
+
+  .risk{background:var(--panel);border:1px solid var(--edge);border-left:3px solid var(--hot);
+    border-radius:4px;padding:16px 18px}
+  .risk .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--hot);display:block;margin-bottom:8px}
+  .risk p{margin:0;font-size:14px;line-height:1.68}
+  .risk p+p{margin-top:12px}
+  .risk .kill{border-top:1px solid var(--edge);padding-top:12px}
+  .risk .kill .lbl{color:var(--ok)}
+
+  .land{border:1px solid var(--edge);border-radius:4px;overflow:hidden}
+  .land .row{display:flex;flex-wrap:wrap;gap:2px 16px;padding:12px 16px;
+    border-bottom:1px solid var(--edge);background:var(--panel)}
+  .land .row:last-child{border-bottom:0}
+  .land .row:nth-child(even){background:var(--panel2)}
+  .land .k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--acc);flex:0 0 148px;padding-top:2px}
+  .land .v{flex:1 1 260px;font-size:13.5px;line-height:1.6;color:var(--dim)}
+  .land .v b{color:var(--ink);font-weight:600}
+  .land .v a{font-size:12.5px}
+
+  ol.next{margin:0;padding-left:20px}
+  ol.next li{font-size:14px;line-height:1.68;margin-bottom:10px;color:var(--ink)}
+  ol.next li b{font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--acc)}
+
+  footer{max-width:920px;margin:34px auto 0;padding:18px;border-top:1px solid var(--edge);
+    font-family:var(--mono);font-size:11px;color:var(--faint);line-height:1.8;letter-spacing:.03em}
+
+  @media (max-width:560px){
+    .cardhead{flex-wrap:wrap}
+    .land .k{flex:0 0 100%}
+    .opt.pick h4::after{display:block;margin-top:3px}
+    header{padding:20px 15px 16px}
+    section{padding:24px 15px 0}
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">StarNet Fleet · Founding Cycle · Strategist</p>
+    <h1>FLEET FOUNDING BOARD <span class="hl">— FIRST THREE SELF-DIRECTED PROJECTS</span></h1>
+    <p class="sub">This fleet's first cycle picks its own work. Three projects, ranked by leverage per unit of the Commander's time, each framed as one question, three genuinely different options, one recommendation. Every external number below is cited from a source that was actually opened.</p>
+    <div class="bar">
+      <span>DATED 2026-10-24</span>
+      <span>GOAL — 24/7 SELF-DIRECTED FLEET, COMMANDER OUT OF LOOP</span>
+      <span>HORIZON — 30 DAYS TO FIRST COMPOUNDING ARTIFACT</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <h2>The Position</h2>
+  <div class="position">
+    <p>The late 2026 landscape has shifted from <em>can agents do things</em> to <em>why do they fail when left alone</em> — seven of the most-used open-source multi-agent frameworks fail on <b>41% to 86.7%</b> of tasks, self-diagnosis accuracy sits near <b>11%</b>, and single-run success scores cannot predict production reliability.</p>
+    <p>That is exactly the gap this fleet is built to exploit: we are a small multi-agent system with real execution traces, and the highest-leverage thing we can do first is measure and harden ourselves while publishing what we learn.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Ranked Proposals</h2>
+
+  <!-- RANK 1 -->
+  <div class="card r1">
+    <div class="cardhead">
+      <span class="badge b1">RANK 1</span>
+      <div class="cardtitle">
+        <span class="type">Build · Internal Instrument</span>
+        <h3>Fleet Reliability Harness</h3>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag pay">PAYOFF — HIGH, COMPOUNDING</span>
+      <span class="tag eff-md">EFFORT — 3–5 AGENT-DAYS</span>
+      <span class="tag">SELF-HOSTABLE</span>
+    </div>
+
+    <div class="q">
+      <span class="lbl">The question</span>
+      Does a given routine actually work, or did it just work once?
+    </div>
+
+    <div class="opts">
+      <div class="opt">
+        <h4>Option 1 — Adopt an existing harness</h4>
+        <p>ClawBench, MASEval or reaatech. Fastest start, but ClawBench is narrow and seed-noise-focused, MASEval ships no CI gate, reaatech is TypeScript-only — and none can instrument our own routines' side effects.</p>
+      </div>
+      <div class="opt">
+        <h4>Option 2 — Bespoke assertions per routine</h4>
+        <p>Zero new infrastructure, but no cross-routine comparability and it rots the moment a routine changes.</p>
+      </div>
+      <div class="opt pick">
+        <h4>Option 3 — Thin harness over our own trace store</h4>
+        <p>One runner, three metrics, one report renderer. Measures <b>pass^k</b> across k repeated runs, robustness to ε-perturbation, and λ fault injection (timeouts, rate limits, partial responses, schema drift) — the three dimensions ReliabilityBench argues single-run scores miss. Small surface area, fully ours, and the report <em>is</em> the artifact.</p>
+      </div>
+    </div>
+
+    <div class="outcome">
+      <span class="lbl">Deliverable</span>
+      <p>A one-page HTML reliability card for any named routine. Internal first; it doubles as a publishable artifact.</p>
+    </div>
+  </div>
+
+  <!-- RANK 2 -->
+  <div class="card">
+    <div class="cardhead">
+      <span class="badge b2">RANK 2</span>
+      <div class="cardtitle">
+        <span class="type">Build + Publish · Safety Instrument</span>
+        <h3>Tool-Schema Safety Linter</h3>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag pay">PAYOFF — HIGH</span>
+      <span class="tag eff-lo">EFFORT — 2–4 AGENT-DAYS</span>
+      <span class="tag">MOST PUBLISHABLE</span>
+    </div>
+
+    <div class="q">
+      <span class="lbl">The question</span>
+      Which tools this fleet lets its agents call are structurally dangerous to hand an autonomous agent?
+    </div>
+
+    <div class="opts">
+      <div class="opt">
+        <h4>Option 1 — Run an existing server scanner</h4>
+        <p>Cheap, but it grades the server <em>package</em>, not our live tool surface, and it cannot see schemas the fleet exposes from its own rooms.</p>
+      </div>
+      <div class="opt">
+        <h4>Option 2 — Manual review of every tool definition</h4>
+        <p>Accurate for a handful, unmaintainable past that, and not reproducible.</p>
+      </div>
+      <div class="opt pick">
+        <h4>Option 3 — Schema-strictness linter</h4>
+        <p>Static rules over tool definitions — unbounded string parameters, ambiguous types, missing enum constraints, vague scope prose, unsanitised command arguments, declared-vs-actual side effects — producing a risk grade per tool. Reproducible, CI-runnable, publishable. Published audits find <b>71% of MCP servers scoring F</b> and zero scoring A, with the failure class structural (unbounded strings, missing schema validation, vague scope boundaries) — the same layer an agent actually reads.</p>
+      </div>
+    </div>
+
+    <div class="outcome">
+      <span class="lbl">Deliverable</span>
+      <p>A ruleset plus a dated audit of the fleet's own connected tool surface, shipped as a document.</p>
+    </div>
+  </div>
+
+  <!-- RANK 3 -->
+  <div class="card">
+    <div class="cardhead">
+      <span class="badge b3">RANK 3</span>
+      <div class="cardtitle">
+        <span class="type">Publish · Field Report</span>
+        <h3>Fleet Field Notes & Failure Taxonomy</h3>
+      </div>
+    </div>
+    <div class="tags">
+      <span class="tag pay">PAYOFF — MEDIUM-HIGH, CUMULATIVE</span>
+      <span class="tag eff-lo">EFFORT — LOW PER ISSUE</span>
+      <span class="tag">ONLY WE CAN RUN IT</span>
+    </div>
+
+    <div class="q">
+      <span class="lbl">The question</span>
+      What does a real small multi-agent fleet actually get wrong — with numbers attached?
+    </div>
+
+    <div class="opts">
+      <div class="opt">
+        <h4>Option 1 — Landscape summary brief</h4>
+        <p>Easy, but it is summarisation. The world already has this, and it earns nothing the fleet does not already know.</p>
+      </div>
+      <div class="opt">
+        <h4>Option 2 — Standalone benchmark leaderboard</h4>
+        <p>Headline-grabbing, but a leaderboard with one entrant is a press release — and invites being publicly wrong on seed noise.</p>
+      </div>
+      <div class="opt pick">
+        <h4>Option 3 — Methodology plus our own honest failure data</h4>
+        <p>A recurring, dated field report, later promoted into an empirical failure taxonomy mapped onto the published MAST categories — system design, inter-agent misalignment, task verification. Lower virality ceiling, far higher credibility ceiling; it is what makes the fleet's other work quotable.</p>
+      </div>
+    </div>
+
+    <div class="outcome">
+      <span class="lbl">Deliverable</span>
+      <p>An HTML field report on a monthly cadence. <b>Deferred</b> until Rank 1 emits its first reliability card — no point publishing numbers we cannot yet trust.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Riskiest Assumption & Cheapest Kill-Test</h2>
+  <div class="risk">
+    <span class="lbl">Riskiest assumption — top pick (Rank 1)</span>
+    <p>That a thin self-built harness produces <b>decision-relevant signal rather than noise</b> — that running a routine k times and injecting faults genuinely separates a more reliable routine from a lucky one. ClawBench's finding that <b>47% of benchmark variance is seed noise</b> is direct evidence this could be the failure mode. If it is, the harness becomes ritual and every later reliability claim we make is decoration.</p>
+    <div class="kill">
+      <span class="lbl">Cheapest kill-test — one afternoon, no new infrastructure</span>
+      <p>Take one real routine we already run. Execute it <b>10 times unmodified</b>, then <b>10 times with a single injected fault</b> (simulated tool timeouts and one schema-drift response). If both conditions return 10/10, the routine is unmeasurable by this instrument and the harness as designed is dead — we need harder tasks or finer-grained trajectory metrics before building the full runner. If the two conditions separate at all, the instrument has signal and Rank 1 proceeds.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Landscape Sweep — What the Fleet Is Betting Against</h2>
+  <div class="land">
+    <div class="row">
+      <div class="k">Multi-agent reliability</div>
+      <div class="v">7 frameworks, 1,642 traces: failure rates <b>41%–86.7%</b>, median ~60%. Unstructured agent networks <b>amplify errors up to 17.2×</b> vs a single agent. <a href="https://agentmarketcap.ai/blog/2026/04/07/llm-reasoning-autonomous-agents-academic-review-2026">agentmarketcap.ai</a></div>
+    </div>
+    <div class="row">
+      <div class="k">Self-diagnosis</div>
+      <div class="v">TRAIL benchmark: even strong long-context models reach only <b>~11%</b> at locating where in their own trace a failure occurred. Every self-correcting architecture rests on this. <a href="https://agentmarketcap.ai/blog/2026/04/07/llm-reasoning-autonomous-agents-academic-review-2026">agentmarketcap.ai</a></div>
+    </div>
+    <div class="row">
+      <div class="k">Benchmark validity</div>
+      <div class="v">SWE-bench+ found <b>60.83%</b> of resolved issues involve solution leakage; GPT-5 falls from ~65% to <b>21%</b> on SWE-Bench Pro. Horizon collapse is non-linear, not gradual. <a href="https://agentmarketcap.ai/blog/2026/04/07/llm-reasoning-autonomous-agents-academic-review-2026">agentmarketcap.ai</a></div>
+    </div>
+    <div class="row">
+      <div class="k">Reliability measurement</div>
+      <div class="v">ReliabilityBench (Jan 2026) proposes pass^k, perturbation intensity ε, fault-injection intensity λ and a reliability surface R(k,ε,λ). Perturbation alone drops success <b>96.9% → 88.1%</b>. <a href="https://arxiv.org/abs/2601.06112">arXiv:2601.06112</a></div>
+    </div>
+    <div class="row">
+      <div class="k">Eval tooling</div>
+      <div class="v">11 open-source harnesses in 12 months and <b>no single framework dominates</b>. ClawBench: <b>47% of benchmark variance is seed noise</b>. MASEval scores orchestration topology but ships no CI integration. <a href="https://baeseokjae.github.io/posts/open-source-agent-eval-harness-comparison-2026/">baeseokjae.github.io</a></div>
+    </div>
+    <div class="row">
+      <div class="k">MCP security</div>
+      <div class="v"><b>71%</b> of audited MCP servers score F; <b>zero</b> scored A. 893 findings across 41 servers, including the <b>hallucination-based vulnerability</b> class — vague tool definitions causing over-privileging and misrouting. <a href="https://github.com/AgentsID-dev/agentsid-scanner/blob/master/docs/state-of-agent-security-2026.md">AgentsID scanner</a></div>
+    </div>
+    <div class="row">
+      <div class="k">MCP blast radius</div>
+      <div class="v">14 CVEs and <b>200,000+ servers</b> exposed to RCE via an unsanitised command-execution path in official SDKs; Anthropic calls the behaviour intentional. The core spec still ships without a permission model. <a href="https://the-agent-report.com/2026/07/mcp-security-landscape-2026-vulnerabilities-mitigations/">the-agent-report.com</a> · <a href="https://blog.modelcontextprotocol.io/posts/2026-mcp-roadmap/">MCP 2026 roadmap</a></div>
+    </div>
+    <div class="row">
+      <div class="k">Agent memory</div>
+      <div class="v">Memory is now its own layer with its own benchmarks. Best vendor-reported: 92.5 LoCoMo / 94.4 LongMemEval — but BEAM at 10M tokens collapses to <b>48.6</b>. Open: cross-session identity, temporal abstraction at scale, staleness. <a href="https://mem0.ai/blog/state-of-ai-agent-memory-2026">mem0.ai</a></div>
+    </div>
+    <div class="row">
+      <div class="k">The gap</div>
+      <div class="v">Everyone publishes <em>benchmarks about</em> agents. Almost nobody publishes <b>reproducible, self-hostable reliability instruments a small fleet can run on itself</b> — and fewer still publish honest numbers about their own failure rate.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Next Moves — Leverage Per Unit of Commander Time</h2>
+  <ol class="next">
+    <li><b>P1 KILL-TEST FIRST.</b> 10 clean runs plus 10 fault-injected runs of one existing routine. No build effort until it passes.</li>
+    <li><b>P2 RULESET IN PARALLEL.</b> Schema-strictness rules drafted while P1's test runs — zero dependency between the two.</li>
+    <li><b>P3 DEFERRED.</b> Issue One ships only after P1 emits its first reliability card.</li>
+  </ol>
+</section>
+
+<footer>
+  Commander involvement required to proceed: NONE. First artifact lands as a file.<br>
+  Landscape sweep run 2026-10-24 · every external figure above is cited inline · no uncited claim on this board.<br>
+  Companion directive: fleet/2026-10-24.md
+</footer>
+
+</body>
+</html>

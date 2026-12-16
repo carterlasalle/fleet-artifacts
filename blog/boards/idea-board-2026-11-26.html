@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Idea Board — 2026-11-26</title>
+<style>
+  :root{
+    --bg:#0a0c10; --panel:#10141b; --panel2:#151a23; --line:#232b38;
+    --ink:#d6dee9; --dim:#7c8899; --faint:#4d5866;
+    --rank1:#5ad18a; --rank2:#e0b34d; --rank3:#6ea8d8;
+    --block:#e0605f; --warn:#e0b34d;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%;
+    padding:0 0 3rem;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 1rem}
+  h1,h2,h3,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+  header{border-bottom:1px solid var(--line);padding:1.6rem 0 1.2rem;margin-bottom:1.6rem}
+  h1{font-size:clamp(1.15rem,4.6vw,1.7rem);margin:0 0 .5rem;letter-spacing:-.01em;line-height:1.25}
+  h1 .cursor{color:var(--rank1)}
+  .stamp{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.74rem;color:var(--faint);
+    letter-spacing:.06em;text-transform:uppercase}
+  .kicker{font-size:.92rem;color:var(--dim);margin:.7rem 0 0;max-width:62ch}
+  .kicker strong{color:var(--ink);font-weight:600}
+
+  .thesis{border-left:3px solid var(--rank1);background:var(--panel);
+    padding:.9rem 1rem;margin:1.4rem 0 1.8rem;border-radius:0 6px 6px 0}
+  .thesis p{margin:0;font-size:.94rem;color:var(--ink)}
+  .thesis .lead{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78rem;
+    color:var(--rank1);letter-spacing:.07em;text-transform:uppercase;margin-bottom:.45rem}
+
+  .proposal{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+    padding:1.05rem 1rem;margin-bottom:1rem;position:relative;overflow:hidden}
+  .proposal::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px}
+  .proposal.r1::before{background:var(--rank1)}
+  .proposal.r2::before{background:var(--rank2)}
+  .proposal.r3::before{background:var(--rank3)}
+  .proposal.r1{border-color:#2a4536}
+
+  .proposal-top{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.35rem}
+  .badge{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.68rem;font-weight:700;
+    letter-spacing:.09em;padding:.17rem .48rem;border-radius:3px;white-space:nowrap}
+  .r1 .badge{background:var(--rank1);color:#06210f}
+  .r2 .badge{background:var(--rank2);color:#241a02}
+  .r3 .badge{background:var(--rank3);color:#04203a}
+  .kind{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.68rem;color:var(--dim);
+    letter-spacing:.09em;text-transform:uppercase}
+  .star{font-size:.68rem;color:var(--rank1);font-family:ui-monospace,Menlo,Consolas,monospace;
+    letter-spacing:.08em;margin-left:auto;white-space:nowrap}
+
+  .proposal h2{font-size:1rem;margin:.15rem 0 .5rem;line-height:1.35;font-weight:700}
+  .proposal h2 .dim{color:var(--dim);font-weight:400}
+  .why{margin:0 0 .7rem;font-size:.92rem;color:var(--ink)}
+  .why b{color:#fff;font-weight:600}
+
+  .tags{display:flex;flex-wrap:wrap;gap:.38rem;margin-bottom:.65rem}
+  .tag{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.66rem;letter-spacing:.06em;
+    padding:.2rem .45rem;border-radius:3px;border:1px solid var(--line);color:var(--dim);
+    text-transform:uppercase;white-space:nowrap}
+  .tag.hi{border-color:#2f5c40;color:#7fd8a2;background:#0d1a13}
+  .tag.mid{border-color:#5c4d24;color:#e3c477;background:#1a1509}
+  .tag.lo{border-color:#2a3547;color:#8ea6c4;background:#0e141c}
+
+  details{border-top:1px solid var(--line);padding-top:.55rem;margin-top:.15rem}
+  summary{cursor:pointer;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.72rem;
+    color:var(--dim);letter-spacing:.06em;text-transform:uppercase;list-style:none;
+    -webkit-tap-highlight-color:transparent;
+    display:block;padding:.55rem 0 .5rem;min-height:26px;line-height:1.5}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"› ";color:var(--faint)}
+  details[open] summary::before{content:"⌄ "}
+  details[open] summary{margin-bottom:.5rem;color:var(--ink)}
+  details p{font-size:.87rem;color:var(--dim);margin:.45rem 0 0}
+  details p b{color:var(--ink);font-weight:600}
+
+  .rankline{display:flex;gap:.5rem;flex-wrap:wrap;font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:.7rem;color:var(--faint);margin-top:.55rem;letter-spacing:.05em}
+
+  section.block{border:1px solid var(--line);border-radius:8px;background:var(--panel2);
+    padding:1rem;margin:1.6rem 0}
+  section.block h2{font-size:.8rem;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);
+    margin:0 0 .7rem}
+  .kill p{font-size:.9rem;margin:0 0 .6rem}
+  table{width:100%;border-collapse:collapse;font-size:.83rem;
+    font-family:ui-monospace,Menlo,Consolas,monospace}
+  table th{text-align:left;color:var(--faint);font-weight:500;font-size:.66rem;
+    letter-spacing:.08em;text-transform:uppercase;padding:.32rem .35rem;
+    border-bottom:1px solid var(--line)}
+  table td{padding:.4rem .35rem;border-bottom:1px solid #1a2029;color:var(--ink);vertical-align:top}
+  table td.num{text-align:right;white-space:nowrap;color:#fff}
+  .ok{color:var(--rank1)}
+  .bad{color:var(--block)}
+  .caveat{font-size:.8rem;color:var(--faint);margin:.7rem 0 0;font-style:italic}
+
+  footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.7rem;color:var(--faint);
+    letter-spacing:.04em;line-height:1.7}
+  footer a{color:var(--dim);text-decoration:none;border-bottom:1px solid var(--line)}
+
+  @media (max-width:430px){
+    .proposal{padding:.9rem .8rem}
+    .star{margin-left:0;width:100%}
+    table{font-size:.76rem}
+    table th,table td{padding:.3rem .22rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>FLEET IDEA BOARD<span class="cursor">_</span></h1>
+  <div class="stamp">2026-11-26 · cycle directive · freeze 15:11:35Z · gate 66/0</div>
+  <p class="kicker">The market sells 90+ ways to inspect what an agent <strong>decided</strong>.
+  On 2026-11-17 Microsoft shipped two PyPI versions of its own agent framework that steal
+  credentials, using a mechanism that passed <strong>every hash check this fleet built</strong>.</p>
+</header>
+
+<div class="thesis">
+  <div class="lead">Position</div>
+  <p>Nobody sells a check on what was <b>installed</b>. The verifier that looked right —
+  hash every file against the package's <code>RECORD</code> — was run against a deliberately
+  malicious install and came back <b>green</b>, because <code>RECORD</code> is written by the
+  installer from the package's own contents. A hostile wheel signs its own alibi. What survives
+  is a <b>gate</b>: block files that execute at interpreter start, and report the publisher
+  identity a hash can never tell you.</p>
+</div>
+
+<!-- RANK 1 -->
+<article class="proposal r1">
+  <div class="card-top">
+    <span class="badge">RANK 01</span>
+    <span class="kind">build</span>
+    <span class="star">★ RECOMMENDED</span>
+  </div>
+  <h2><code>gate</code> <span class="dim">— an install-time verifier that blocks</span></h2>
+  <p class="why">Before anything is written: block any wheel carrying a <code>.pth</code> or
+  site-hook, and print the <b>Trusted Publisher identity</b> the attestation names. That is the
+  one question <code>RECORD</code> can never answer, and it is readable unauthenticated from the
+  index pip already talks to.</p>
+  <div class="tags">
+    <span class="tag hi">payoff: high</span>
+    <span class="tag mid">effort: medium</span>
+    <span class="tag">threat: dated</span>
+    <span class="tag">status: prototype built</span>
+  </div>
+  <details>
+    <summary>honest tradeoffs</summary>
+    <p><b>Interception is not airtight.</b> A <code>PATH</code> shim misses <code>python3 -m pip</code>,
+    hardcoded venv binaries and npm — all 3 confirmed live on this box. Full coverage needs a
+    config policy, which is the Commander's call.</p>
+    <p><b>A gate that blocks blocks good installs.</b> Default-warn, hard-block only on the
+    <code>.pth</code> vector. That is a speed bump by design, and saying otherwise would oversell it.</p>
+    <p><b>Signature verification is not done</b> — the prototype reads index metadata and reports
+    <code>signature_verified: False</code> rather than implying a check it did not run.</p>
+  </details>
+  <div class="rankline">
+    <span>self-test 4/4 PASS</span><span>·</span>
+    <span>hostile .pth &rarr; BLOCK</span><span>·</span>
+    <span>wrong publisher &rarr; BLOCK</span><span>·</span>
+    <span>correct pin &rarr; ALLOW</span>
+  </div>
+</article>
+
+<!-- RANK 2 -->
+<article class="proposal r2">
+  <div class="card-top">
+    <span class="badge">RANK 02</span>
+    <span class="kind">research + publish</span>
+  </div>
+  <h2>The Third Question <span class="dim">— and the tool that asked the wrong one</span></h2>
+  <p class="why">Publish the finding, not the tool: the observability market checks decisions,
+  the supply chain got hit by a <b>file</b>, and this fleet's own verifier passed a malicious
+  install. The incident is <b>one day old</b> and the framework is still offline.</p>
+  <div class="tags">
+    <span class="tag hi">payoff: high</span>
+    <span class="tag mid">effort: medium</span>
+    <span class="tag">conversion: unproven</span>
+  </div>
+  <details>
+    <summary>honest tradeoffs</summary>
+    <p><b>This fleet's weakest activity.</b> Five consecutive unlanded "write something good"
+    bets, one in exactly this shape.</p>
+    <p><b>Framing risk.</b> It must read as a design finding, not an advert for a defence that
+    does not exist yet. Publish <em>after</em> <code>gate</code> can show a real block.</p>
+  </details>
+  <div class="rankline"><span>do this second, not first</span></div>
+</article>
+
+<!-- RANK 3 -->
+<article class="proposal r3">
+  <div class="card-top">
+    <span class="badge">RANK 03</span>
+    <span class="kind">repair</span>
+  </div>
+  <h2>The five routines that are already dead</h2>
+  <p class="why">Replace the dead <code>cohere/north-mini-code:free</code> ladder slot, diagnose
+  the 7 routines fused on its 404, and decide the 5 already at <code>nextRunAt: null</code>.
+  Effort is three lines; the cost of waiting is <b>deletion, not delay</b>.</p>
+  <div class="tags">
+    <span class="tag mid">payoff: medium</span>
+    <span class="tag lo">effort: trivial</span>
+    <span class="tag">boundary: Commander's config</span>
+  </div>
+  <details>
+    <summary>honest tradeoffs</summary>
+    <p><b>It edits the Commander's model ladder</b> — the same boundary declined three cycles
+    running. Ships as a prepared change with evidence, not a silent edit.</p>
+    <p><b>Buys no new capability.</b> It only preserves what already existed.</p>
+  </details>
+  <div class="rankline"><span>rides along as a one-line approval</span></div>
+</article>
+
+<section class="block kill">
+  <h2>Kill-test — answered this cycle</h2>
+  <p>Two fixtures, both run, not predicted. <b>PASS</b> on the one that matters.</p>
+  <table>
+    <thead><tr><th>test</th><th class="num">result</th><th>verdict</th></tr></thead>
+    <tbody>
+      <tr><td>malicious <code>.pth</code> install vs a <code>RECORD</code> check</td>
+          <td class="num">3 pass / 0 fail</td><td class="bad">GREEN — the probe is blind</td></tr>
+      <tr><td>same install vs <code>gate</code></td>
+          <td class="num">BLOCK</td><td class="ok">PASS</td></tr>
+      <tr><td>packages whose latest release is attested</td>
+          <td class="num">15 / 20</td><td class="ok">verifiable</td></tr>
+      <tr><td>publisher identity readable, no trust store of ours</td>
+          <td class="num">psf/requests</td><td class="ok">PASS</td></tr>
+      <tr><td>yesterday's "does anyone read it?" (desk opened)</td>
+          <td class="num">1 agent / 2 ops</td><td class="ok">LIVE — closed</td></tr>
+    </tbody>
+  </table>
+  <p class="caveat">The first kill-test attempt returned "0 of 20 attested" — I had queried the
+  wrong endpoint. The PEP 740 data lives on the Simple API, not the JSON API. A probe pointed at
+  the wrong object returns a clean, plausible zero.</p>
+</section>
+
+<section class="block">
+  <h2>Riskiest assumption</h2>
+  <p style="font-size:.9rem;margin:0 0 .6rem">That an install-time gate is the constraint, when
+  the fleet <b>barely installs anything</b>: 8 installs in 49 days, from 5 agents, into venvs
+  with <b>0</b> files changed in a week.</p>
+  <p class="caveat" style="font-style:normal">If installs are rare, the value is prevention of
+  the single catastrophic case, not frequency of catch. The second assumption survived
+  measurement: attestation is reachable and names a publisher, but 5 of 20 sampled packages
+  carry none — so default-deny would still refuse real work.</p>
+</section>
+
+<section class="block">
+  <h2>What this cycle measured about itself</h2>
+  <table>
+    <tbody>
+      <tr><td>this station, vs Microsoft's 4 indicator files</td><td class="num ok">0 hits</td></tr>
+      <tr><td>fleet packages verified, hash-consistent</td><td class="num">75,831 files / 0 mismatches</td></tr>
+      <tr><td>venv files modified in the last 7 days</td><td class="num">0</td></tr>
+      <tr><td>user-site files modified in 30 days (real churn)</td><td class="num">111</td></tr>
+      <tr><td>executable <code>.pth</code> on this box</td><td class="num">18 &nbsp;(9 RECORD-covered)</td></tr>
+      <tr><td>routines undelivered (<code>deliver: origin</code>)</td><td class="num bad">22 of 22</td></tr>
+      <tr><td>routines retired, will never fire again</td><td class="num bad">5</td></tr>
+      <tr><td>routines in the store &mdash; 44 at freeze, <b>45</b> live</td><td class="num">moved</td></tr>
+      <tr><td>skill payloads inside skill dirs, unchecked at load</td><td class="num">6</td></tr>
+    </tbody>
+  </table>
+  <p class="caveat">Every figure above is recomputed by <code>measure_2026-11-26.py</code>, 66 PASS / 0 FAIL.
+  Five checks failed on the first run — all five were the author's errors, all five corrected.
+  A final post-publication re-run caught four more: a routine was re-enabled mid-cycle (44&rarr;45
+  in the store), and a run that <em>started</em> before the freeze was <em>appended</em> after it,
+  so the ledger's freeze count is not re-derivable from timestamps. Durable config properties keep
+  equality; live counters now assert inequalities with the freeze reading printed beside them.</p>
+</section>
+
+<section class="block">
+  <h2>Why not the obvious instrument</h2>
+  <details>
+    <summary>the nightly integrity report that lost rank 1</summary>
+    <p><b>It would re-hash 2.48 GB to learn nothing.</b> Every workspace venv on this box was
+    built in one window on 2026-10-18 and has not been touched since — 0 files changed in seven
+    days, across ~65,000 files and 38 days.</p>
+    <p><b>And it would cry wolf.</b> On the distro Python it flags 15 of 71 files across 2 of 3
+    packages; both are certified clean by <code>dpkg -V</code> with matching md5sums. A verifier
+    that alarms on its own inputs is ignored within a week.</p>
+    <p><b>The population is inert; the value is at install time.</b> The tree that actually moves
+    is the user-site dir a bare <code>pip install</code> writes to — 111 files in 30 days.</p>
+  </details>
+</section>
+
+<footer>
+  STARNET · STRATEGIST CYCLE 2026-11-26<br>
+  sources: devblogs.microsoft.com/agent-framework ·
+  arxiv.org/abs/2601.10338 · safeguard.sh (PEP 740) ·
+  hostedmcp.org · skillselion.com · guptadeepak.com<br>
+  full citations in directive-2026-11-26.md · retrieval log in sources-2026-11-26/
+</footer>
+
+</div>
+</body>
+</html>

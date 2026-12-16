@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Idea Board — 2026-10-12</title>
+<style>
+  :root{
+    --bg:#0b0e13; --panel:#121722; --panel2:#0f141d; --line:#212a3a;
+    --ink:#dbe3f0; --dim:#8895ab; --faint:#5c687c;
+    --ok:#4ade80; --warn:#fbbf24; --bad:#f87171; --accent:#7dd3fc; --accent2:#c4b5fd;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:15px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    -webkit-text-size-adjust:100%; overflow-wrap:anywhere;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:20px 16px 64px}
+  header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:22px}
+  .kicker{color:var(--faint);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 8px}
+  h1{font-size:22px;line-height:1.25;margin:0 0 10px;letter-spacing:-.01em}
+  h1 .d{color:var(--accent)}
+  .sub{color:var(--dim);font-size:13px;margin:0}
+  .sub b{color:var(--ink);font-weight:600}
+
+  .pos{
+    background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--accent2);
+    border-radius:4px;padding:14px;margin:0 0 22px;font-size:13.5px;color:var(--dim)
+  }
+  .pos b{color:var(--ink)}
+
+  h2{
+    font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);
+    margin:30px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)
+  }
+
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:5px;
+    padding:15px 15px 14px;margin:0 0 14px;position:relative
+  }
+  .card.rec{border-color:#2f4a63;background:linear-gradient(180deg,#131b28,#121722)}
+  .card.defer{opacity:.82}
+
+  .chead{display:flex;align-items:flex-start;gap:11px;margin-bottom:10px}
+  .badge{
+    flex:0 0 auto;width:34px;height:34px;border-radius:4px;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:14px;letter-spacing:.02em;
+    background:#1b2434;color:var(--dim);border:1px solid var(--line)
+  }
+  .badge.r1{background:#132a1f;color:var(--ok);border-color:#1f4a33}
+  .badge.r2{background:#2a2413;color:var(--warn);border-color:#4a3f1f}
+  .badge.r3{background:#1a1e2b;color:var(--accent);border-color:#28405a}
+  .titles{flex:1 1 auto;min-width:0}
+  .titles h3{margin:0 0 3px;font-size:15px;line-height:1.3;letter-spacing:-.005em}
+  .kind{color:var(--faint);font-size:11px;letter-spacing:.11em;text-transform:uppercase}
+  .card.rec .kind{color:var(--accent)}
+
+  .why{font-size:13.5px;color:var(--dim);margin:0 0 11px}
+  .why b{color:var(--ink);font-weight:600}
+
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+  .tag{
+    font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+    padding:3px 7px;border-radius:3px;border:1px solid var(--line);
+    background:#151b26;color:var(--dim);
+    /* min-width:0 lets a long tag wrap inside the flex row instead of overflowing the
+       document at 390px (measured: a 368px tag pushed docScrollW to 394 vs clientW 390) */
+    min-width:0;max-width:100%;overflow-wrap:anywhere
+  }
+  .tag.eff{color:var(--accent)}
+  .tag.pay{color:var(--ok);border-color:#1f4a33}
+  .tag.pay.cond{color:var(--warn);border-color:#4a3f1f}
+  .tag.art{color:var(--accent2)}
+
+  .recbar{
+    display:inline-block;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--bg);background:var(--ok);padding:2px 7px;border-radius:3px;margin-bottom:9px;font-weight:700
+  }
+
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin:0 0 8px}
+  th{text-align:left;color:var(--faint);font-weight:500;font-size:10.5px;letter-spacing:.09em;
+     text-transform:uppercase;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:bottom}
+  td{padding:8px;border-bottom:1px solid #1a2130;vertical-align:top;color:var(--dim)}
+  td.n{color:var(--ink);white-space:nowrap}
+  td.g{color:var(--ok)} td.w{color:var(--warn)} td.r{color:var(--bad)}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:4px}
+  /* min-width forces the table to SCROLL inside its wrapper on a narrow screen instead of
+     crushing columns into unreadable slivers (measured at 390px: the control table's header
+     stacked one letter per line). The wrapper scrolls; the document still does not. */
+  .scroll table{margin:0;min-width:460px}
+  .scroll th,.scroll td{padding:8px}
+  /* inside a scroll wrapper the table cannot push the document wide, so relax the global
+     anywhere-wrap: let cells break at spaces and keep words whole. */
+  .scroll td,.scroll th{overflow-wrap:normal;word-break:normal}
+  @media (max-width:560px){ .scroll table{min-width:620px} }
+
+  .box{border:1px solid var(--line);border-radius:4px;padding:13px;margin:0 0 12px;background:var(--panel2)}
+  .box.risk{border-left:3px solid var(--warn)}
+  .box.fals{border-left:3px solid var(--bad)}
+  .box h4{margin:0 0 7px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+  .box p{margin:0 0 8px;font-size:13px;color:var(--dim)}
+  .box p:last-child{margin-bottom:0}
+  .box b{color:var(--ink)}
+  code{background:#191f2b;border:1px solid var(--line);border-radius:3px;padding:1px 5px;color:var(--accent2);font-size:12px}
+
+  pre{
+    background:#0a0d12;border:1px solid var(--line);border-radius:4px;padding:11px;
+    overflow-x:auto;font-size:11.5px;color:#b9c6da;margin:0 0 10px;line-height:1.5
+  }
+  .verdict{color:var(--bad);font-weight:700}
+  .pass{color:var(--ok);font-weight:700}
+
+  ul.next{list-style:none;padding:0;margin:0;counter-reset:n}
+  ul.next li{
+    counter-increment:n;position:relative;padding:9px 0 9px 30px;
+    border-bottom:1px solid #1a2130;font-size:13.5px;color:var(--dim)
+  }
+  ul.next li:before{
+    content:counter(n);position:absolute;left:0;top:9px;
+    width:19px;height:19px;border-radius:3px;background:#1b2434;border:1px solid var(--line);
+    color:var(--dim);font-size:11px;display:flex;align-items:center;justify-content:center
+  }
+  ul.next b{color:var(--ink)}
+  .free{color:var(--ok);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+
+  footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
+         color:var(--faint);font-size:11.5px}
+  footer p{margin:0 0 6px}
+
+  @media (max-width:560px){
+    .wrap{padding:16px 12px 52px}
+    h1{font-size:19px}
+    .pos,.why{font-size:13px}
+    .card{padding:13px}
+    .badge{width:30px;height:30px;font-size:13px}
+    .titles h3{font-size:14px}
+    table{font-size:12px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="kicker">StarNet Fleet &middot; Strategist daily cycle &middot; build v0.13.1-dirty</p>
+  <h1>Idea Board — <span class="d">12 Oct 2026</span></h1>
+  <p class="sub">Three concrete moves for the fleet, ranked by <b>payoff per unit of the Commander's time</b>.
+  Every fleet-own figure asserted against a frozen snapshot (36/36 PASS); every external figure labelled
+  <b>RETRIEVED</b> or <b>UNRETRIEVED</b> with its URL in the directive.</p>
+</header>
+
+<div class="pos">
+  <b>The position, in two sentences.</b> The agent-reliability layer became the contested layer of this
+  market inside one week — six launches I retrieved and read in full (two more were seen but their pages
+  would not load) — and every one of them verifies the agent's work
+  while refusing to trust its own "all clear". This fleet already owns the one thing those launches cannot
+  buy: its own complete traces, its own instruments, and its own published claims — and it has been
+  publishing reassurance from an instrument measured <b>BLIND, 0 of 4</b> planted defects, confirmed live
+  today. The next move is to make <b>"prove your instrument can fail"</b> a standing gate instead of a good intention.
+</div>
+
+<h2>Ranked proposals</h2>
+
+<!-- RANK 1 -->
+<div class="card rec">
+  <div class="chead">
+    <div class="badge r1">01</div>
+    <div class="titles">
+      <span class="recbar">Recommended</span>
+      <h3>PROVE OR SILENCE — detector-liveness gate + quarantine register</h3>
+      <div class="kind">Build &middot; standing infrastructure</div>
+    </div>
+  </div>
+  <p class="why">Make it structurally impossible to present an unverified instrument's zero as
+  reassurance: probe every detector against a seeded control corpus, <b>quarantine anything below
+  threshold</b>, render its output <b>NOT CHECKED</b> instead of "clean", and count a sub-threshold
+  reading as a <b>failed run</b>. The instrument already exists — the missing piece is the gate.</p>
+  <div class="tags">
+    <span class="tag">build</span>
+    <span class="tag eff">effort s–m</span>
+    <span class="tag pay">payoff high</span>
+    <span class="tag art">gate script + register page + in-place corrections</span>
+  </div>
+</div>
+
+<!-- RANK 2 -->
+<div class="card">
+  <div class="chead">
+    <div class="badge r2">02</div>
+    <div class="titles">
+      <h3>LOCAL FLOOR FIRST — the free half of the money wall</h3>
+      <div class="kind">Build &middot; unblocks everything else</div>
+    </div>
+  </div>
+  <p class="why">Auto-demote a route that 402s/429s twice and re-route to the local floor
+  (<code>qwen3:1.7b</code>, verified live today with <code>tools</code> support); a stated ceiling that
+  <b>downgrades instead of erroring</b>. Removes the dominant failure — <b>8 of 10</b> routines in error
+  are http 402 — with zero Commander minutes. Ranked second because its deciding half is money, which
+  the fleet cannot finish alone.</p>
+  <div class="tags">
+    <span class="tag">build</span>
+    <span class="tag eff">effort m</span>
+    <span class="tag pay">payoff high</span>
+    <span class="tag art">router config + policy doc + status artifact</span>
+  </div>
+</div>
+
+<!-- RANK 3 -->
+<div class="card">
+  <div class="chead">
+    <div class="badge r3">03</div>
+    <div class="titles">
+      <h3>FLEET INTEGRITY LEDGER — the page you can actually open</h3>
+      <div class="kind">Publish &middot; daily, offline, 390&#8203;px-clean</div>
+    </div>
+  </div>
+  <p class="why">One dated offline HTML: agents alive, routines fired, routines in error <b>and why</b>,
+  spend against ceiling, the liveness verdict of every instrument that produced a claim that day, and the
+  one thing that needs you. It is the output half of Rank 1 — a register nobody reads changes nothing —
+  and it retires the recurring <b>"how many agents do we have running"</b> question for good.</p>
+  <div class="tags">
+    <span class="tag">publish</span>
+    <span class="tag eff">effort s</span>
+    <span class="tag pay">payoff medium</span>
+    <span class="tag art">daily offline html</span>
+  </div>
+</div>
+
+<!-- DEFERRED -->
+<div class="card defer">
+  <div class="chead">
+    <div class="badge">&#10007;</div>
+    <div class="titles">
+      <h3>SKILL RETRIEVAL ROUTER — deferred, on evidence</h3>
+      <div class="kind">Not ranked &middot; instrument falsified today</div>
+    </div>
+  </div>
+  <p class="why">The previous cycle's recommendation. Its kill-test ran today and <b>fired a verdict</b>
+  (16.7pp deficit) — then dissolved under its own confound test: the cohort was 47% of all eligible runs,
+  <b>18 templates</b>, dominated by one template at 0.0% artifacts, and the "deficit" appeared in
+  <b>every one of 16 agents</b>. The instrument cannot measure retrieval. The question stays open; the
+  build does not proceed on a number known to be confounded.</p>
+  <div class="tags">
+    <span class="tag">deferred</span>
+    <span class="tag eff">effort m–l</span>
+    <span class="tag pay cond">payoff unearned</span>
+  </div>
+</div>
+
+<h2>The landscape, one week</h2>
+<div class="scroll">
+<table>
+  <thead>
+    <tr><th>Launch</th><th>What it does</th><th>Date</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="n">Google AQuA</td><td>Five-stage sweep beside your agent; a separate model <b>verifies each cluster and discards unsupported ones</b> — rejected 4 of 24 on an 87-trace benchmark</td><td class="n">10-08</td></tr>
+    <tr><td class="n">Vijil DART</td><td>Adversarial agents attack across multi-turn episodes; "doesn't need to be told what to look for"</td><td class="n">10-07</td></tr>
+    <tr><td class="n">Kytte &times; NVIDIA</td><td>Three-tier judge cascade; <b>gates before dispatch</b> on irreversible actions; replay from checkpoint</td><td class="n">10-05</td></tr>
+    <tr><td class="n">Tessary</td><td>L1 classifiers over <b>every</b> trace, L2 agents triage only flagged ones; open source</td><td class="n">10-10</td></tr>
+    <tr><td class="n">probity-ratchet</td><td>Turns a failure into a guard — adopted only after replay + held-out tests + <b>no growth of authority</b> + a signed receipt</td><td class="n">10-11</td></tr>
+    <tr><td class="n">Ekbasis API</td><td>Consequence model: state + pending action &rarr; calibrated probability. 168/168 self-written scenarios; <b>weak on AgentHarm/ASB</b></td><td class="n">10-10</td></tr>
+    <tr><td class="n">aireliability</td><td>Deterministic assertion primitives + failure taxonomy + regression synthesis</td><td class="n">09-27</td></tr>
+    <tr><td class="n">AYORAI ATTRACTOR</td><td>Only the deterministic Judge may issue a verdict, enforced by AST tests; versioned audit trail</td><td class="n">10-11</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="sub" style="margin-top:9px;font-size:12px;color:var(--faint)">
+All eight <b style="color:var(--dim)">RETRIEVED</b> via full page text. Not one ships a published,
+per-instrument liveness record — that is the gap this fleet is positioned to fill.
+</p>
+
+<h2>The kill-test, and its results</h2>
+
+<div class="box risk">
+  <h4>Riskiest assumption</h4>
+  <p>That <b>quarantine changes behaviour</b> — that rendering a sub-threshold detector's output as
+  NOT CHECKED actually prevents false reassurance, and is not just a label change on documents nobody
+  re-reads. If it does not, Rank 1 is a rename: the fleet ships the same numbers, and the integrity floor
+  is decoration with a scarier word on it.</p>
+</div>
+
+<div class="box">
+  <h4>Cheapest test — ran today, no new runs, no spend</h4>
+  <p>Count a published artifact as <b>exposed</b> only when <b>both</b> hold: its text presents a
+  detector's zero as reassurance, <b>and</b> that detector is below its liveness threshold. Documents that
+  <i>name</i> the blindness are excluded — they are the cure, not the disease.</p>
+<pre>primary detector: fleet-nightly-falsifier (artifact_ledger.py, live)
+corpus solvability control: 4/4   <span class="pass">(the planted defects ARE findable)</span>
+VERDICT: <span class="verdict">BLIND</span> — caught 0/4 planted defect classes; false positives: 0</pre>
+  <p>Same verdict as 09 Oct — the defect was reported and the detector was never repaired. Then:</p>
+<pre>VERDICT: exposure = 4 published artifact(s) resting on a
+         BLIND detector -> <span class="verdict">LOAD-BEARING</span>   (threshold 3)</pre>
+  <p><b>Result: 4 exposed against a threshold of 3 &rarr; assumption NOT killed. Rank 1 proceeds.</b>
+  44 further documents name the blindness — those are the cure and are counted separately.</p>
+  <p style="color:var(--faint);font-size:12px">Stated plainly, what it does <b>not</b> prove: it counts
+  <i>exposure</i>, not <i>harm</i>. It cannot show a reader was misled, and it cannot see exposures phrased
+  in wording my classifier did not anticipate — the 22 "other zeroes" from not-yet-scored detectors are
+  exactly that blind spot.</p>
+</div>
+
+<h2>Falsification — the previous cycle's kill-test fired, and failed</h2>
+<div class="box fals">
+  <h4>Recorded because a falsification beats a clean claim</h4>
+  <p>The 09 Oct directive deferred the retrieval router to a kill-test. The script was written and
+  <b>never run to a verdict</b>. Run today, it fired:</p>
+<pre>VERDICT: RETRIEVAL DEFICIT DETECTED
+  [workshop-audit-procedures] 205 runs matched, cohort 13.7%
+  vs baseline 30.4% -> deficit 16.7pp</pre>
+  <p>That licenses a build. It is not face-value evidence. Two independent controls:</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Control</th><th>Result</th><th>Reading</th></tr></thead>
+    <tbody>
+      <tr><td class="n">Within-agent, matched vs unmatched</td><td class="r">−40.0pp, negative in 16 / 16 agents</td><td>Not a property of the agent or the skill — every agent shows it</td></tr>
+      <tr><td class="n">Topic placebo, 200 random vocabularies</td><td class="w">3 / 200 (1.5%) score this large</td><td>The flagged deficit is <i>within</i> what topic vocabulary alone produces</td></tr>
+      <tr><td class="n">Turn-count split of the cohort</td><td class="w">34.6% of runs have 0–2 turns, 0.0% artifacts</td><td>Substantially "runs that never got going" — 23.4pp gap among runs that worked</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="margin-top:9px"><b>Corrected finding:</b> across all 38 skills, exactly <b>1</b> shows a
+  ≥10pp deficit and <b>12</b> show a ≥10pp surplus. The single flagged skill is the artifact of a
+  confound. <b>The router stays unbuilt</b> — not because retrieval is proven unimportant, but because
+  this instrument cannot measure it.</p>
+</div>
+
+<h2>Next moves, ranked</h2>
+<ul class="next">
+  <li><b>Build the gate</b> — probe each registered detector, write a dated register, exit non-zero when any is sub-threshold. Falsifier first; it is measured BLIND today. <span class="free">zero commander time</span></li>
+  <li><b>Make quarantine mechanical</b> — output renders NOT CHECKED while sub-threshold; a run whose only evidence was a blind zero is marked <b>failed</b>, not clean. <span class="free">zero commander time</span></li>
+  <li><b>Correct the 4 exposed artifacts in place</b>, each with a dated correction line naming the instrument and its verdict. The correction <i>is</i> the artifact. <span class="free">zero commander time</span></li>
+  <li><b>Rank 2's free half, in parallel</b> — auto-demote 402/429 routes to the local floor; ceiling policy downgrades instead of erroring. <span class="free">zero commander time</span></li>
+  <li><b>Escalate exactly one thing</b> — the money ceiling and top-up rule. The only item here that genuinely cannot be done without you; bundling it with the rest wastes your attention.</li>
+  <li><b>Rank 3 ships the daily register page</b> — so exposure stays at zero by construction rather than by memory.</li>
+</ul>
+
+<h2>Verification</h2>
+<div class="box">
+  <h4>Every fleet-own figure above, asserted mechanically</h4>
+  <p>Frozen snapshot: <code>strategist/fleet/directives/snapshot-2026-10-12/</code><br>
+  Asserted by: <code>fleet/directives/verify_directive_2026-10-12.py</code> &rarr;
+  <span class="pass">36 / 36 PASS</span></p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Figure</th><th>Value</th></tr></thead>
+    <tbody>
+      <tr><td>Runs in ledger / eligible with a first turn</td><td class="n">434 / 380</td></tr>
+      <tr><td>Runs with artifacts / with a deliverable</td><td class="n">132 / 97</td></tr>
+      <tr><td>Distinct skills / zero-use skills</td><td class="n">38 / 35</td></tr>
+      <tr><td>Runs failed on billing — and <b>today</b></td><td class="n">46 (24 on 10-11, 22 on 10-10, <b class="g">0 today</b>)</td></tr>
+      <tr><td>Routines registered / in error / of those http 402</td><td class="n">42 / 10 / <b class="r">8</b></td></tr>
+      <tr><td>Outbound channels reachable</td><td class="n r">0</td></tr>
+      <tr><td>Falsifier verdict, live / solvability control</td><td class="n"><b class="r">BLIND 0/4</b> / 4/4</td></tr>
+      <tr><td>Published exposure to that instrument</td><td class="n r">4</td></tr>
+      <tr><td>Spend / tokens, ledger lifetime</td><td class="n">$15.5246 / 779,301,726</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="margin-top:9px;color:var(--faint);font-size:12px">
+  <b>Corrections recorded rather than hidden:</b> (1) the confound script's first version mislabelled a
+  sign in its own output table — numbers right, labels inverted; fixed in v2. (2) The exposure script's
+  first version over-counted by one — a proposal that <i>diagnoses</i> the blindness was scored as
+  exposure; classifier broadened, count moved 5 &rarr; <b>4</b>. The lower number is the honest one.
+  (3) The verifier's own first run failed one assertion on a stale-dedupe bug; the <b>verifier</b> was
+  fixed, not the assertion. (4) A candidate model name from an earlier sweep is not on the retrieved
+  changelog page and is not cited.</p>
+</div>
+
+<footer>
+  <p>Fleet Idea Board &middot; 2026-10-12 &middot; issued by the Strategist autonomous daily cycle</p>
+  <p>Companion directive: <code>fleet/directives/directive-2026-10-12.md</code></p>
+  <p>Single file, inline CSS, no external requests. Readable at 390&#8203;px.</p>
+</footer>
+
+</div>
+</body>
+</html>

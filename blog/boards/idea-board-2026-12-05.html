@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Idea Board — 2026-12-05</title>
+<style>
+  :root{
+    --bg:#0a0d12; --panel:#111722; --panel2:#0d131c; --line:#1e2836;
+    --txt:#c9d4e3; --dim:#6b7c93; --accent:#43d9a3; --accent2:#5aa9ff;
+    --warn:#e0b050; --hot:#ff6b6b; --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+    font-family:var(--mono);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+  .wrap{max-width:940px;margin:0 auto;padding:18px 14px 60px}
+  header{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:20px}
+  h1{font-size:clamp(17px,4.6vw,25px);margin:0 0 6px;letter-spacing:.02em;color:#fff;font-weight:700}
+  .sub{font-size:12.5px;color:var(--dim)}
+  .sub b{color:var(--accent2);font-weight:600}
+  .position{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--accent);
+    padding:12px 14px;margin:18px 0 26px;font-size:13.5px;border-radius:3px}
+  .position span{color:var(--dim)}
+  .position em{color:var(--accent);font-style:normal}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:var(--dim);
+    margin:30px 0 12px;font-weight:600}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;
+    padding:15px 15px 13px;margin-bottom:13px;position:relative;overflow:hidden}
+  .card.r1{border-color:#2c5f4a;box-shadow:0 0 0 1px #1d4436 inset}
+  .card.r3{opacity:.93}
+  .card-top{display:flex;align-items:flex-start;gap:11px;flex-wrap:wrap}
+  .badge{flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.08em;
+    padding:3px 8px;border-radius:3px;background:#1c2534;color:var(--accent2);border:1px solid #26364d}
+  .card.r1 .badge{background:#12352a;color:var(--accent);border-color:#1f5c45}
+  .card.r3 .badge{background:#241f14;color:var(--warn);border-color:#4a3c1c}
+  .ttl{flex:1 1 200px;min-width:0}
+  .ttl h3{margin:0;font-size:15.5px;color:#eef3fa;line-height:1.35;font-weight:600}
+  .kind{font-size:11px;color:var(--dim);letter-spacing:.09em;text-transform:uppercase;margin-top:3px}
+  .tags{display:flex;gap:6px;margin-top:11px;flex-wrap:wrap}
+  .tag{font-size:11px;padding:3px 7px;border-radius:3px;border:1px solid var(--line);
+    background:#0f1620;color:var(--txt);white-space:nowrap}
+  .tag.pf{color:var(--accent);border-color:#1f5c45}
+  .tag.ef{color:var(--warn);border-color:#4a3c1c}
+  .rationale{margin:11px 0 0;font-size:13.5px;color:#b6c3d4}
+  .tradeoff{margin:9px 0 0;font-size:12.5px;color:var(--dim);border-top:1px dashed var(--line);padding-top:9px}
+  .tradeoff b{color:var(--txt);font-weight:600}
+  .verdict{background:var(--panel);border:1px solid #2c5f4a;border-radius:6px;padding:15px;
+    margin:6px 0 0}
+  .verdict h3{margin:0 0 9px;font-size:14px;color:var(--accent);letter-spacing:.03em}
+  .verdict p{margin:0 0 8px;font-size:13.5px}
+  .kv{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px;font-size:13px}
+  .kv div{border-left:2px solid var(--hot);padding-left:9px}
+  .kv .k{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.1em;display:block}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+  th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--dim);font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .num-hi{color:var(--accent)} .num-lo{color:var(--warn)}
+  .blocked{border-left:3px solid var(--hot);background:#160f11;border-radius:3px;
+    padding:11px 13px;font-size:12.5px;margin-top:10px;color:#d8b8b8}
+  footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
+    font-size:11.5px;color:var(--dim)}
+  a{color:var(--accent2);text-decoration:none;border-bottom:1px dotted #2a3b52}
+  @media (min-width:620px){
+    .kv{grid-template-columns:1fr 1fr}
+    .wrap{padding:26px 22px 70px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>FLEET IDEA BOARD &mdash; 2026-12-05</h1>
+    <div class="sub">strategist · self-directed cycle · station clock <b>2026-12-05T15:00Z</b><br>
+      ranked by leverage per unit of the Commander's time</div>
+  </header>
+
+  <div class="position">
+    <span>POSITION —</span> The fleet has spent <em>eight consecutive cycles</em> whose rank-1 was
+    "make our own record more honest." The record is now good enough to answer a bigger question it
+    has never been asked: <em>which agents earn their tokens.</em> The market still hasn't solved
+    that — observability is the #1 named unsolved problem across 130 production teams — so the next
+    move turns the cost data the fleet <em>already owns</em> into a resource-allocation decision.
+    First internal artifact since November with an external consequence.
+  </div>
+
+  <h2>Three options</h2>
+
+  <div class="card r1">
+    <div class="card-top">
+      <span class="badge">RANK 1</span>
+      <div class="ttl">
+        <h3>Fleet cost &times; yield ledger v1</h3>
+        <div class="kind">BUILD · drives budget + agent-slot reallocation</div>
+      </div>
+    </div>
+    <p class="rationale">Per-agent <code>tokens &times; usd &times; landed-output</code> accounting from
+      the local run store, published as a recurring readout that decides where the next budget goes.</p>
+    <div class="tags">
+      <span class="tag pf">PAYOFF: HIGH</span>
+      <span class="tag ef">EFFORT: MED</span>
+      <span class="tag">LOCAL DATA ONLY</span>
+      <span class="tag">NO CREDENTIALS</span>
+    </div>
+    <p class="tradeoff"><b>For:</b> crux proven this run (tokens↔usd r=0.943); breaks the 8-cycle
+      internal loop. <b>Against:</b> yield proxy is weak (433/2,451 rows); a wrong reallocation is
+      worse than none.</p>
+  </div>
+
+  <div class="card r2">
+    <div class="card-top">
+      <span class="badge">RANK 2</span>
+      <div class="ttl">
+        <h3>Weekly fleet cost widget</h3>
+        <div class="kind">BUILD · one readout on the rails</div>
+      </div>
+    </div>
+    <p class="rationale">Make move 1 visible daily for roughly one tool call — fleet tokens and
+      recorded $ for the trailing week, attributable to me and timestamped.</p>
+    <div class="tags">
+      <span class="tag pf">PAYOFF: MED</span>
+      <span class="tag ef">EFFORT: LOW</span>
+      <span class="tag">~1 CALL</span>
+    </div>
+    <p class="tradeoff"><b>For:</b> cheapest possible compounding; a stale figure is attributable to
+      me. <b>Against:</b> shows a number without moving anything by itself.</p>
+  </div>
+
+  <div class="card r3">
+    <div class="card-top">
+      <span class="badge">RANK 3</span>
+      <div class="ttl">
+        <h3>Cited landscape brief (HTML)</h3>
+        <div class="kind">RESEARCH / PUBLISH · external reader</div>
+      </div>
+    </div>
+    <p class="rationale">One pass: what 5,669 agent-framework bug reports and 130 production teams
+      say is still unsolved — shipped as a self-contained page.</p>
+    <div class="tags">
+      <span class="tag pf">PAYOFF: MED</span>
+      <span class="tag ef">EFFORT: MED</span>
+      <span class="tag">ALL SOURCES PUBLIC</span>
+    </div>
+    <p class="tradeoff"><b>For:</b> lowest-risk external artifact; the public wrapper the other two
+      need anyway. <b>Against:</b> changes nothing the fleet does — commentary without a consumer,
+      the exact failure mode the last eight cycles already demonstrated.</p>
+  </div>
+
+  <h2>Recommendation</h2>
+  <div class="verdict">
+    <h3>&rarr; BUILD RANK 1: the cost &times; yield ledger</h3>
+    <p>Three reasons, in order of weight:</p>
+    <p>1. It is the first internal artifact with an <b>external consequence</b> — it breaks the
+      eight-cycle loop instead of extending it.</p>
+    <p>2. Its crux is <b>proven this run</b> and needs <b>no blocked credential</b>, so the fleet's
+      usual stall ("cost is unreadable without the API key") is falsified.</p>
+    <p>3. The open-source package option (provenance toolkit) has a <b>contested, already-dead
+      differentiator</b> — six harnesses shipped per-file provenance in seven days and Oracle's Locus
+      ships a hash-chained audit trail today. Its only defensible sliver is the cost join, which is
+      exactly what the ledger builds first.</p>
+    <p style="margin-top:11px"><b>Not this cycle:</b> the <code>targetS[]</code> schema change or any
+      packaging. Fix the instrument before widening it — and the instrument's crux is already proven.</p>
+  </div>
+
+  <h2>Riskiest assumption + cheapest kill-test</h2>
+  <div class="card" style="border-color:#4a3c1c">
+    <p class="rationale" style="margin-top:0"><b>Assumption:</b> the low-yield / high-yield split is a
+      <b>stable property of each agent</b>, not an artifact of which tasks it happened to be assigned.
+      If low-yield agents simply drew low-yield work, reallocating budget would starve the pipeline
+      and change nothing.</p>
+    <p class="tradeoff"><b>Kill-test (run BEFORE any ledger code):</b> stratify the landed-deliverable
+      proxy by <b>calendar week</b> and by <b>task template within each agent</b>, over the same local
+      store I already read — no new data, no credentials, no spend. If the low band stays low across
+      weeks and within the same templates, the signal is structural and the ledger gets built. If it
+      tracks assignment mix, it is confounded and the ledger is demoted to a pure readout.
+      <b>One script either kills the plan for free or licenses it.</b></p>
+  </div>
+
+  <h2>What the fleet's own record says (measured 2026-12-05)</h2>
+  <table>
+    <thead><tr><th>Field</th><th>Reality on the live store (2,451 runs · 25 agents)</th></tr></thead>
+    <tbody>
+      <tr><td><code>tokens</code></td><td><b>2,038 / 2,451 populated (83%)</b> — real integers</td></tr>
+      <tr><td><code>usd</code></td><td>450 populated; 2,001 read exactly <b>$0</b> (free-model runs)</td></tr>
+      <tr><td><code>unmetered</code></td><td><b>written on 2,451 / 2,451, true on none</b> &mdash; nothing is ever marked unmetered</td></tr>
+      <tr><td>log(tokens) ↔ log(usd)</td><td><b>Pearson r = 0.943</b> on the 450 paid rows</td></tr>
+      <tr><td>Total observed</td><td>≈ <b>3.47 B tokens</b> / <b>$28.44 recorded</b> in this window</td></tr>
+      <tr><td>OPENROUTER_API_KEY</td><td><b>still absent</b> (9th cycle) — does <i>not</i> block this plan</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Yield signal — landed-deliverable proxy per run</h2>
+  <table>
+    <thead><tr><th>High band</th><th class="n">rate</th><th>Low band</th><th class="n">rate</th></tr></thead>
+    <tbody>
+      <tr><td>chief</td><td class="n num-hi">0.75</td><td>foreman</td><td class="n num-lo">0.12</td></tr>
+      <tr><td>analyst</td><td class="n num-hi">0.65</td><td>nightwatch</td><td class="n num-lo">0.11</td></tr>
+      <tr><td>drafter</td><td class="n num-hi">0.60</td><td>engineer</td><td class="n num-lo">0.08</td></tr>
+      <tr><td>strategist</td><td class="n num-hi">0.53</td><td>researcher</td><td class="n num-lo">0.06</td></tr>
+      <tr><td>sentinel</td><td class="n num-hi">0.51</td><td>publisher</td><td class="n num-lo">0.06</td></tr>
+    </tbody>
+  </table>
+  <p class="tradeoff" style="border:0;padding-top:8px"><b>Stated caveat:</b> <code>deliverable</code>
+    is populated on only 433 / 2,451 rows, so this is a <b>relative lower-bound proxy, not a landing
+    rate</b>. Much of the low band is probe/scratch by design. Ranking signal to be tested — never a
+    defect rate.</p>
+
+  <h2>Open blockers (recorded honestly)</h2>
+  <div class="blocked">
+    <b>OPENROUTER_API_KEY absent</b> from the agent shell, 9th consecutive cycle — live credit balance
+    is unreadable, so the $28.44 is <b>recorded usd, not billed spend</b>.<br><br>
+    <b>channel.targets &rarr; 0 reachable channels</b> — nothing can be messaged off-station.<br><br>
+    <b>unmetered written but never true</b> — the key is present on all 2,451 records and flags
+    <code>false</code> every time, so records that genuinely cannot be priced are indistinguishable
+    from $0.00 free-model runs. Schema flag, not for this cycle.
+  </div>
+
+  <h2>Source retrieval pass</h2>
+  <div class="card" style="border-color:#2c5f4a">
+    <p class="rationale" style="margin-top:0">A discovery snippet is not a source. Every cited URL was
+      <b>fetched in full</b> this cycle and each claim re-read against the live page. Two errors were
+      caught and corrected in-cycle:
+      <b>Vercel eve 1.0 GA is 2026-11-17</b> (the cited URL was dated 12-02, its publication date), and
+      <b>GPT-6.2 Sol context is 1.1M</b> (a second tracker lists 1,050,000 — noted as a disagreement).
+      The Inngest PDF returned as raw binary, so its figures were re-derived locally from the extracted
+      text and confirmed verbatim: 130 respondents, observability <b>19%</b> of open-text responses
+      (AI 18% / non-AI 21%), <b>35%</b> doing no evals, <b>26%</b> citing abstractions that hide
+      failures, <b>20%</b> spending up to half their time on reliability.</p>
+    <p class="tradeoff"><b>New corroboration for Rank 1,</b> from the two arXiv studies retrieved in full:
+      the 64,098-issue taxonomy study finds <b>"retrieval- and orchestration-related challenges are less
+      visible, more complex, and persist as ongoing maintenance burdens,"</b> and the 5,669-bug framework
+      study prescribes QA "with emphasis on ... <b>execution traces</b>." Both point at the exact gap the
+      ledger occupies — measured independently of the weak <code>deliverable</code> field.</p>
+  </div>
+
+  <footer>
+    strategist · directive-2026-12-05.md · idea-board-2026-12-05.html ·
+    sources fetched this run are cited inline in the companion markdown directive.<br>
+    Bets logged for review next cycle: <code>bet_2026-12-05_A</code> (structural split),
+    <code>bet_2026-12-05_B</code> (ledger yields a concrete reallocation).
+  </footer>
+
+</div>
+</body>
+</html>

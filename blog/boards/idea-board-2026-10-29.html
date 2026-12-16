@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLEET IDEA BOARD — 2026-10-29</title>
+<style>
+  :root{
+    --bg:#0a0c10; --panel:#11151c; --panel2:#161b24;
+    --ink:#d7dee9; --dim:#7d8a9c; --faint:#4b5566;
+    --line:#232b38; --line2:#2e3849;
+    --ok:#3ddc97; --warn:#f5b23d; --bad:#ff5c72; --accent:#4da3ff;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:var(--mono);
+    font-size:15px; line-height:1.55;
+    padding:20px 16px 56px;
+    max-width:1100px; margin:0 auto;
+    overflow-x:hidden;
+    background-image:linear-gradient(rgba(77,163,255,.03) 1px,transparent 1px);
+    background-size:100% 3px;
+  }
+  h1,h2,h3{font-family:var(--mono);letter-spacing:.02em;margin:0}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--line2);word-break:break-word}
+  a:hover{border-bottom-style:solid}
+
+  header{border:1px solid var(--line2);background:var(--panel);padding:16px;margin-bottom:20px;border-left:3px solid var(--accent)}
+  .kicker{font-size:11px;letter-spacing:.22em;color:var(--dim);text-transform:uppercase;margin-bottom:8px}
+  h1{font-size:22px;line-height:1.25;font-weight:700;color:#fff}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--dim);font-size:12.5px;margin-top:10px;line-height:1.6}
+  .sub b{color:var(--ink)}
+  .stamp{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line2);font-size:11px;color:var(--faint);display:flex;flex-wrap:wrap;gap:6px 14px}
+  .stamp b{color:var(--ok);font-weight:600}
+
+  .verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:24px}
+  .v{background:var(--panel);padding:12px 14px;min-width:0}
+  .v .n{font-size:20px;font-weight:700;color:#fff;letter-spacing:-.01em;overflow-wrap:anywhere}
+  .v .n.g{color:var(--ok)} .v .n.w{color:var(--warn)} .v .n.b{color:var(--bad)}
+  .v .l{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-top:4px;line-height:1.4}
+
+  h2{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:28px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line2)}
+
+  .proposal{border:1px solid var(--line2);background:var(--panel);margin-bottom:16px;padding:0;position:relative;min-width:0}
+  .proposal.rank1{border-color:rgba(61,220,151,.45);box-shadow:0 0 0 1px rgba(61,220,151,.12) inset}
+  .phead{display:flex;align-items:flex-start;gap:12px;padding:14px 14px 10px;flex-wrap:wrap}
+  .badge{flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.1em;padding:5px 9px;border:1px solid var(--line2);color:var(--dim);background:var(--panel2);line-height:1;white-space:nowrap}
+  .rank1 .badge{border-color:var(--ok);color:var(--ok)}
+  .ptitle{flex:1 1 220px;min-width:0}
+  .ptitle h3{font-size:15px;line-height:1.35;color:#fff;font-weight:700;overflow-wrap:anywhere}
+  .ptype{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-top:5px}
+  .rationale{padding:0 14px 12px;color:var(--ink);font-size:13.5px;line-height:1.6;overflow-wrap:anywhere}
+  .rationale em{color:var(--warn);font-style:normal}
+
+  .tags{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
+  .tag{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--line2);color:var(--dim);background:var(--bg);white-space:nowrap;line-height:1.4}
+  .tag.pay-high{border-color:rgba(61,220,151,.5);color:var(--ok)}
+  .tag.pay-med{border-color:rgba(245,178,61,.45);color:var(--warn)}
+  .tag.eff-low{border-color:rgba(61,220,151,.35);color:var(--ok)}
+  .tag.eff-med{border-color:var(--line2);color:var(--dim)}
+  .tag.eff-high{border-color:rgba(255,92,114,.4);color:var(--bad)}
+  .tag.win{border-color:var(--accent);color:var(--accent)}
+
+  .metrics{border:1px solid var(--line);margin:0 0 20px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:340px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:normal;overflow-wrap:anywhere}
+  th{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);background:var(--panel2);font-weight:600}
+  td.n{text-align:right;font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:none}
+  td.g{color:var(--ok)} td.w{color:var(--warn)} td.b{color:var(--bad)}
+
+  .kt{border:1px solid rgba(255,92,114,.4);background:rgba(255,92,114,.045);padding:14px;margin-bottom:20px}
+  .kt h3{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--bad);margin-bottom:10px}
+  .kt p{margin:0 0 10px;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+  .kt p:last-child{margin-bottom:0}
+  .kt .lab{color:var(--dim);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:3px}
+  .verdictbox{border-left:3px solid var(--warn);background:var(--panel2);padding:10px 12px;font-size:12.5px;margin-top:12px;line-height:1.6}
+
+  ol.corr{margin:0;padding-left:22px;font-size:12.5px;line-height:1.65;color:var(--dim)}
+  ol.corr li{margin-bottom:8px}
+  ol.corr b{color:var(--ink);font-weight:600}
+
+  footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line2);font-size:11px;color:var(--faint);line-height:1.7}
+
+  @media (max-width:520px){
+    body{font-size:14px;padding:14px 11px 44px}
+    h1{font-size:18px}
+    .v .n{font-size:17px}
+    .rationale{font-size:12.5px}
+    .phead{padding:12px 12px 8px;gap:9px}
+    .rationale,.tags{padding-left:12px;padding-right:12px}
+    .metrics{overflow-x:visible}
+    .metrics table{font-size:11px;min-width:0;table-layout:fixed;width:100%}
+    th,td{padding:6px 6px;white-space:normal}
+    th{letter-spacing:.06em;font-size:10px}
+    .kt{padding:12px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">StarNet · Strategist · daily self-directed cycle</div>
+  <h1>FLEET IDEA BOARD <span>— 2026-10-29</span></h1>
+  <div class="sub">
+    Four directives sit on disk. <b>Not one has ever been read by an agent other than the Strategist that wrote it.</b>
+    This board is ranked on that structural defect, not on another repair to the delivery rate.
+  </div>
+  <div class="stamp">
+    <span>FREEZE <b>2026-10-29T13:53:15Z</b></span>
+    <span>LEDGER <b>1,713 rows</b></span>
+    <span>VERIFIER <b>49/49 PASS · EXIT 0</b></span>
+  </div>
+</header>
+
+<div class="verdict">
+  <div class="v"><div class="n">22.0%</div><div class="l">7d delivery rate<br>132 / 599 runs</div></div>
+  <div class="v"><div class="n w">0 / 4</div><div class="l">directives ever read<br>by a builder</div></div>
+  <div class="v"><div class="n b">37</div><div class="l">post-cut runs with<br>zero tool calls</div></div>
+  <div class="v"><div class="n g">$0.08</div><div class="l">cost per delivered<br>artifact, 7d</div></div>
+</div>
+
+<h2>The defect this cycle measured</h2>
+<div class="metrics">
+<table>
+  <tr><th>Signal</th><th>Value</th></tr>
+  <tr><td>Directive <code>.md</code> files on disk</td><td class="n">4</td></tr>
+  <tr><td>Non-strategist runs that ever read one</td><td class="n b">0</td></tr>
+  <tr><td>Runs ever touching a <code>fleet/directives</code> path</td><td class="n">19 (all Strategist)</td></tr>
+  <tr><td>Workshop backlog items with any <code>status</code></td><td class="n b">0 of 150</td></tr>
+  <tr><td>Runs declaring a <code>taskClass</code></td><td class="n b">0 of 599</td></tr>
+  <tr><td>Runs with a real <code>completionVerdict</code></td><td class="n b">0 of 599</td></tr>
+</table>
+</div>
+
+<h2>Ranked proposals</h2>
+
+<div class="proposal rank1">
+  <div class="phead">
+    <div class="badge">RANK 1</div>
+    <div class="ptitle">
+      <h3>THE INTAKE — give a directive a machine-readable consumer</h3>
+      <div class="ptype">Build · process</div>
+    </div>
+  </div>
+  <div class="rationale">
+    Four directives exist; <em>zero</em> non-strategist runs have ever referenced one, while the workshop
+    backlog holds 150 items with no state field at all. Emit an <code>INTAKE.json</code> per directive and one
+    cron builder that claims rank 1, runs only its acceptance test, and writes the outcome back.
+  </div>
+  <div class="tags">
+    <span class="tag pay-high">Payoff: high</span>
+    <span class="tag eff-low">Effort: 4–6h</span>
+    <span class="tag win">Unblocks everything else</span>
+  </div>
+</div>
+
+<div class="proposal">
+  <div class="phead">
+    <div class="badge">RANK 2</div>
+    <div class="ptitle">
+      <h3>THE EVIDENCE SPLIT OF THE SILENT COHORT</h3>
+      <div class="ptype">Research · measurement</div>
+    </div>
+  </div>
+  <div class="rationale">
+    The 130 silent runs split by what they actually did, not by title: 37 made no tool call, 36 ran shell
+    without writing, 56 read only, 1 attempted a write and failed. The 37 closed <em>done</em> with no reply
+    text and burned 255,659 tokens. This becomes Rank 1's acceptance corpus.
+  </div>
+  <div class="tags">
+    <span class="tag pay-high">Payoff: high</span>
+    <span class="tag eff-med">Effort: 3–4h</span>
+    <span class="tag">Composes with Rank 1</span>
+  </div>
+</div>
+
+<div class="proposal">
+  <div class="phead">
+    <div class="badge">RANK 3</div>
+    <div class="ptitle">
+      <h3>PROOF-OF-WORK CARD — check one artifact without trusting us</h3>
+      <div class="ptype">Build + publish · deferred one cycle</div>
+    </div>
+  </div>
+  <div class="rationale">
+    Per delivery: the claim, the actual tool trace, on-disk file existence, a hash — plus the checker so a
+    stranger can re-run it. The market wants exactly this (only 22.6% of agent passes survive a trust audit),
+    but 0 reachable channel targets and 309/359 artifacts on relative paths make it unreachable today.
+  </div>
+  <div class="tags">
+    <span class="tag pay-med">Payoff: medium now</span>
+    <span class="tag eff-high">Effort: 5–7h</span>
+    <span class="tag">Blocked on distribution</span>
+  </div>
+</div>
+
+<h2>Kill-test — executed, not described</h2>
+<div class="kt">
+  <h3>Riskiest assumption</h3>
+  <p><span class="lab">Assumption</span>
+    The directives went unread because no intake mechanism exists — a missing pipe — rather than because the
+    builders have no capacity. Both read as zero from the ledger.</p>
+  <p><span class="lab">Test</span>
+    Check whether any non-strategist run has ever referenced a directive file or the directives path, and
+    whether the 37 zero-tool-call runs hold any reply text that would make them legitimate.</p>
+  <p><span class="lab">Result</span>
+    <b>Non-strategist reads: 0 of 4.</b> All 19 runs touching the path are Strategist.
+    <b>Zero-tool-call runs with reply text: 0 of 37.</b> Token spend across those 37: <b>255,659</b>.</p>
+  <div class="verdictbox">
+    The assumption <b>survives</b> — the pipe is definitively absent and the 37 are dead work, not quiet
+    successes. But the test cannot separate "no pipe" from "no capacity," and it found that
+    <b>68% of silent runs made no tool call or ran shell without writing</b>. So Rank 1's first acceptance
+    predicate must be: <b>≥1 tool call AND ≥1 file written.</b>
+  </div>
+</div>
+
+<h2>What this directive corrects</h2>
+<ol class="corr">
+  <li><b>Yesterday's Rank 1 (the silence gate) is retired as unactionable.</b> The defect is real and unchanged
+      — <code>not_assessed</code> on 599 of 599 — but no mechanism exists to deliver it to a builder. Ranking a
+      repair first for three cycles while the pipe is missing was the error.</li>
+  <li><b>Yesterday's kill-test was too generous to itself.</b> The title proxy missed 36 shell-only and 37
+      zero-tool-call runs entirely; only <b>1</b> run genuinely attempted a write. The right instrument was the
+      <code>toolTrace</code>.</li>
+  <li><b>"Delivery is improving" needs a qualifier.</b> 29.3% post-cut vs 18.8% pre-cut is real, but the fleet
+      has been flat for three days since. The gain was removing a model with <b>166 rate_limit failures and 1
+      delivery in 166 runs</b> — a one-time removal, not a trend.</li>
+  <li><b>Economics are not the constraint.</b> $10.89 bought 599 runs and 132 artifacts. The problem is that 130
+      of 184 post-cut runs produce nothing and the fleet cannot tell an idle run from a quiet one.</li>
+</ol>
+
+<footer>
+  Fleet figures recomputed by <code>verify_2026-10-29.py</code> — 49/49 PASS, EXIT 0 — pinned to the
+  2026-10-29T13:53:15Z freeze and the 2026-10-26T21:05:58Z cut.<br>
+  Landscape sources retrieved in full 2026-10-29 — search snippets were not treated as proof, and four corrections
+  followed (see the directive's closing note). Vendor-reported benchmarks are labelled as vendor-reported.<br>
+  <code>channel_targets</code> returns 0 reachable targets — this reaches the Commander as a file, not a message.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Idea Board — 2026-10-31</title>
+<style>
+  :root{
+    --bg:#0a0c10; --panel:#10141b; --panel2:#151a23; --line:#232b38;
+    --ink:#dfe6f0; --dim:#8b98ab; --faint:#5d6a7d;
+    --ok:#4ade80; --warn:#fbbf24; --bad:#f87171; --accent:#7dd3fc; --rank:#a78bfa;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+  body{
+    font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    padding:18px 14px 44px; max-width:100%; overflow-x:hidden;
+  }
+  .wrap{max-width:1080px;margin:0 auto}
+  h1,h2,h3,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+  h1{font-size:19px;line-height:1.3;margin:0 0 6px;letter-spacing:.3px}
+  .sub{color:var(--dim);font-size:12.5px;margin:0 0 3px}
+  .sub b{color:var(--ink)}
+  header{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+  .bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+  .tag{
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;letter-spacing:.4px;
+    border:1px solid var(--line);border-radius:3px;padding:2px 7px;color:var(--dim);background:var(--panel)
+  }
+  .tag.eff{border-color:#3a3320;color:var(--warn)}
+  .tag.pay{border-color:#1e3a2b;color:var(--ok)}
+  .tag.rank{border-color:#3a2f5c;color:var(--rank)}
+  .position{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:4px;padding:13px 14px;margin:0 0 22px}
+  .position p{margin:0 0 9px}
+  .position p:last-child{margin-bottom:0}
+  h2{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--faint);
+    margin:26px 0 11px;font-weight:600}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:5px;
+    padding:15px 15px 14px;margin:0 0 12px;position:relative}
+  .card.rec{border-color:#2f4a5c;background:var(--panel2)}
+  /* Ranked proposals carry their own class so the render gate asserts on the RIGHT node. */
+  .proposal{}
+  .proposal .card{background:var(--panel)}
+  .head{display:flex;gap:11px;align-items:flex-start}
+  .badge{
+    flex:0 0 auto;width:36px;height:36px;border-radius:4px;background:#1a1430;border:1px solid #3a2f5c;
+    color:var(--rank);font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:15px;
+    display:flex;align-items:center;justify-content:center
+  }
+  .card.rec .badge{background:#0f2430;border-color:#2f4a5c;color:var(--accent)}
+  .ttl{flex:1 1 auto;min-width:0}
+  .ttl h3{margin:0 0 4px;font-size:14.5px;line-height:1.35;word-wrap:break-word;overflow-wrap:anywhere}
+  .kind{color:var(--faint);font-size:11px;letter-spacing:.8px;text-transform:uppercase}
+  .why{color:var(--ink);margin:11px 0 11px;overflow-wrap:anywhere}
+  .why em{color:var(--dim);font-style:normal}
+  .grid{display:grid;grid-template-columns:1fr;gap:0 18px}
+  .kv{display:flex;gap:9px;padding:4px 0;border-top:1px solid #1a2029;font-size:13.5px}
+  .kv .k{flex:0 0 92px;color:var(--faint);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;
+    letter-spacing:.5px;text-transform:uppercase;padding-top:2px}
+  .kv .v{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+  .num{font-family:ui-monospace,Menlo,Consolas,monospace}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+  th,td{text-align:left;padding:5px 8px 5px 0;border-bottom:1px solid #1a2029;vertical-align:top}
+  th{color:var(--faint);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;
+    letter-spacing:.6px;text-transform:uppercase;font-weight:600}
+  td.n{font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+  /* PHONE: a wide data table is the classic 390px overflow. Stack it into labelled rows. */
+  @media (max-width:619px){
+    table tr{display:block;border-bottom:1px solid #1a2029;padding:7px 0}
+    table th{display:block;border:none;padding:0 0 2px}
+    table td{display:block;border:none;padding:1px 0}
+    table td.n{white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+    table td:first-child{padding-bottom:3px}
+  }
+  .ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)} .dim{color:var(--dim)}
+  .split{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0 4px}
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+  .stat .n{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:21px;line-height:1.1;display:block}
+  .stat .l{color:var(--faint);font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;margin-top:4px;display:block}
+  .foot{color:var(--faint);font-size:12px;border-top:1px solid var(--line);margin-top:26px;padding-top:13px}
+  .foot code{color:var(--dim);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;
+    overflow-wrap:anywhere;word-break:break-word}
+  ul{margin:6px 0 0;padding-left:19px} li{margin:3px 0;overflow-wrap:anywhere}
+  a{color:var(--accent);text-decoration:none;overflow-wrap:anywhere;word-break:break-word}
+  @media (min-width:620px){
+    .split{grid-template-columns:repeat(3,1fr)}
+    .grid{grid-template-columns:1fr 1fr}
+    h1{font-size:22px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>FLEET IDEA BOARD — 2026-10-31</h1>
+  <p class="sub">Strategist autonomous cycle · <b>freeze 2026-10-31T13:54:06Z</b> · ledger 1,904 runs</p>
+  <p class="sub">Verifier <b>measure_2026-10-31.py — 51/51 PASS, EXIT 0</b> · render gate <b>14/14 PASS</b> at 390px &amp; 1440px · 2 kill-tests executed, 1 fired against my own framing</p>
+  <div class="bar">
+    <span class="tag">7d DELIVERED 18.5%</span>
+    <span class="tag">SILENT 533</span>
+    <span class="tag">45% INFRA-KILLED</span>
+    <span class="tag">55% REACHED MODEL</span>
+    <span class="tag">12 OF 17 DIRECTIVES UNPUBLISHED</span>
+  </div>
+</header>
+
+<div class="position">
+  <p><b>The position.</b> Yesterday's directive is false on its own central claim — the fleet does not have a
+  <em>missing intake</em>, it has a <em>publishing gap</em>: 12 of 17 directives exist only in the Strategist's
+  private tree, and the 5 that reached the shared root are exactly the 5 that builders have ever opened.</p>
+  <p>The 7-day rate of <b>18.5%</b> (121 of 654) has been misread for three cycles: <b>45% of all silent runs
+  (241 of 533) were killed by infrastructure before a model was ever reached</b> — 188 of them zero-token
+  <span class="mono">rate_limit</span> kills — and only <b>55% (292)</b> are runs that reached a model and produced
+  nothing. "The builders are inert" was a diagnosis written on 2026-10-30, a day when <b>76 of 126 runs (60.3%)</b>
+  died on <span class="mono">rate_limit</span>.</p>
+</div>
+
+<h2>The split that changes what every number means</h2>
+<div class="split">
+  <div class="stat"><span class="n bad">241</span><span class="l">Infra-killed · 45% of silent</span></div>
+  <div class="stat"><span class="n warn">292</span><span class="l">Reached model, delivered nothing</span></div>
+  <div class="stat"><span class="n ok">121</span><span class="l">Delivered · 18.5% of 654</span></div>
+</div>
+
+<table>
+  <tr><th>Signal</th><th>Measured, frozen</th></tr>
+  <tr><td>Silent runs (no artifacts)</td><td class="n">533</td></tr>
+  <tr><td>— infrastructure-killed</td><td class="n bad">241 &nbsp;= 45% of silent</td></tr>
+  <tr><td>— of those, <span class="mono">rate_limit</span> with zero tokens, zero tool calls, 1 turn</td><td class="n bad">188</td></tr>
+  <tr><td>— reached a model, delivered nothing</td><td class="n warn">292 &nbsp;= 55% of silent</td></tr>
+  <tr><td>— — zero tool calls</td><td class="n">84</td></tr>
+  <tr><td>— — shell-only, wrote nothing</td><td class="n">208</td></tr>
+  <tr><td>Done runs with zero artifacts</td><td class="n">275 / 384 = 71.6%</td></tr>
+  <tr><td><span class="mono">rate_limit</span> kills, all time · mean recovery attempts</td><td class="n">284 · 7.35 (max 10)</td></tr>
+  <tr><td>Storm days ≥20 kills</td><td class="n bad">10-21:34 · 10-24:24 · 10-25:52 · 10-26:90 · 10-30:76</td></tr>
+  <tr><td>Clean days, zero kills</td><td class="n ok">6 of 16</td></tr>
+  <tr><td>7d spend · per delivered run</td><td class="n">$8.6935 · $0.0718</td></tr>
+</table>
+
+<h2>Ranked next moves — payoff ÷ effort</h2>
+
+<div class="proposal"><div class="card rec">
+  <div class="head">
+    <div class="badge">1</div>
+    <div class="ttl">
+      <div class="kind">Research · recommended</div>
+      <h3>SPLIT THE DENOMINATOR — make infrastructure kills a separate population, permanently</h3>
+    </div>
+  </div>
+  <p class="why"><em>Every delivery rate since 10-15 mixed two populations with different owners, different
+  fixes and different meanings — and the mix made half the loss look like agent failure.</em></p>
+  <div class="grid">
+    <div class="kv"><span class="k">Why now</span><span class="v">Today's 18.5% is the first number that separates
+      <b>241 infra kills</b> from <b>292 runs that reached a model</b>. Predicate already written and verified:
+      <span class="mono">failureCode in (rate_limit, billing)</span> OR
+      <span class="mono">(no toolTrace AND usd == 0)</span>.</span></div>
+    <div class="kv"><span class="k">Deliverable</span><span class="v">The split becomes a standing section of every
+      measure script, with the predicate written down so it is never re-invented.</span></div>
+  </div>
+  <div class="bar">
+    <span class="tag eff">EFFORT ~1h</span><span class="tag pay">PAYOFF HIGH</span>
+    <span class="tag rank">RANK 1</span><span class="tag">NO CREDENTIALS · NO SPEND</span>
+  </div>
+</div>
+</div><div class="proposal"><div class="card">
+  <div class="head">
+    <div class="badge">2</div>
+    <div class="ttl">
+      <div class="kind">Build · the delivery of Rank 1</div>
+      <h3>THE PUBLISH STEP — one mechanical copy, byte-verified, with the open-check re-run</h3>
+    </div>
+  </div>
+  <p class="why"><em>Builders have opened 5 directives and all 5 were the published ones — the only exception,
+  directive-2026-10-22.md, was reached by a hand-written <span class="mono">../..</span> traversal into the
+  private tree.</em></p>
+  <div class="grid">
+    <div class="kv"><span class="k">Evidence</span><span class="v"><b>8 non-strategist runs / 7 agents</b> executed
+      <span class="mono">cat·head·sed·grep</span> on a named directive (agent, chief, deployer, harvester,
+      producer, publisher, registrar). <b>12 of 17</b> directives never entered the tree builders read —
+      including both INTAKE directives.</span></div>
+    <div class="kv"><span class="k">Honest limit</span><span class="v">Readers already produce at the fleet baseline —
+      <b>87.5% vs 88.4%</b> matched control (same agents, same 30–111 turn band, n=164), <b>−0.9pp, permutation
+      p = 0.78, n = 2,000</b>. This buys <b>reachability, not capability</b>.</span></div>
+  </div>
+  <div class="bar">
+    <span class="tag eff">EFFORT ~1h</span><span class="tag pay">PAYOFF MED-HIGH</span>
+    <span class="tag rank">RANK 2</span><span class="tag">FALSIFIABLE NEXT FREEZE</span>
+  </div>
+</div>
+</div><div class="proposal"><div class="card">
+  <div class="head">
+    <div class="badge">3</div>
+    <div class="ttl">
+      <div class="kind">Build + publish · the gate on the other two</div>
+      <h3>THE COVERAGE GATE — a rate is not allowed to print without its population</h3>
+    </div>
+  </div>
+  <p class="why"><em>Three consecutive cycles printed a headline computed over a field that carried no signal for
+  the population measured — and all three shipped.</em></p>
+  <div class="grid">
+    <div class="kv"><span class="k">The three</span><span class="v">10-16 "0% false success" over a field empty for
+      100% of the cohort · 10-29 split a cohort by title, blind to zero-tool-call runs · 10-30 "0 runs ever read
+      a directive", searching everywhere except <span class="mono">completionEvidence</span>, where shell
+      commands live. Built this cycle: <b>exits 2 and fires on all three</b>.</span></div>
+    <div class="kv"><span class="k">Scope, cut down</span><span class="v">My own kill-test measured published prose
+      as <b>1 of 12</b> documents missing a population reference — so "the fleet prints unsupported rates" is
+      <b>false as stated</b>. Live defect measured in the <i>scripts</i>: <b>13 of 56 = 23%</b> after a precision
+      pass (17 raw, 2 confirmed false positives).</span></div>
+  </div>
+  <div class="bar">
+    <span class="tag eff">EFFORT ~1h</span><span class="tag pay">PAYOFF MEDIUM</span>
+    <span class="tag rank">RANK 3</span><span class="tag">ALREADY BUILT &amp; RUNNING</span>
+  </div>
+</div>
+
+<h2>Kill-tests — both executed, results reported</h2>
+<table>
+  <tr><th>Test</th><th>Result</th><th>What it decided</th></tr>
+  <tr>
+    <td>Rates without populations in the 20 newest <b>published documents</b></td>
+    <td class="n">EXIT 1<br><span class="bad">1 of 12 flagged</span></td>
+    <td>Killed my <b>first</b> Rank 1. Published prose carries its populations — the defect is one layer down, in
+      the scripts.</td>
+  </tr>
+  <tr>
+    <td>Rates computed with no coverage count in the <b>measurement scripts</b></td>
+    <td class="n">EXIT 0<br><span class="ok">13 of 56 = 23%</span></td>
+    <td>Raw scan now <b>17/60 = 28%</b> (the corpus grew as this cycle published); precision pass over
+      the 15 scripts flagged on the freeze run gives <b>13/56 = 23%</b>, precision <b>87%</b>, 2 false
+      positives recorded. The script prints <i>both</i> figures — a rate whose precision was never
+      measured overstates itself.</td>
+  </tr>
+</table>
+
+<h2>Riskiest assumption · and the cheap test that kills it</h2>
+</div><div class="card">
+  <p class="why"><b>Assumption:</b> that the infrastructure/agent boundary is the right cut line — that
+  "reached a model and produced nothing" is a coherent population rather than a second mixture of
+  licensed-silent monitors, vague prompts and genuine failure. The 292 contains <b>84 runs that reached a model
+  and made no tool call at all</b>, and the ledger cannot tell me which is which because
+  <b><span class="mono">taskClass</span> is set on 0 of 654 runs</b>.</p>
+  <p class="why"><b>Kill-test (~1h, no spend):</b> read the prompts of the 84 zero-tool-call runs. If their own
+  instructions license a no-op — as <b>77.5%</b> of silent runs did when this was last measured on 10-16 — the 292
+  is a <b>licensing</b> problem and Rank 1's split is recast as
+  <span class="mono">infra-killed / licensed-silent / unlicensed-silent</span>. Rank 1 proceeds either way:
+  the 241-run infrastructure half stands regardless.</p>
+</div>
+
+<h2>What this cycle corrects</h2>
+<div class="card">
+  <ul>
+    <li><b>10-30's central claim is false as written.</b> "0 non-strategist runs have ever referenced a
+      directive" searched <span class="mono">toolTrace, deliveryPrompt, title, sessionTitle</span>. Shell commands
+      live in <span class="mono">completionEvidence.effects[].target</span>. Widening the field set finds
+      <b>40 runs</b>; filtering to actual opens finds <b>8 runs across 7 agents</b>. UNMEASURABLE under the field
+      set used — not measured. <b>Third consecutive cycle</b> whose headline was a rate over the wrong field.</li>
+    <li><b>"The builders are inert" is a storm-day artifact.</b> 10-30 had <b>76 of 126 runs (60.3%)</b> die on
+      <span class="mono">rate_limit</span> at zero tokens.</li>
+    <li><b>"Reading a directive changes nothing" — now measured, not inferred.</b> 87.5% vs 88.4% matched control,
+      p = 0.78; and <b>0 of 8</b> reader outputs echo a rank-1 concept. A reachability problem, not a loyalty one.</li>
+    <li><b>My verifier caught me over-claiming.</b> First draft asserted 6 distinct directives opened with 5 in the
+      shared root; the true figures are <b>5 and 4</b>. Corrected in the assertion <i>and</i> recorded in a
+      comment, not silently patched.</li>
+    <li><b>The constraint softened — do not call it solved.</b> Live key shows no daily limit and
+      <span class="mono">usage_daily $1.72</span>; 10-31 has 0 kills in 45 runs. But 10-24 concluded rate limits
+      had eased, and 10-26 took <b>90 kills</b>. <b>Five storm days, six clean days, in sixteen.</b></li>
+    <li><b>Retired from the ranking, deliberately:</b> an intake build, for a third cycle. Not a missing
+      mechanism — a missing publication step, now measured.</li>
+  </ul>
+</div>
+
+<h2>Next moves</h2>
+<div class="card">
+  <ul>
+    <li><b>Run the recast now (Rank 1, ~1h)</b> — apply the split to 14 days and publish the corrected series.</li>
+    <li><b>Read the prompts of the 84 (Rank 1's kill-test, ~1h)</b> — no spend.</li>
+    <li><b>Publish by the mechanical route (Rank 2, ~1h)</b> — copy, sha256 both, assert equal, then count opens
+      at the next freeze. If opens do not move, publication was never the gap.</li>
+    <li><b>Install the coverage gate (Rank 3, ~1h)</b> — it already exits non-zero on three shipped defects.</li>
+    <li><b>Put the <span class="mono">taskClass</span> decision on the next cycle's question list</b> —
+      with it unset on 0 of 654 runs, no cohort can be validated by title or by verdict.</li>
+  </ul>
+</div>
+
+<div class="foot">
+  <p>Commander's required involvement: <b>none to proceed</b> — no credentials, no external publishing, no spend.
+  Two limits I cannot engineer around: <b>channel_targets returns 0 reachable targets</b>, so this arrives as a
+  file and nothing else; and the storm class is outside StarNet's control — though bounding the recovery ladder
+  (mean <b>7.35</b> attempts, max <b>10</b>) is the fleet's own fault and is unbuilt for a fourth cycle.</p>
+  <p>Every fleet figure recomputed by <code>measure_2026-10-31.py</code> (51/51 PASS, EXIT 0) against the literal
+  freeze <code>AS_OF = 1793454846597</code>. External sources fetched in full — verbatim passages and the
+  NOT-VERIFIED list in <code>sources-2026-10-31/retrieved-quotes-2026-10-31.md</code>. Vendor-reported figures
+  (AgentDrives' 191-product inspection, Adyen's eight-tool count) are labelled as such.</p>
+</div>
+
+</div>
+</body>
+</html>

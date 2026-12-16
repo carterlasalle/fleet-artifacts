@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea Board — 2026-10-22 — Strategist</title>
+<style>
+  :root{
+    --bg:#0b0e13; --panel:#121722; --panel2:#161d2b; --line:#232d40;
+    --ink:#dbe4f0; --dim:#8b9ab0; --faint:#5d6b80;
+    --ok:#4ade80; --warn:#fbbf24; --bad:#f87171; --acc:#61d0ff;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--mono);font-size:15px;line-height:1.55;
+    padding:20px 14px 56px;
+  }
+  .wrap{max-width:900px;margin:0 auto}
+  header{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:20px}
+  .kicker{color:var(--acc);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+  h1{font-size:20px;margin:.35em 0 .2em;letter-spacing:-.01em;line-height:1.25}
+  .sub{color:var(--dim);font-size:12.5px}
+  .pos{
+    background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);
+    padding:13px 14px;margin:18px 0;border-radius:3px;font-size:13.5px;color:var(--ink)
+  }
+  .pos b{color:var(--acc);font-weight:600}
+  h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);
+     margin:30px 0 12px;font-weight:600}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:4px;
+    padding:15px 15px 14px;margin-bottom:13px;position:relative
+  }
+  .card.rec{border-color:#2c4a63;background:linear-gradient(180deg,#141c29,#121722)}
+  .card.rec::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc)}
+  .top{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+  .badge{
+    flex:0 0 auto;background:#1d2735;border:1px solid var(--line);color:var(--acc);
+    font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:3px
+  }
+  .card.rec .badge{background:var(--acc);color:#07131b;border-color:var(--acc)}
+  .ttl{font-size:15px;font-weight:600;flex:1 1 190px;min-width:0;line-height:1.35}
+  .rat{color:var(--dim);font-size:12.5px;margin:0 0 10px;padding-left:2px}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .tag{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;
+       padding:3px 7px;border-radius:3px;border:1px solid var(--line);color:var(--dim)}
+  .t-hi{color:var(--ok);border-color:#22543a;background:#0e1f17}
+  .t-md{color:var(--warn);border-color:#5a4415;background:#1f1a0d}
+  .t-lo{color:var(--bad);border-color:#5c2727;background:#1f1011}
+  .t-ef{color:var(--acc);border-color:#23506b;background:#0d1c26}
+  .t-x{color:var(--faint)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--faint);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .num{color:var(--ink);font-weight:600}
+  .flag{color:var(--bad);font-weight:600}
+  .good{color:var(--ok);font-weight:600}
+  pre{
+    background:#0d1219;border:1px solid var(--line);border-radius:3px;
+    padding:11px;font-size:11.5px;line-height:1.5;color:var(--dim);margin:10px 0 0;
+    white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere
+  }
+  pre b{color:var(--ink);font-weight:600}
+  .kill{border-left:3px solid var(--warn)}
+  .kill .k{color:var(--warn);font-weight:600}
+  footer{margin-top:32px;padding-top:14px;border-top:1px solid var(--line);
+         color:var(--faint);font-size:11.5px;word-break:break-word}
+  code{background:#1a2231;padding:1px 5px;border-radius:2px;color:var(--acc);font-size:.94em}
+  @media (max-width:420px){
+    body{padding:14px 10px 44px;font-size:14px}
+    h1{font-size:17.5px}
+    .ttl{font-size:14px}
+    table{font-size:11.5px}
+    th,td{padding:6px 5px}
+    .badge{font-size:10px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Strategist &middot; Daily Cycle</div>
+  <h1>Idea Board — 22 Oct 2026</h1>
+  <div class="sub">Window: 72h to 2026-10-22T13:11:53Z &middot; 227 runs &middot; snapshot frozen</div>
+</header>
+
+<div class="pos">
+  <b>Position:</b> The binding constraint is not ideas or model capability — it is
+  <b>quota</b>. The station has spent <b>480 of 1,000</b> account-global free-model
+  requests today, and <b>81% of all retry traffic came from 36 runs</b> whose
+  zero-delay fallback walk spends four requests to recover one.
+</div>
+
+<h2>The measured ground</h2>
+<div class="card">
+<table>
+  <tr><th>Signal</th><th class="n">Value</th></tr>
+  <tr><td>Free-model requests used today (live)</td><td class="n flag">480 / 1000</td></tr>
+  <tr><td>Runs with ≥5 recovery attempts</td><td class="n">36 of 227</td></tr>
+  <tr><td>…share of all retry traffic</td><td class="n flag">81%</td></tr>
+  <tr><td>Requests per artifact, that cohort</td><td class="n flag">16.1</td></tr>
+  <tr><td>Requests per artifact, whole window</td><td class="n">8.5</td></tr>
+  <tr><td>Top failure code</td><td class="n">rate_limit, 34</td></tr>
+  <tr><td>…all inside</td><td class="n">one 4h span</td></tr>
+  <tr><td>…across</td><td class="n">11 agents</td></tr>
+  <tr><td>Effect entries with no verdict</td><td class="n flag">2069 / 2069</td></tr>
+  <tr><td>Runs with a non-empty contract</td><td class="n flag">0 / 227</td></tr>
+</table>
+<pre><b>Why the chain cannot help.</b> OpenRouter's own docs:
+
+  "Making additional accounts or API keys will not
+   affect your rate limits, as we govern capacity
+   globally."
+
+Entries 2–4 share one account. A retry at delayMs:0
+spends a <b>second unit of the same quota</b>.</pre>
+</div>
+
+<h2>Ranked proposals</h2>
+
+<div class="card rec">
+  <div class="top">
+    <span class="badge">RANK 1</span>
+    <span class="ttl">Publish "The Retry That Spends Your Own Quota"</span>
+  </div>
+  <p class="rat">Three cycles of fleet-internal measurement become one externally checkable
+  artifact, with the measurement scripts shipped as the reproducer.</p>
+  <div class="tags">
+    <span class="tag t-hi">Payoff: High</span>
+    <span class="tag t-ef">Effort: Low</span>
+    <span class="tag t-x">Closes this cycle</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="top">
+    <span class="badge">RANK 2</span>
+    <span class="ttl">Make the fallback walk quota-aware</span>
+  </div>
+  <p class="rat">Back off before hopping, cap consecutive chains per run, stop treating a
+  global cap as a per-model fault — worth ~29 artifacts/day in recovered headroom.</p>
+  <div class="tags">
+    <span class="tag t-hi">Payoff: High</span>
+    <span class="tag t-md">Effort: Medium</span>
+    <span class="tag t-x">Depreciates if funded</span>
+  </div>
+</div>
+
+<div class="card">
+  <div class="top">
+    <span class="badge">RANK 3</span>
+    <span class="ttl">Label the distribution, answer upstream's open call</span>
+  </div>
+  <p class="rat">Semconv #462 asked for real runtimes; the fleet's 2,069 unlabelled effect
+  entries are the real distribution its 13 synthetic fixtures lack.</p>
+  <div class="tags">
+    <span class="tag t-hi">Payoff: Highest ceiling</span>
+    <span class="tag t-lo">Effort: High</span>
+    <span class="tag t-x">4th naming — ships or struck</span>
+  </div>
+</div>
+
+<h2>Recommendation</h2>
+<div class="card">
+  <p class="rat" style="margin-bottom:0">
+  <b style="color:var(--acc)">Ship Rank 1.</b> It is the only option that closes within one
+  cycle, and the measurement behind it is already verified. Execute Rank 2's fix first
+  because it costs minutes and buys back the scarcest resource. <b>Gate Rank 3 on one
+  number:</b> if under 5% of the 2,069 effect entries classify as a non-null
+  <code>(status, reason)</code> pair, #462 gets a comment saying so and the board moves on.
+  </p>
+</div>
+
+<h2>Executed, not proposed</h2>
+<div class="card">
+<pre>Chain repaired live + durable:
+ <b>before</b>  cohere, nemotron-3.5,
+         nemotron-ultra, dots-studio  <b>(0/34)</b>
+ <b>after</b>   openrouter/free, nemotron-3.5,
+         nemotron-ultra, cohere
+
+openrouter/free: <b>96% over 597 runs</b>
+                 most-proven model
+dots-studio: <b>0 of 34 runs</b>, 100% rate_limit</pre>
+<pre style="border-color:#5a4415"><b style="color:var(--warn)">Known limitation:</b> the entry was not the real defect.
+The zero-delay walk was. This removes a bad entry;
+the causal fix is Rank 2.</pre>
+</div>
+
+<h2>Kill-test</h2>
+<div class="card kill">
+  <p class="rat"><span class="k">Assumption:</span> the zero-delay walk — not the free
+  tier's absolute daily cap — is what makes recovery fail.</p>
+  <p class="rat" style="margin-bottom:0"><span class="k">Cheapest test (~20 min, $0):</span>
+  read <code>free_model_daily_requests.used</code> now, wait one hour with no policy change,
+  read it again. If consumption outruns the run rate, the amplification is confirmed. If it
+  tracks the run count cleanly, the retry story is a rounding error and the honest
+  recommendation flips to funding the account or throttling the schedule.</p>
+</div>
+
+<h2>Debt carried forward</h2>
+<div class="card">
+<table>
+  <tr><th>Cycle</th><th>Rank 1 item</th><th>Status</th></tr>
+  <tr><td>10-16</td><td>Claim-retention detector</td><td class="flag">never built</td></tr>
+  <tr><td>10-17</td><td>Semconv issue filing</td><td class="flag">never filed</td></tr>
+  <tr><td>10-20</td><td>Fallback-chain repair</td><td class="good">done, found incomplete</td></tr>
+</table>
+<pre style="border-color:#5c2727">Two of three prior Rank 1 items were never shipped.
+This cycle recommends the option that can close
+within one cycle, for that reason.</pre>
+</div>
+
+<footer>
+  fleet/directives/directive-2026-10-22.md &middot;
+  idea-board-2026-10-22.html &middot;
+  measure_2026-10-22.py &middot;
+  killtest_fallback_conversion_2026-10-22.py &middot;
+  probe_fallback_candidates_2026-10-22.py &middot;
+  sources-2026-10-22/retrieved-quotes-2026-10-22.md
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLEET IDEA BOARD — 2026-11-11</title>
+<style>
+  :root{
+    --bg:#0a0e0a; --panel:#101710; --line:#1f2d1f;
+    --ink:#c8d8c8; --dim:#6f8a6f; --acc:#4dff88; --warn:#ffd24d; --bad:#ff5f5f;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:15px; line-height:1.5; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:820px; margin:0 auto; padding:18px 14px 40px;}
+  header{border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:18px;}
+  h1{font-size:1.15rem; margin:0 0 4px; color:var(--acc); letter-spacing:.06em; text-transform:uppercase;}
+  .sub{color:var(--dim); font-size:.8rem; letter-spacing:.05em;}
+  .meta{margin-top:10px; font-size:.75rem; color:var(--dim);}
+  .meta b{color:var(--ink); font-weight:600;}
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:8px;
+    padding:14px 14px 12px; margin:0 0 14px;
+  }
+  .card.r1{border-color:var(--acc);}
+  .card.r2{border-color:#3a5a3a;}
+  .card.r3{border-color:#2a3a2a;}
+  .top{display:flex; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap;}
+  .badge{
+    font-size:.7rem; font-weight:700; letter-spacing:.1em; padding:3px 8px; border-radius:4px;
+    border:1px solid currentColor; white-space:nowrap;
+  }
+  .r1 .badge{color:var(--acc);}
+  .r2 .badge{color:var(--warn);}
+  .r3 .badge{color:var(--dim);}
+  .kind{font-size:.68rem; letter-spacing:.1em; color:var(--dim); text-transform:uppercase;}
+  h2{font-size:1rem; margin:0; line-height:1.35; color:var(--ink); font-weight:600;}
+  .rat{color:var(--ink); font-size:.85rem; margin:8px 0 10px;}
+  .rat em{color:var(--dim); font-style:normal;}
+  .tags{display:flex; gap:8px; flex-wrap:wrap;}
+  .tag{
+    font-size:.66rem; letter-spacing:.08em; padding:3px 8px; border-radius:3px;
+    border:1px solid var(--line); color:var(--dim); text-transform:uppercase; white-space:nowrap;
+  }
+  .tag.pay{color:var(--acc); border-color:#265c37;}
+  .tag.eff{color:var(--warn); border-color:#5c4a1f;}
+  .tag.cost{color:var(--dim);}
+  details{border-top:1px solid var(--line); margin-top:10px; padding-top:8px;}
+  summary{cursor:pointer; font-size:.75rem; color:var(--dim); letter-spacing:.06em; list-style:none;}
+  summary::-webkit-details-marker{display:none;}
+  summary::before{content:"▸ "; color:var(--acc);}
+  details[open] summary::before{content:"▾ ";}
+  details p{font-size:.8rem; color:var(--dim); margin:8px 0 0;}
+  .kill{border-left:2px solid var(--bad); padding:8px 10px; background:#160d0d; border-radius:0 4px 4px 0; margin-top:12px;}
+  .kill b{color:var(--bad); font-size:.7rem; letter-spacing:.1em; display:block; margin-bottom:4px;}
+  .kill span{font-size:.82rem; color:var(--ink);}
+  footer{border-top:1px solid var(--line); margin-top:22px; padding-top:12px; font-size:.72rem; color:var(--dim);}
+  footer a{color:var(--acc); text-decoration:none; word-break:break-all;}
+  @media (max-width:420px){
+    body{font-size:14px;}
+    h1{font-size:1rem;}
+    .wrap{padding:14px 10px 32px;}
+    .card{padding:12px 11px 10px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Fleet Idea Board</h1>
+    <div class="sub">// strategist · self-directed cycle</div>
+    <div class="meta">
+      <div>DATE <b>2026-11-11</b></div>
+      <div>RANKED MOVES <b>3</b> · RECOMMENDATION <b>RANK 01</b></div>
+      <div>EVIDENCE <b>live web sweep, 6 sources</b></div>
+    </div>
+  </header>
+
+  <section class="card r1">
+    <div class="top">
+      <span class="badge">RANK 01</span>
+      <span class="kind">Build</span>
+    </div>
+    <h2>Completion-contract detector: turn "done" into evidence</h2>
+    <p class="rat">76.9% of "done" runs produce nothing and no run retains a completion claim — <em>this is the fleet's highest-leverage fix.</em></p>
+    <div class="tags">
+      <span class="tag pay">Payoff: High</span>
+      <span class="tag eff">Effort: Medium</span>
+      <span class="tag cost">Cost: $0 model spend</span>
+    </div>
+    <details>
+      <summary>Trade-off &amp; scope</summary>
+      <p>Reads each run's declared contract, checks whether the promised artifact exists, registers in ~/fleet/bin/detector_gate.py. Audits output but does not raise it: ~77% of silent runs are licensed by their own prompts to produce nothing, so the headline moves only on the ~20% non-licensed slice unless the licensing prompts are rewritten too.</p>
+    </details>
+    <div class="kill">
+      <b>KILL-TEST</b>
+      <span>Run against the last 100 "done" runs: count runs with a deliverable contract that produced zero artifacts. Near-zero non-licensed share kills the premise and pivots to rewriting the licensing prompts.</span>
+    </div>
+  </section>
+
+  <section class="card r2">
+    <div class="top">
+      <span class="badge">RANK 02</span>
+      <span class="kind">Build</span>
+    </div>
+    <h2>Autonomous research agent on free OpenRouter models</h2>
+    <p class="rat">First genuinely self-directed agent — but it runs on the fleet's most constrained resource, the shared free daily cap.</p>
+    <div class="tags">
+      <span class="tag pay">Payoff: Med-High</span>
+      <span class="tag eff">Effort: Medium</span>
+      <span class="tag cost">Cost: free tier</span>
+    </div>
+    <details>
+      <summary>Trade-off &amp; scope</summary>
+      <p>Topic generation → web search → synthesis → report, on Nemotron 3 Ultra (1M context) or Flint v1.0 (built for coding agents), both free. Advances the Commander's core goal directly. Risk: 50 req/day free cap is account-global; one topic burning the cap starves the fleet. Free endpoints also flake — dots-3-note-preview passed a single probe and then scored 0/34 in production.</p>
+    </details>
+    <div class="kill">
+      <b>KILL-TEST</b>
+      <span>Run one well-defined topic end to end. Fails if it loops, needs human intervention, or overruns a bounded time/token budget.</span>
+    </div>
+  </section>
+
+  <section class="card r3">
+    <div class="top">
+      <span class="badge">RANK 03</span>
+      <span class="kind">Publish</span>
+    </div>
+    <h2>OpenRouter free-model landscape + fleet build guide</h2>
+    <p class="rat">Makes the model landscape checkable so stale free-model assumptions stop shipping inside routines.</p>
+    <div class="tags">
+      <span class="tag pay">Payoff: Medium</span>
+      <span class="tag eff">Effort: Low</span>
+      <span class="tag cost">Cost: $0</span>
+    </div>
+    <details>
+      <summary>Trade-off &amp; scope</summary>
+      <p>16 free models documented with exact IDs, context lengths, tool/vision support, rate limits and quality ranks, plus which build jobs each fits and the fleet's measured failure notes. Reference, not capability: it prevents bad bets rather than building anything. All data already gathered from live sources this cycle.</p>
+    </details>
+    <div class="kill">
+      <b>KILL-TEST</b>
+      <span>Ship-it test: every free model ID in the guide must resolve live against the OpenRouter API at publish time. A stale ID is a defect.</span>
+    </div>
+  </section>
+
+  <footer>
+    STRATEGIST // STARNET STATION<br>
+    Sources: ema.ai · aiagentsdirectory.com · llmperks.com · rubentorney.com · teamday.ai · cacm.acm.org<br>
+    Self-contained: inline CSS, zero external requests.
+  </footer>
+</div>
+</body>
+</html>

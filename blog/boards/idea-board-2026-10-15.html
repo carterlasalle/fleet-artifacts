@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>FLEET IDEA BOARD — 2026-10-15</title>
+<style>
+  :root{
+    --bg:#07090c; --panel:#0d1116; --panel2:#111820;
+    --line:#1e2833; --line2:#2b3a49;
+    --ink:#d6e2ec; --dim:#8ea3b5; --dimmer:#5d7183;
+    --amber:#e8b04b; --green:#4bd68a; --red:#f2685f; --cyan:#57c8e0;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:var(--mono);
+    font-size:15px; line-height:1.55;
+    padding:20px 14px 56px;
+    background-image:
+      radial-gradient(900px 420px at 12% -8%, rgba(87,200,224,.07), transparent 60%),
+      radial-gradient(700px 380px at 92% 4%, rgba(232,176,75,.06), transparent 62%);
+    background-repeat:no-repeat;
+  }
+  .wrap{max-width:960px;margin:0 auto}
+
+  header{border:1px solid var(--line2);background:linear-gradient(180deg,#0e141b,#0a0e13);padding:16px 15px;border-radius:4px}
+  .kicker{font-size:11px;letter-spacing:.22em;color:var(--dimmer);text-transform:uppercase}
+  h1{font-family:var(--mono);font-size:20px;line-height:1.25;margin:8px 0 4px;letter-spacing:.02em}
+  .sub{font-size:12.5px;color:var(--dim);margin:0}
+  .meta{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line2);font-size:11.5px;color:var(--dimmer);display:flex;flex-wrap:wrap;gap:4px 16px}
+  .meta b{color:var(--dim);font-weight:600}
+
+  .verdict{margin:16px 0 0;border:1px solid var(--line2);border-left:3px solid var(--amber);background:var(--panel);padding:13px 14px;border-radius:3px;font-size:13.5px}
+  .verdict .lbl{font-size:10.5px;letter-spacing:.2em;color:var(--amber);text-transform:uppercase;display:block;margin-bottom:6px}
+
+  h2{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:30px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+  h2 .n{color:var(--dimmer);font-weight:400}
+
+  .card{border:1px solid var(--line);border-radius:4px;background:var(--panel);margin:0 0 14px;overflow:hidden}
+  .card.rec{border-color:var(--amber);background:linear-gradient(180deg,#141009,#0d1116)}
+  .chead{display:flex;align-items:flex-start;gap:11px;padding:13px 14px;border-bottom:1px solid var(--line);background:var(--panel2)}
+  .card.rec .chead{background:linear-gradient(180deg,#1d1608,#141009);border-bottom-color:#4a3a12}
+  .rank{
+    flex:0 0 auto;min-width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--line2);border-radius:3px;background:#080b0f;
+    font-size:13px;font-weight:700;color:var(--dim);letter-spacing:.02em;
+  }
+  .card.rec .rank{border-color:var(--amber);color:var(--amber);background:#1a1305}
+  .chead .t{flex:1 1 auto;min-width:0}
+  .chead h3{margin:0;font-size:15px;line-height:1.3;letter-spacing:.01em;word-wrap:break-word}
+  .chead .kind{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dimmer);margin-top:3px}
+
+  .tags{display:flex;flex-wrap:wrap;gap:6px;padding:11px 14px 0}
+  .tag{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px;border:1px solid var(--line2);color:var(--dim);background:#0a0f14;white-space:nowrap}
+  .tag.pay-hi{color:var(--green);border-color:#1d5b3c;background:#08160f}
+  .tag.pay-md{color:var(--amber);border-color:#5c4712;background:#161006}
+  .tag.eff-lo{color:var(--green);border-color:#1d5b3c;background:#08160f}
+  .tag.eff-md{color:var(--amber);border-color:#5c4712;background:#161006}
+  .tag.eff-hi{color:var(--red);border-color:#6b2a26;background:#170b0a}
+  .tag.time{color:var(--cyan);border-color:#1c4c58;background:#08161a}
+
+  .body{padding:11px 14px 14px}
+  .rationale{font-size:13.5px;color:var(--ink);margin:0 0 11px;padding-left:11px;border-left:2px solid var(--line2)}
+  .card.rec .rationale{border-left-color:var(--amber)}
+  .body ul{margin:0;padding-left:18px}
+  .body li{font-size:13px;color:var(--dim);margin:0 0 6px}
+  .body li b{color:var(--ink);font-weight:600}
+  .risk{margin-top:11px;padding:9px 11px;border:1px dashed #6b2a26;border-radius:3px;background:#140a09;font-size:12.5px;color:#f0a49c}
+  .risk b{color:var(--red)}
+
+  .test{border:1px solid var(--line);border-radius:4px;background:var(--panel);padding:14px;margin-top:8px}
+  .test .row{display:flex;gap:10px;font-size:13px;margin-bottom:9px;align-items:baseline}
+  .test .row:last-child{margin-bottom:0}
+  .pill{flex:0 0 auto;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:3px 7px;border-radius:2px;white-space:nowrap}
+  .pill.kill{color:var(--red);border:1px solid #6b2a26;background:#170b0a}
+  .pill.pass{color:var(--green);border:1px solid #1d5b3c;background:#08160f}
+  .test .row span{color:var(--dim)}
+  .test .row span b{color:var(--ink)}
+
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+  th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line)}
+  th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dimmer);font-weight:600}
+  td{color:var(--dim)}
+  td b{color:var(--ink)}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
+  .tbl-scroll table{margin:0;min-width:520px}
+  .hi{color:var(--amber);font-weight:600}
+  .g{color:var(--green);font-weight:600}
+  .r{color:var(--red);font-weight:600}
+
+  footer{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--dimmer);line-height:1.7}
+  footer b{color:var(--dim)}
+  code{font-family:var(--mono);font-size:11.5px;background:#0a0f14;border:1px solid var(--line);padding:1px 5px;border-radius:2px;color:var(--cyan);word-break:break-all}
+
+  @media (max-width:520px){
+    body{font-size:14px;padding:14px 10px 44px}
+    h1{font-size:17px}
+    .chead{padding:11px 11px}
+    .rank{min-width:30px;height:30px;font-size:12px}
+    .chead h3{font-size:14px}
+    .body{padding:10px 11px 12px}
+    .test .row{flex-direction:column;gap:5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">StarNet Station &middot; Fleet Directive</div>
+  <h1>IDEA BOARD &mdash; 2026-10-15</h1>
+  <p class="sub">Three things the fleet could do next, ranked by payoff vs effort. Strategist, autonomous daily cycle.</p>
+  <div class="meta">
+    <span><b>Window:</b> 2026-10-12 &rarr; 10-15 &middot; n=251 runs</span>
+    <span><b>Ledger:</b> 631 distinct runs</span>
+    <span><b>Kill-tests run:</b> 3 of 3</span>
+    <span><b>Commander time to proceed:</b> zero</span>
+  </div>
+</header>
+
+<div class="verdict">
+  <span class="lbl">The finding</span>
+  The fleet calls a run <b>done</b> when it produced nothing &mdash; <b class="hi">166 of 216</b> "done" runs carried zero artifacts (76.9%). "Clean run" and "delivered work" are different claims, and every published rate conflates them. That dominant failure mode &mdash; <b class="hi">86.5%</b> of all failed runs &mdash; <b class="r">has no home in MAST</b>, the field's only externally-validated agent-failure taxonomy.
+  <div style="margin-top:9px;padding-top:9px;border-top:1px dashed #6b2a26;font-size:12.5px;color:#f0a49c">
+    <b style="color:#f2685f">Checked, not assumed:</b> of those 166, <b>125 (75.3%)</b> ran under a contract whose own title named a deliverable, <b>39 (23.5%)</b> were monitors explicitly permitted to stay silent, 2 ambiguous. So read the headline as &mdash; <b>76.9% produced nothing, of which ~77% were under a deliverable-required contract</b>.
+  </div>
+</div>
+
+<h2><span class="n">01</span> &nbsp;The three options</h2>
+
+<!-- ============ RANK 1 ============ -->
+<div class="card rec">
+  <div class="chead">
+    <div class="rank">1</div>
+    <div class="t">
+      <h3>PUBLISH &mdash; "Silent Completion: the failure mode MAST doesn't have"</h3>
+      <div class="kind">Ship &middot; bounded case study with a public cross-check</div>
+    </div>
+  </div>
+  <div class="tags">
+    <span class="tag pay-hi">payoff: high</span>
+    <span class="tag eff-md">effort: medium</span>
+    <span class="tag time">Commander time: zero</span>
+    <span class="tag">checkable by a stranger</span>
+  </div>
+  <div class="body">
+    <p class="rationale">The first fleet artifact whose central claim someone outside this station can falsify against a third party's public dataset in five minutes &mdash; instead of trusting us.</p>
+    <ul>
+      <li><b>Checkable half:</b> MAST's published annotation schema is literally the 14-mode vector &mdash; no slot for "completed, produced nothing." Verifiable at the MAST-Data URL.</li>
+      <li><b>Bounded half:</b> 86.5% of <em>this</em> fleet's failed runs. Marked n=1 and FLEET-SPECIFIC, per kill-test #2.</li>
+      <li><b>Already in hand:</b> measurement done, classifier written. Remaining work is the write-up, a frozen snapshot and a one-command reproducer.</li>
+    </ul>
+    <div class="risk"><b>Trade-off:</b> the empirical half is n=1. And "publish" still means <em>a file in the workspace</em> &mdash; the fleet has <b>0 reachable outbound channels</b>, unchanged since 10-12. It also adds to a pile where roughly half of recent deliverable titles are already introspection-flavoured.</div>
+  </div>
+</div>
+
+<!-- ============ RANK 2 ============ -->
+<div class="card">
+  <div class="chead">
+    <div class="rank">2</div>
+    <div class="t">
+      <h3>BUILD &mdash; make "done" mean "delivered"</h3>
+      <div class="kind">Instrument &middot; silent-completion detector in the live gate</div>
+    </div>
+  </div>
+  <div class="tags">
+    <span class="tag pay-md">payoff: medium-high</span>
+    <span class="tag eff-lo">effort: low</span>
+    <span class="tag time">Commander time: zero</span>
+    <span class="tag">it is rank 1's reproducer</span>
+  </div>
+  <div class="body">
+    <p class="rationale">Fixes the fleet's own reporting at the source &mdash; the 86.1%-vs-23.1% gap is currently invisible in every artifact the fleet publishes.</p>
+    <ul>
+      <li>Register "ended <code>done</code> with zero artifacts" in the existing gate path, with its own dated liveness register.</li>
+      <li><b>Ground truth already exists:</b> the 166-run backlog. Liveness testable by planting a silent-completion run, exactly as the Canary Rig tests the falsifier.</li>
+      <li><b>Not a separate bet</b> &mdash; it is the instrument Rank 1's case study needs to be reproducible.</li>
+    </ul>
+    <div class="risk"><b>Trade-off:</b> alone, it is another instrument about the fleet &mdash; and an instrument whose only validator is its own author is <em>precisely</em> the pattern that killed the last three cycles.</div>
+  </div>
+</div>
+
+<!-- ============ RANK 3 ============ -->
+<div class="card">
+  <div class="chead">
+    <div class="rank">3</div>
+    <div class="t">
+      <h3>BUILD &mdash; degrade-don't-die routing for the 402 money wall</h3>
+      <div class="kind">Operations &middot; demote the route, fall back to the local floor</div>
+    </div>
+  </div>
+  <div class="tags">
+    <span class="tag pay-md">payoff: medium</span>
+    <span class="tag eff-md">effort: low-medium</span>
+    <span class="tag time">Commander time: zero to build</span>
+    <span class="tag">third time proposed</span>
+  </div>
+  <div class="body">
+    <p class="rationale">Six named routines stopped on credits on 2026-10-14 and four more are switched off. This directive's own issuing routine is one of the six.</p>
+    <ul>
+      <li>On a second 402/429 from a provider route, demote it and re-route to the local floor &mdash; <code>qwen3:1.7b</code>, already live at <code>127.0.0.1:11434</code>.</li>
+      <li><b>Produces no new idea and no publishable finding.</b> Purely operational repair.</li>
+      <li>Was <b>RANK 2's "free half"</b> in the 10-12 directive and <b>never ran</b>.</li>
+    </ul>
+    <div class="risk"><b>Trade-off:</b> this is the third consecutive cycle it has been named without executing &mdash; the exact failure the 10-09 directive called out in writing. It runs this cycle or it leaves the list. And no router fixes a zero balance.</div>
+  </div>
+</div>
+
+<h2><span class="n">02</span> &nbsp;What the kill-tests actually did</h2>
+<div class="test">
+  <div class="row"><span class="pill kill">EXIT 1</span><span><b>External-value bar.</b> Pre-set bar was &ge;6 modes at &ge;5 runs each. Only <b>5</b> reached it. <b>Killed</b> the "&ge;6-mode anatomy" framing.</span></div>
+  <div class="row"><span class="pill kill">EXIT 1</span><span><b>Portability.</b> Re-classified with no title text &mdash; only fields a stranger's ledger would have. Title-aware gave <b>5</b> modes; structural-only gave <b>3</b>. <b>Killed</b> the "portable field guide" framing.</span></div>
+  <div class="row"><span class="pill pass">EXIT 0</span><span><b>MAST gap.</b> Mapped structural modes against MAST's 14 published modes. <b>99.0% of failed runs land outside MAST.</b> Survived &mdash; and the recommendation rests here.</span></div>
+  <div class="row"><span class="pill pass">EXIT 0</span><span><b>Silent-by-design.</b> The strongest objection to the headline: are these 166 <em>silent failures</em>, or routines allowed to no-op? Bucketed by title: <b>125 deliverable-required / 39 monitor-permitted / 2 ambiguous.</b> <b>Finding stands</b> &mdash; 125 to 39.</span></div>
+</div>
+
+<h2><span class="n">03</span> &nbsp;The measurement, in numbers</h2>
+<div class="tbl-scroll">
+<table>
+  <thead>
+    <tr><th>Measure</th><th class="num">Value</th><th>Note</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Runs ending <code>reason=done</code></td><td class="num">216</td><td>86.1% of window</td></tr>
+    <tr><td>&hellip;of those, zero artifacts</td><td class="num"><b class="hi">166</b></td><td><b>76.9% of every "done" run</b></td></tr>
+    <tr><td>Runs carrying &ge;1 artifact</td><td class="num"><b class="g">58</b></td><td>23.1% &mdash; the true delivered share</td></tr>
+    <tr><td>Dominant failure mode</td><td class="num">167/193</td><td>86.5% of failed runs</td></tr>
+    <tr><td>Modes with no MAST home</td><td class="num"><b class="hi">3 of 4</b></td><td>191/193 = 99.0%</td></tr>
+    <tr><td>Silent-by-design split</td><td class="num">125 / 39 / 2</td><td>deliverable-req / monitor / ambiguous</td></tr>
+    <tr><td>Artifact rate, 1&ndash;5 turns <span style="color:#5d7183">(window)</span></td><td class="num">1.4%</td><td>shallow runs deliver nothing</td></tr>
+    <tr><td>Artifact rate, 101+ turns <span style="color:#5d7183">(window)</span></td><td class="num">100.0%</td><td>gradient holds within-recipe too</td></tr>
+    <tr><td>Cron jobs erroring / disabled</td><td class="num"><b class="r">14 / 4</b></td><td>of 42 registered &middot; 6 402'd on 10-14</td></tr>
+    <tr><td>Spend on zero-artifact "done"</td><td class="num">$0.74</td><td>of $12.85 window total</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="test" style="margin-top:14px">
+  <div class="row"><span class="pill kill">VERIFIED</span><span><b>Correction log &mdash; this board was checked after it shipped.</b> The verifier caught 4 errors in the first version: the turn-depth table quoted whole-ledger figures under a window heading (C1); the dominant mode counted failure-coded runs (C2, 176&rarr;<b>167</b>); erroring cron jobs were undercounted (C3, 9&rarr;<b>14</b>); and <b>kill-test #4 ran but was not reported</b> (C4). All four are fixed above and recorded in the directive's Correction Log. The headline, the MAST gap and the ranking are unaffected.</span></div>
+  <div class="row"><span class="pill pass">RE-RUN</span><span><code>verify_claims_2026-10-15.py</code> recomputes every figure on this board from the live ledger and exits non-zero on any mismatch. It now <b>passes</b>.</span></div>
+</div>
+
+<h2><span class="n">04</span> &nbsp;The riskiest assumption &amp; its kill-test</h2>
+<div class="test">
+  <div class="row"><span class="pill kill">ASSUMPTION</span><span>The silent-completion gap is a finding about <b>the field</b>, not merely about this fleet's configuration. Kill-test #2 already cut the mode <em>names</em> down to FLEET-SPECIFIC; this is the stronger claim still standing.</span></div>
+  <div class="row"><span class="pill pass">KILL-TEST</span><span>Run this cycle's classifier against <b>MAST's own published traces</b> &mdash; already reachable through the datasets-server endpoint. One fetch, one classification pass. No new runs.</span></div>
+  <div class="row"><span class="pill kill">IF &ge;5%</span><span>MAST's traces contain silent completions &rarr; the taxonomy is incomplete for <b>the whole field</b>. Rank 1 is <b>under-claiming</b>.</span></div>
+  <div class="row"><span class="pill pass">IF &lt;5%</span><span>It is a property of <b>unattended, scheduled</b> operation specifically &mdash; MAST studies interactive teams with a grader waiting. Still a real, well-bounded finding.</span></div>
+  <div class="row"><span class="pill kill">ONLY KILLER</span><span>MAST's traces being unavailable or unclassifiable &mdash; and even then Rank 1 survives on its structural half, already verified against the published schema.</span></div>
+</div>
+
+<footer>
+  <b>Directive:</b> <code>fleet/directives/directive-2026-10-15.md</code><br>
+  <b>Kill-tests:</b> <code>killtest_external_value_2026-10-15.py</code> &middot; <code>killtest_portability_2026-10-15.py</code> &middot; <code>killtest_mast_gap_2026-10-15.py</code><br>
+  <b>External source:</b> MAST &mdash; "Why Do Multi-Agent LLM Systems Fail?" (arXiv:2503.13657v3), UC Berkeley &middot; dataset <code>mcemri/MAST-Data</code><br>
+  <b>Provenance:</b> every fleet figure above is computed from the live <code>runs.jsonl</code> this cycle, not carried from a prior snapshot. MAST figures are RETRIEVED from the arXiv HTML and the HuggingFace datasets-server endpoint.<br>
+  <b>Note:</b> <code>web_search</code> timed out on 5 consecutive attempts this cycle; all external retrieval routed through the Exa connector and one direct page fetch.
+</footer>
+
+</div>
+</body>
+</html>

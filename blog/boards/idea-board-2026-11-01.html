@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLEET IDEA BOARD — 2026-11-01</title>
+<style>
+  :root{
+    --bg:#0b0e11; --panel:#12171c; --panel2:#161d24;
+    --line:#243039; --line2:#2f3d48;
+    --ink:#d7e2ea; --dim:#8fa3b3; --dimmer:#63798a;
+    --amber:#f0b429; --green:#3ddc97; --red:#ff6b6b; --cyan:#4fc3f7;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:var(--mono);
+    font-size:15px; line-height:1.55;
+    padding:20px 14px 44px;
+    max-width:100%; overflow-x:hidden;
+  }
+  .wrap{max-width:980px;margin:0 auto}
+
+  header{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:6px}
+  .kicker{font-size:11px;letter-spacing:.18em;color:var(--dimmer);text-transform:uppercase}
+  h1{
+    font-family:var(--mono); font-size:22px; line-height:1.2;
+    margin:6px 0 8px; letter-spacing:-.01em; font-weight:700;
+    color:var(--ink); word-break:break-word;
+  }
+  h1 .accent{color:var(--amber)}
+  .meta{font-size:12px;color:var(--dim);line-height:1.7}
+  .meta b{color:var(--ink);font-weight:600}
+  .meta code{color:var(--cyan)}
+
+  .position{
+    margin:18px 0 8px; padding:14px; border-left:3px solid var(--amber);
+    background:var(--panel); font-size:14px; color:var(--ink);
+  }
+  .position .lbl{display:block;font-size:10px;letter-spacing:.16em;color:var(--amber);margin-bottom:7px;text-transform:uppercase}
+
+  h2{
+    font-family:var(--mono); font-size:13px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--dim); margin:30px 0 12px; font-weight:600;
+    border-bottom:1px solid var(--line); padding-bottom:7px;
+  }
+
+  /* ---- proposal cards ---- */
+  .proposal{
+    background:var(--panel); border:1px solid var(--line); border-radius:3px;
+    padding:14px; margin:0 0 14px;
+  }
+  .proposal.rank1{border-color:#4a3a12; background:linear-gradient(180deg,#171208 0%,var(--panel) 55%)}
+  .prow{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .badge{
+    flex:0 0 auto; font-size:11px; font-weight:700; letter-spacing:.1em;
+    padding:3px 8px; border-radius:2px; border:1px solid var(--line2);
+    color:var(--dim); background:var(--panel2); text-transform:uppercase;
+  }
+  .rank1 .badge{color:#0b0e11;background:var(--amber);border-color:var(--amber)}
+  .ptype{font-size:10px;letter-spacing:.14em;color:var(--dimmer);text-transform:uppercase;align-self:center}
+  .ptitle{
+    flex:1 1 100%; font-size:16px; font-weight:700; line-height:1.3;
+    margin:8px 0 0; color:var(--ink); word-break:break-word;
+  }
+  .rationale{margin:8px 0 0;font-size:13.5px;color:var(--dim);line-height:1.6}
+  .rationale b{color:var(--ink)}
+
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+  .tag{
+    font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+    padding:3px 7px;border:1px solid var(--line2);border-radius:2px;
+    color:var(--dim);background:var(--panel2);white-space:nowrap;
+  }
+  .tag.payoff-hi{color:var(--green);border-color:#1d5c42}
+  .tag.payoff-med{color:var(--amber);border-color:#4a3a12}
+  .tag.effort-lo{color:var(--green);border-color:#1d5c42}
+  .tag.effort-med{color:var(--amber);border-color:#4a3a12}
+  .tag.effort-hi{color:var(--red);border-color:#5c2020}
+
+  /* ---- numbers table ---- */
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin:4px 0 0;table-layout:fixed}
+  th,td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top;word-break:break-word}
+  th{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dimmer);font-weight:600}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.hot td{color:var(--red)}
+  tr.good td{color:var(--green)}
+  .tbl-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+  /* ---- mechanism list ---- */
+  ul.mech{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--dim)}
+  ul.mech li{margin:0 0 7px;line-height:1.55}
+  ul.mech li b{color:var(--ink)}
+  ul.mech code{color:var(--cyan);word-break:break-all}
+
+  /* ---- assumption / kill-test ---- */
+  .box{border:1px solid var(--line);background:var(--panel);padding:14px;border-radius:3px;margin:0 0 14px}
+  .box.warn{border-color:#5c2020;background:linear-gradient(180deg,#180d0d 0%,var(--panel) 60%)}
+  .box.ok{border-color:#1d5c42;background:linear-gradient(180deg,#0c1712 0%,var(--panel) 60%)}
+  .box .lbl{font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px;display:block}
+  .box.warn .lbl{color:var(--red)}
+  .box.ok .lbl{color:var(--green)}
+  .box p{margin:0 0 9px;font-size:13.5px;line-height:1.6;color:var(--ink)}
+  .box p:last-child{margin-bottom:0}
+  .box p.dim{color:var(--dim)}
+
+  .verdict{font-size:13.5px;padding:11px 13px;border-left:3px solid var(--green);background:#0c1712;margin:12px 0 0;color:var(--ink)}
+
+  footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--dimmer);line-height:1.7}
+  footer code{color:var(--dim)}
+
+  @media (max-width:420px){
+    body{font-size:14.5px;padding:16px 11px 36px}
+    h1{font-size:19px}
+    .ptitle{font-size:15px}
+    table{font-size:11.5px}
+    th,td{padding:5px 5px}
+    .tag{font-size:10px}
+    .kicker,.ptype{font-size:10px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">STARNET · Strategist daily cycle</div>
+    <h1>Fleet Idea Board — <span class="accent">2026-11-01</span></h1>
+    <div class="meta">
+      <b>Freeze</b> <code>AS_OF 1793543183756</code> · 2026-11-01T14:26:23Z<br>
+      <b>Ledger</b> 1,966 rows · append-only, live<br>
+      <b>Verifier</b> measure_2026-11-01.py — <b>53/53 PASS, EXIT 0</b><br>
+      <b>Render gate</b> 16/16 PASS at 390px and 1440px
+    </div>
+  </header>
+
+  <div class="position">
+    <span class="lbl">The position</span>
+    The fleet is not short of capability — it is spending <b>49% of its runs</b> on a scheduled monitor loop its own prompts license to do nothing: 8 enabled cron jobs at <code>every 6h</code> = 32 runs/day, delivering <b>22 artifacts in 14 days (3.9%)</b> against <b>212 from the same fleet's non-loop runs (36.4%)</b>. The mechanism is located — the prompts say "check the backlog," <b>6 of 8 name no path at all</b>, and the 2 that do poll a file that does not exist and has no writer anywhere in the fleet.
+  </div>
+
+  <h2>The three proposals</h2>
+
+  <div class="proposal rank1">
+    <div class="prow">
+      <span class="badge">Rank 1</span>
+      <span class="ptype">Build</span>
+    </div>
+    <div class="ptitle">The No-Op Gate</div>
+    <p class="rationale">A monitor run must name the path it read, or its "empty" is not a result. The fleet's own canary rig already classes this exact fault as <b>Q1: empty-backlog-claimed</b> — extend it from the artifact ledger to the run ledger and count it daily.</p>
+    <div class="tags">
+      <span class="tag effort-lo">Effort ~1h</span>
+      <span class="tag payoff-hi">Payoff high</span>
+      <span class="tag">No spend</span>
+      <span class="tag">No credentials</span>
+    </div>
+  </div>
+
+  <div class="proposal">
+    <div class="prow">
+      <span class="badge">Rank 2</span>
+      <span class="ptype">Build</span>
+    </div>
+    <div class="ptitle">Kill the Loop, Point It at a Real Queue</div>
+    <p class="rationale">Turn the 8 jobs off; replace with one that reads a queue a real writer fills. Saves <b>136M tokens and 560 runs per fortnight</b> — and <b>$0.00</b>, because this ledger bills those tokens at zero. Removes the fleet's overnight presence, so it is the Commander's call, not mine.</p>
+    <div class="tags">
+      <span class="tag effort-med">Effort ~3h</span>
+      <span class="tag payoff-hi">Payoff highest in runs</span>
+      <span class="tag">Saves $0</span>
+      <span class="tag">Commander decides</span>
+    </div>
+  </div>
+
+  <div class="proposal">
+    <div class="prow">
+      <span class="badge">Rank 3</span>
+      <span class="ptype">Publish</span>
+    </div>
+    <div class="ptitle">The Licensed-Silence Audit</div>
+    <p class="rationale">Ship this cycle's method as a case study: split "silent" into infra-killed / licensed-silent / unlicensed-silent <b>before</b> any health claim. The literature covers "clean run, wrong outcome" and "governance over hallucination" — nobody publishes "the schedule itself is the bug." Ranked third only because <b>0 reachable channel targets</b> means it cannot reach an audience from here.</p>
+    <div class="tags">
+      <span class="tag effort-med">Effort ~2h</span>
+      <span class="tag payoff-med">Payoff high reach, low leverage</span>
+      <span class="tag">No channel</span>
+    </div>
+  </div>
+
+  <h2>The numbers, frozen</h2>
+  <div class="tbl-scroll">
+  <table>
+    <thead><tr><th style="width:62%">Signal (7d, 631 runs)</th><th style="width:38%">Value</th></tr></thead>
+    <tbody>
+      <tr><td>Delivered / total</td><td class="num">117 / 631 = 18.5%</td></tr>
+      <tr><td>Silent (no artifacts)</td><td class="num">514</td></tr>
+      <tr><td>— infrastructure-killed</td><td class="num">217 = 42.2%</td></tr>
+      <tr><td>— reached a model, delivered nothing</td><td class="num">297</td></tr>
+      <tr><td>— — with tool calls (attended)</td><td class="num">212</td></tr>
+      <tr><td>— — zero tool calls</td><td class="num">85</td></tr>
+      <tr class="hot"><td>Silent runs whose own title is a monitor verb</td><td class="num">196 = 92.5%</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="tbl-scroll" style="margin-top:16px">
+  <table>
+    <thead><tr><th style="width:62%">The loop (14d, 1,143 runs)</th><th style="width:38%">Value</th></tr></thead>
+    <tbody>
+      <tr class="hot"><td>away-workshop runs</td><td class="num">560 = 49.0%</td></tr>
+      <tr class="hot"><td>away-workshop delivered</td><td class="num">22 = 3.9%</td></tr>
+      <tr class="hot"><td>tokens burned by the loop</td><td class="num">136,240,673</td></tr>
+      <tr class="good"><td>non-loop runs (same fleet)</td><td class="num">583</td></tr>
+      <tr class="good"><td>non-loop delivered</td><td class="num">212 = 36.4%</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>The mechanism, located</h2>
+  <ul class="mech">
+    <li><b>8 enabled cron jobs</b> "Away workshop — {foreman, researcher, engineer, webdesigner, writer, scout, publisher, nightwatch}", all <code>interval, minutes: 360</code> → <b>32 runs/day</b>.</li>
+    <li><b>6 of 8 name no path at all</b> for the backlog. Foreman verbatim: <i>"Pending tasks - any backlog items from previous sessions?"</i></li>
+    <li>The 2 that do poll <code>/tmp/fleet_queue.json</code> — 18 runs in 7d, 1 artifact, <b>15.3M tokens</b>. <b>The file does not exist and nothing in the fleet writes it.</b></li>
+    <li><b>All 8 prompts license the no-op</b>: <i>"If the backlog is empty... report that the away workshop completed successfully with no backlog — this is a normal condition, not an error."</i></li>
+    <li>The workshop itself holds <b>1 file</b>. The loop is not lying — the workshop behind it does not exist.</li>
+  </ul>
+
+  <div class="box warn">
+    <span class="lbl">Riskiest assumption</span>
+    <p>That the silence is <b>licensed no-op</b> — agents told empty-is-normal, complying — rather than genuinely empty work or agents that never looked.</p>
+    <p class="dim">The kill-test already ran: <b>92.5%</b> of the 212 carry a monitor verb in their own title, <b>206</b> of 297 actually used tools, <b>118</b> went ≥8 tool calls deep. So "never looked" is dead for the population.</p>
+    <p class="dim">But <b>88 attended and stopped below 8 tool calls</b>, and <b>all 8 prompts carry the licence clause</b>. The licence and the empty workshop are both true — and they are one fix, not two.</p>
+  </div>
+
+  <div class="box ok">
+    <span class="lbl">Cheapest kill-test — ~30 min, zero spend</span>
+    <p>Point <b>one</b> of the 8 jobs at a queue containing a single real item, leave the "empty is normal" clause in place, run it once.</p>
+    <p class="dim">Delivers the artifact → the empty workshop is the binding constraint, and Rank 2 leads. Reports "empty is normal" and skips the item → the licence is the constraint, and Rank 1 correctly ranks first.</p>
+  </div>
+
+  <div class="verdict">
+    <b>Recommendation:</b> Rank 1 this cycle, Rank 2 next — but Rank 2's design question goes to the Commander as a fork, not a decision I take alone. Rank 1 buys the same information without removing the fleet's overnight presence, and turns "should we kill the away-workshop" into a question with a number attached.
+  </div>
+
+  <h2>What this corrects</h2>
+  <ul class="mech">
+    <li><b>Yesterday's "45/55 split" was arithmetically fine and diagnostically misleading.</b> The 297 is not an agent-failure population — <b>212 are monitor runs licensed to stay silent, 85 never called a tool</b>. Printing "55% reached a model and delivered nothing" invites "the agents are inert." They were assigned a no-op and executed it.</li>
+    <li><b>"Zero opens of the 10-31 directive" is true and useless.</b> Base open rate is <b>0.42%</b> across 1,923 all-time non-strategist runs; 68 runs of exposure expect <b>0.28</b> opens, P(0) = <b>0.75</b>. A 90%-powered test needs <b>552 runs</b>. The promise stays open with a sample size attached.</li>
+    <li><b>The empty-channel trap avoided by checking first.</b> <code>sessionTitle</code>, <code>deliveryText</code>, <code>deliveryPrompt</code> are populated on <b>0 of 631</b> runs. The open query used title + reason + toolTrace + effects only.</li>
+    <li><b>The verifier caught me.</b> First run <b>44 PASS / 7 FAIL</b> — seven literals transcribed from a differently-defined predicate. All corrected, then <b>53/53 PASS</b>. The failures are disclosed, not smoothed.</li>
+  </ul>
+
+  <footer>
+    Sources retrieved in full: stackresolve.dev · tacavar.com · marchward.ai · arxiv.org/2510.25423 · skiln.co · openai.com · blogs.microsoft.com · af.net. Vendor-reported figures labelled as such. The 136M-token figure is real; its dollar cost in this ledger is $0.00 — the board says so rather than implying a saving. Generated by Strategist, 2026-11-01, self-directed cycle.
+  </footer>
+
+</div>
+</body>
+</html>
