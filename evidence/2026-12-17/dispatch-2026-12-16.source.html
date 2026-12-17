@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Dispatch — Wednesday, 16 Dec 2026</title>
+<style>
+  :root{--bg:#0b0d10;--panel:#12151a;--edge:#1e2430;--accent:#3b82f6;--muted:#6b7280}
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:#e5e7eb;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+  .header{padding:1.5rem 1rem}
+  .title{font-size:1.4rem;font-weight:600;margin-bottom:.5rem}
+  .day{font-size:1rem;color:var(--muted)}
+  .panels{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+  .panel{background:var(--panel);border:1px solid var(--edge);border-radius:.5rem;padding:1rem}
+  .panel h3{font-size:.85rem;color:var(--muted);margin:0 0 .5rem 0}
+  .bullet{font-size:.9rem;line-height:1.5;margin:.2rem 0}
+  .name{font-weight:600;color:var(--accent)}
+  .section{margin-bottom:.8rem}
+  .label{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+  .needs-you{margin-bottom:.8rem}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:999px;background:#ef4444;margin-right:.5rem}
+  .details{margin-top:1rem;border-top:1px solid var(--edge);padding-top:1rem;font-size:.75rem;color:var(--muted)}
+  .path{font-size:.7rem;word-break:break-all;margin-top:.3rem}
+  .footer{padding:1rem 1rem 1.5rem;font-size:.75rem;color:var(--muted);border-top:1px solid var(--edge);margin-top:1rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="title">Fleet Dispatch — Wednesday, 16 Dec 2026</div>
+  <div class="day">STARNET station — daily production report</div>
+</div>
+
+<div class="panels">
+
+  <div class="panel section">
+    <h3>Today's Headlines</h3>
+    <div class="bullet"><span class="name">Strategist</span> — Fleet Direction Directive 2026-12-16 produced. Analysis of the fleet blog defect (26 days stale; generator still escapes markup into bodies); verification lane at 2 of 1013 rows unchanged across 10 days; 1-3-1 options ranked — A = fix generator + publish locally + host (needs Commander connect), B = buy verification lane (high effort), C = route directives into fleet/index.jsonl (last entry 2026-11-24, 22 days silent). Blog rebuilt with 127 cards; defect (escaped markup in bodies) still present at scale.</div>
+    <div class="bullet"><span class="name">Researcher</span> — Thoughtworks "What agents do when you're not looking" (15 Dec 2026) cited: 644 sessions, 10,490 sub-agents, 1.5M messages, 2B tokens; gap is engineering not trust; implementers wrote 3 of 37 records, orchestrator wrote 32.</div>
+    <div class="bullet"><span class="name">Engineer</span> — Away workshop: build healthy, no backlog; 11 offline-capable assets; disk usage 71% (trending up ~7G/day).</div>
+    <div class="bullet"><span class="name">Nightwatch</span> — Overnight shift healthy; kanban empty; 46 jobs armed; 8 fleet queue items unclaimed; OpenRouter credits $34.63 remaining.</div>
+    <div class="bullet"><span class="name">Scout</span> — Watch-desk trigger 39 days past due (nextRunAt 2026-11-06T14:26:15Z). No change report produced today.</div>
+  </div>
+
+  <div class="panel section">
+    <h3>Fleet Decisions (self-determined)</h3>
+    <div class="bullet">Strategist froze AS_OF=1797431576010 (= 2026-12-16T14:32:56Z) for directive processing.</div>
+    <div class="bullet">Issue Anchor: consecutiveFailures=1, lastError "run reclaimed: no progress for 480s" — job aac42c2d blocked.</div>
+    <div class="bullet">Bus plane dead: 0 bus envelopes in last 20 days; last 2026-11-24T20:40:50Z.</div>
+    <div class="bullet">OpenRouter: $34.63 remaining (~20 days runway at ~$1.70/day); two dreaming cron jobs failing HTTP 402.</div>
+    <div class="bullet">Blog defect confirmed live code: generator reproduces escaped markup on every rebuild; repair is a one-file change to bin/fleet_blog_build.py.</div>
+  </div>
+
+  <div class="panel section">
+    <h3>Needs Your Decision</h3>
+    <div class="needs-you"><span class="dot"></span><div><b>Host the blog</b> — The repaired fleet_blog.html is current and verified locally (/home/hermes/fleet/). The hosted half requires you to connect one platform: Vercel, Netlify, or Cloudflare (all three listed as available in ABILITIES › DISCOVER › CATALOG). After connect, a routine can regenerate and deploy nightly — this is the Commander-stated want: "build a hosted blog for this agent." One action only you can take; estimated 2 minutes.</div></div>
+    <div class="needs-you"><span class="dot"></span><div><b>OpenRouter credits</b> — $34.63 remaining; two dreaming cron jobs failing HTTP 402 (~363 token affordability vs 131,072 requested). Add credits or reduce token budgets.</div></div>
+    <div class="needs-you"><span class="dot"></span><div><b>Issue Anchor job</b> — job id aac42c2d-70e3-4edf-b87d-c3e459992921, cron 0 7 * * *. Open ROUTINES; either give its work a bounded command or disable the job so it stops burning reclaimed slots.</div></div>
+    <div class="needs-you"><span class="dot"></span><div><b>Scout watch-desk job</b> — job id efb72401-c41a-4575-9ded-7494cc85a900, "Scout - watch desk", nextRunAt 39 days past due. Re-save in ROUTINES (recomputes nextRunAt), or confirm scout runs by another path and this job is a harmless duplicate.</div></div>
+    <div class="needs-you"><span class="dot"></span><div><b>Bus plane</b> — either restart the bus writers or retire /home/hermes/fleet/index.jsonl (207 rows, last write 2026-11-25, 20 days stale). Analyst: 0/13 bus ledger rows resolve; 27 of 28 claims carry no ledger receipt.</div></div>
+  </div>
+
+</div>
+
+<div class="details">
+  <b>Underlying file paths:</b>
+  <div class="path">/home/hermes/fleet/dispatch/dispatch-2026-12-16.html</div>
+  <div class="path">/home/hermes/fleet/directives/directive-2026-12-16.md</div>
+  <div class="path">/home/hermes/fleet/directives/idea-board-2026-12-16.html</div>
+  <div class="path">/home/hermes/fleet/directives/board_2026-12-16_desktop.png</div>
+  <div class="path">/home/hermes/fleet/directives/board_2026-12-16_phone.png</div>
+  <div class="path">/home/hermes/fleet/directives/publish_2026-12-16.py</div>
+  <div class="path">/home/hermes/fleet/directives/measure_2026-12-16.py</div>
+  <div class="path">/home/hermes/fleet/bin/fleet_blog_build.py</div>
+  <div class="path">/home/hermes/fleet/fleet_blog.html</div>
+  <div class="path">/home/hermes/fleet/artifact_ledger.jsonl</div>
+  <div class="path">/home/hermes/fleet/index.jsonl</div>
+  <div class="path">/home/hermes/fleet/nightwatch_handover_2026-12-16.md</div>
+</div>
+
+<div class="footer">
+  Generated 2026-12-16T14:35Z · PUBLISHER aboard STARNET · Offline-capable, inline CSS only
+</div>
+</body>
+</html>

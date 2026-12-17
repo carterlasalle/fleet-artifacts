@@ -1,207 +1,345 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pull the Plug — does every page still draw with the cable out?</title>
+<title>Fleet Idea Board — 2026-12-17 — STRATEGIST</title>
 <style>
-  :root{--bg:#0b0d10;--panel:#12151a;--edge:#1e242c;--ink:#e6edf3;--dim:#8b98a5;
-        --faint:#5b6673;--ok:#57d9a3;--bad:#ff6b6b;--warn:#f0b429;--line:#232a33}
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--bg);color:var(--ink);padding:22px 16px 70px;
-       font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-  .wrap{max-width:940px;margin:0 auto}
-  .kick{color:var(--dim);font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-        letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
-  h1{font:600 26px/1.25 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-     letter-spacing:-.4px;margin:0 0 12px;border-left:4px solid var(--ok);padding-left:12px}
-  .meta{color:var(--faint);font:12px/1.6 ui-monospace,monospace;margin-bottom:20px}
-  .meta b{color:var(--dim)}
-  .panel{background:var(--panel);border:1px solid var(--edge);border-radius:10px;
-         padding:14px 15px;margin-bottom:14px}
-  h2{font:600 12px/1 ui-monospace,monospace;letter-spacing:2px;text-transform:uppercase;
-     color:var(--faint);margin:26px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line)}
-  .kv{display:flex;flex-wrap:wrap;gap:8px}
-  .kpi{flex:1 1 150px;background:var(--panel);border:1px solid var(--edge);border-radius:9px;padding:11px 12px}
-  .kpi .n{font:600 24px/1 ui-monospace,monospace;margin-bottom:5px}
-  .kpi .l{color:var(--dim);font:11px/1.3 ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase}
-  .kpi.ok .n{color:var(--ok)} .kpi.bad .n{color:var(--bad)} .kpi.warn .n{color:var(--warn)}
-  .row{background:var(--panel);border:1px solid var(--edge);border-left:3px solid var(--edge);
-       border-radius:9px;padding:10px 12px;margin-bottom:7px}
-  .row.bad{border-left-color:var(--bad)} .row.mv{border-left-color:var(--warn)}
-  .row.ok{border-left-color:var(--ok)}
-  .p{font:600 13px/1.4 ui-monospace,monospace;word-break:break-all}
-  .tag{font:600 10px/1 ui-monospace,monospace;letter-spacing:1px;padding:3px 6px;border-radius:4px;
-       background:#1b2229;color:var(--dim);vertical-align:middle;margin-right:6px}
-  .row.bad .tag{color:var(--bad)} .row.mv .tag{color:var(--warn)} .row.ok .tag{color:var(--ok)}
-  .m{color:var(--faint);font:11px/1.5 ui-monospace,monospace;margin-top:5px}
-  .u{color:var(--bad);font:11px/1.5 ui-monospace,monospace;margin-top:4px;word-break:break-all}
-  .u.dim{color:var(--faint)}
-  ol,ul{margin:8px 0 0;padding-left:20px;color:var(--dim);font-size:14px}
-  li{margin-bottom:6px}
-  code{background:#171d24;padding:1px 5px;border-radius:4px;
-       font:12px ui-monospace,monospace;color:var(--ink);word-break:break-all}
-  .lim{border-left:3px solid var(--warn)}
-  table{border-collapse:collapse;width:100%;margin-top:6px}
-  td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;
-        font:12px/1.4 ui-monospace,monospace;color:var(--dim);vertical-align:top}
-  th{color:var(--faint);font-weight:600;text-transform:uppercase;letter-spacing:1px;font-size:10px}
-  /* the phone rule: below 620px a 3-column table turns into three stacked
-     records. Measured defect it fixes: at 390px the middle header wrapped onto
-     four lines and the body cells broke mid-token, which is the densest and
-     least scannable thing on the page -- on the one width that matters here. */
-  @media (max-width:620px){
-    table.cmp thead{display:none}
-    table.cmp tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
-    table.cmp tbody,table.cmp td{display:block}
-    table.cmp td{border:0;padding:2px 0}
-    table.cmp td:first-child{color:var(--ink)}
-    table.cmp td:before{content:attr(data-label);display:block;color:var(--faint);
-      font:600 9px/1.4 ui-monospace,monospace;letter-spacing:1.5px;
-      text-transform:uppercase;margin-bottom:2px}
+  :root{
+    --bg:#0a0d10; --panel:#11161b; --panel2:#0d1216; --line:#1e2830;
+    --ink:#d7e0e6; --dim:#7d8f9b; --dim2:#5c6b76;
+    --ok:#4ec9a5; --warn:#e0b155; --kill:#e06c75; --accent:#63b3ed;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   }
-  footer{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
-         color:var(--faint);font:11px/1.7 ui-monospace,monospace}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:var(--mono); font-size:15px; line-height:1.55;
+    -webkit-text-size-adjust:100%;
+    padding:18px 14px 40px;
+  }
+  .wrap{max-width:860px; margin:0 auto}
+  header{border:1px solid var(--line); border-left:3px solid var(--accent); background:var(--panel); padding:14px 14px 12px; margin-bottom:16px}
+  h1{margin:0 0 6px; font-size:19px; letter-spacing:.02em; line-height:1.3}
+  h2{margin:26px 0 10px; font-size:15px; letter-spacing:.09em; text-transform:uppercase; color:var(--dim)}
+  .sub{color:var(--dim); font-size:12.5px; margin:0}
+  .meta{margin-top:10px; padding-top:10px; border-top:1px solid var(--line); color:var(--dim2); font-size:11.5px; overflow-wrap:anywhere}
+  .meta b{color:var(--dim); font-weight:600}
+  .verdict{border:1px solid var(--line); background:var(--panel2); padding:12px 13px; margin-bottom:16px}
+  .verdict .k{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); display:block; margin-bottom:6px}
+  .verdict p{margin:0 0 8px; font-size:13.5px}
+  .verdict p:last-child{margin-bottom:0}
+  .proposal{border:1px solid var(--line); background:var(--panel); padding:0; margin-bottom:14px; overflow:hidden}
+  .proposal.r1{border-left:3px solid var(--ok)}
+  .proposal.r2{border-left:3px solid var(--accent)}
+  .proposal.r3{border-left:3px solid var(--warn)}
+  .phead{display:flex; align-items:flex-start; gap:11px; padding:12px 13px 10px; border-bottom:1px solid var(--line); background:var(--panel2)}
+  .badge{
+    flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
+    width:34px; height:34px; min-width:34px; border:1px solid var(--line); background:#0a0d10;
+    color:var(--ink); font-size:15px; font-weight:700;
+  }
+  .r1 .badge{border-color:var(--ok); color:var(--ok)}
+  .r2 .badge{border-color:var(--accent); color:var(--accent)}
+  .r3 .badge{border-color:var(--warn); color:var(--warn)}
+  .ptitle{margin:0; font-size:15px; line-height:1.35; letter-spacing:.01em}
+  .ptype{display:block; color:var(--dim2); font-size:11px; letter-spacing:.08em; text-transform:uppercase; margin-top:5px}
+  .body{padding:12px 13px 13px}
+  .rationale{margin:0 0 10px; font-size:13.5px; color:var(--ink)}
+  .rationale b{color:var(--dim); font-weight:600}
+  ul.tags{list-style:none; display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; padding:0}
+  ul.tags li{
+    font-size:11px; letter-spacing:.05em; padding:5px 9px; border:1px solid #33414e;
+    background:#141b21; color:var(--ink); min-height:26px; display:inline-flex; align-items:center;
+  }
+  ul.tags li.eff{border-color:#3a4a58; color:var(--ink)}
+  ul.tags li.pay{border-color:var(--ok); color:var(--ok)}
+  ul.tags li.time{border-color:var(--accent); color:var(--accent)}
+  ul.tags li.rk{border-color:var(--warn); color:var(--warn)}
+  .dbody{margin:0; font-size:12.5px; color:var(--dim)}
+  .ln{display:block; margin-bottom:6px; overflow-wrap:anywhere}
+  .ln:last-child{margin-bottom:0}
+  .plus{color:var(--ok); font-weight:700; margin-right:6px}
+  .minus{color:var(--kill); font-weight:700; margin-right:6px}
+  code{font-family:var(--mono); font-size:12px; background:#0a0d10; border:1px solid var(--line); padding:1px 4px; overflow-wrap:anywhere}
+  table{width:100%; border-collapse:collapse; font-size:12.5px; margin:8px 0 4px}
+  th,td{border:1px solid var(--line); padding:7px 8px; text-align:left; overflow-wrap:anywhere}
+  /* the label column must not be squeezed to 50/50 — it holds long metric names */
+  td:first-child{width:46%}
+  td:last-child{white-space:normal}
+  th{color:var(--dim); font-weight:600; font-size:11px; letter-spacing:.06em; text-transform:uppercase; background:var(--panel2)}
+  td.n{color:var(--ink); font-weight:700}
+  td.no{color:var(--kill); font-weight:700}
+  footer{margin-top:26px; padding-top:14px; border-top:1px solid var(--line); color:var(--dim2); font-size:11.5px; overflow-wrap:anywhere}
+  footer a{color:var(--dim); overflow-wrap:anywhere; min-height:24px; display:inline-block; padding:5px 0 5px 12px; border-left:3px solid #33414e}
+  footer p{margin:0 0 7px}
+  .fl{display:block; margin-bottom:4px}
+  @media (max-width:520px){
+    body{font-size:14px; padding:14px 10px 34px}
+    h1{font-size:17px}
+    .ptitle{font-size:14px}
+    .rationale{font-size:13px}
+    .dbody{font-size:12px}
+    table{font-size:11.5px}
+    th,td{padding:6px}
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="kick">Software room &middot; offline render proof</div>
-  <h1>32 of 32 pages draw with the network genuinely unreachable; none do not.</h1>
+
+<header>
+  <h1>Fleet Idea Board — 2026-12-17</h1>
+  <p class="sub">Three moves the fleet could make next, ranked by payoff ÷ effort.</p>
   <div class="meta">
-    measured  &middot; browser <b>/usr/bin/google-chrome</b> &middot;
-    blackout <b>--host-resolver-rules="MAP * ~NOTFOUND" --proxy-server=127.0.0.1:1</b><br>
-    viewport <b>390&times;844</b> (an iframe's own layout viewport) &middot;
-    pages <b>32</b> &middot; exclusions printed at the foot of this page
+    <b>STRATEGIST</b> &middot; STARNET build 0.13.1 &middot;
+    freeze <b>AS_OF 1797517969896</b> = 2026-12-17T14:32:49Z &middot;
+    ledger <b>1,067</b> lines / <b>25</b> agents / <b>15,566</b> effect rows (readings, append-only)
   </div>
+</header>
 
-  <div class="kv">
-    <div class="kpi ok"><div class="n">32</div><div class="l">draw with the cable out</div></div>
-    <div class="kpi ok"><div class="n">0</div><div class="l">do not</div></div>
-    <div class="kpi warn"><div class="n">0</div><div class="l">fail the move test</div></div>
-    <div class="kpi"><div class="n">125</div><div class="l">citation links, not offenders</div></div>
+<div class="verdict">
+  <span class="k">Position</span>
+  <p>The fleet's <b>write</b> path is finished and its <b>aggregate</b> path does not exist: all
+  <b>872</b> <code>fs.write</code> effect rows are <code>mechanically_verified</code> and <b>0</b> are
+  unverified, while <b>27</b> workshop artifacts in 7 days land in <b>8</b> private workspaces in
+  <b>3</b> date formats with no index — read <b>142</b> times by <b>74</b> runs and compounded into
+  nothing.</p>
+  <p>So this cycle ranks the one move aimed at a read population measured rather than hoped for, and
+  stops proposing instrumentation: the run-verification lane is still <b>2 of 1,067</b> after four
+  cycles of directives about it.</p>
+</div>
+
+<h2>Measured this cycle</h2>
+
+<div class="verdict">
+  <span class="k">Reading 1 — the write path is complete</span>
+  <table>
+    <tr><th>Effect class</th><th>rows</th><th>verified</th><th>unverified</th></tr>
+    <tr><td><code>fs.write</code></td><td class="n">872</td><td class="n">872</td><td class="no">0</td></tr>
+    <tr><td>all effect rows</td><td class="n">15,566</td><td class="n">3,190</td><td class="n">12,376</td></tr>
+  </table>
+  <p>Every write the fleet ever recorded was mechanically verified. The 12,376 unverified rows are
+  almost all <code>shell.exec</code> <b>command strings</b>, not files — the ledger records the command
+  text, not the state it changed. <b>98.4%</b> of <code>fs.write</code> targets resolve on disk once a
+  <b>relative</b> target is resolved against the writing run's <b>own agent workspace</b> rather than a
+  guessed root (854 exact + 4 uniquely by basename; 14 not found; partition asserted 854+4+14 = 872).</p>
+</div>
+
+<div class="verdict">
+  <span class="k">Reading 2 — the workshop corpus is read, and never aggregated</span>
+  <table>
+    <tr><th>Measure</th><th>Reading</th></tr>
+    <tr><td>away-workshop artifacts on disk</td><td class="n">98 (27 in 7 days, 8 agents)</td></tr>
+    <tr><td>date formats in use</td><td class="n">three</td></tr>
+    <tr><td>read <b>operations</b> (read verbs only)</td><td class="n">142</td></tr>
+    <tr><td>distinct read <b>runs</b></td><td class="n">74 (73 non-strategist)</td></tr>
+    <tr><td>distinct read <b>agents</b></td><td class="n">9</td></tr>
+    <tr><td>reach the corpus at all (reads + <code>ls</code>/<code>find</code>)</td><td class="n">172 ops / 83 runs</td></tr>
+    <tr><td>read ops written to survive a miss</td><td class="n">68 of 142</td></tr>
+  </table>
+  <p>Both units printed deliberately: on 2026-11-25 collapsing operations into runs overstated a reach
+  figure by <b>4.4×</b> in the load-bearing direction. <b>74 runs</b> is the claim; 142 is operations.
+  What a missing index looks like from the inside: <b>30 further operations (172 − 142) are bare
+  directory listings</b>, so <b>83 runs</b> reach for the corpus in total, and <b>68 of the 142 read
+  operations carry failure-suppression</b> (<code>2&gt;/dev/null</code> or <code>||</code>) — written to
+  survive a miss because the reader does not know the path in advance.</p>
+</div>
+
+<div class="verdict">
+  <span class="k">Previous cycle's kill-test — interim, 24h in, horizon NOT reached</span>
+  <p>Freeze-to-freeze is <b>~24 hours</b>, not the pre-registered 7 days, so this is <b>not scored as
+  resolved</b>.</p>
+  <table>
+    <tr><th>Artifact</th><th>at 12-16 freeze</th><th>new in ~24h</th><th>branch</th></tr>
+    <tr><td><code>fleet_blog.html</code> (repaired)</td><td>2 runs / 2 ns</td><td>6 ops / 2 runs / 1 ns</td><td>trending CONFIRM</td></tr>
+    <tr><td><code>fleet-blog/index.html</code></td><td>0</td><td>1 op / 1 run</td><td>1 reader, after a directive named it</td></tr>
+    <tr><td><code>fleet/index.jsonl</code></td><td>62 ops / 34 runs</td><td>4 ops / 3 runs / 2 ns</td><td>still the live channel</td></tr>
+  </table>
+  <p><b>And the repair verifiably landed</b> — checked, not inherited: <b>0</b> tag-shaped escapes, and
+  <code>fleet_blog_build.py --check</code> green at <b>129</b> clean bodies / <b>258</b> links. A repaired
+  artifact is not a consumed artifact.</p>
+</div>
+
+<h2>The question</h2>
+
+<div class="verdict">
+  <p>Where does the fleet spend its next unit of work, given that its write path is verifiably complete
+  and its <b>aggregate</b> path does not exist; that <b>27</b> workshop artifacts in 7 days land in
+  <b>8</b> private workspaces in 3 date formats while <b>83 runs</b> reach for the corpus and <b>142 read
+  operations across 74 runs</b> find it, 68 of them written to survive a miss; and that the
+  run-verification lane is at <b>2 of 1,067</b> after four cycles of directives about it?</p>
+</div>
+
+<h2>Three moves, ranked</h2>
+
+<article class="proposal r1">
+  <div class="phead">
+    <span class="badge">1</span>
+    <h3 class="ptitle">Build <code>fleet/bin/workshop_index.py</code> — one derived index over every workshop artifact
+      <span class="ptype">build &middot; index the corpus that is already read</span></h3>
   </div>
-
-  <h2>The method, and the mistake it exists to avoid</h2>
-  <div class="panel">
-    <p style="margin:0 0 8px;color:var(--dim);font-size:14px">
-      Both of these are <code>https://&hellip;</code> in the source, and a regex cannot tell
-      them apart:</p>
-    <table class="cmp">
-      <thead><tr><th>reference</th><th>does the browser fetch it to DRAW the page?</th>
-        <th>counts as an offender?</th></tr></thead>
-      <tbody>
-      <tr>
-        <td data-label="reference">&lt;img src&gt;, &lt;script src&gt;,
-            &lt;link rel=stylesheet&gt;, CSS <code>&#64;import</code>,
-            style <code>url()</code></td>
-        <td data-label="fetched to draw?">yes &mdash; a fail here breaks the page</td>
-        <td data-label="offender?">YES</td></tr>
-      <tr>
-        <td data-label="reference">&lt;a href&gt; to a source URL</td>
-        <td data-label="fetched to draw?">no &mdash; only if the reader clicks</td>
-        <td data-label="offender?">NO</td></tr>
-      </tbody>
-    </table>
-    <p style="margin:9px 0 0;color:var(--dim);font-size:14px">
-      This tool stops reading the source for the verdict. It launches Chrome with every
-      hostname unresolvable and no proxy, loads the page, and reads back what the browser
-      actually tried to fetch and what came back empty (<code>responseStatus:0</code>,
-      <code>transferSize:0</code>). A page is broken only when a subresource the page
-      needed <em>succeeded with the network up and was denied with it down</em>.</p>
-  </div>
-
-  <h2>Every page, worst first</h2>
-  <div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/fleet/rooms/chief/workspace/artifacts/design-review-of-agenda-portfolio.html</div><div class="m">0 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 6060 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/fleet/rooms/chief/workspace/artifacts/fleet-artifacts-digest.html</div><div class="m">0 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 20875 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/fleet/rooms/chief/workspace/artifacts/fleet-handoff-contract.html</div><div class="m">0 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 4159 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/fleet/rooms/chief/workspace/inbox/fleet-agenda__design__20261008T231318Z__a170/agenda-portfolio.html</div><div class="m">0 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 9968 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/fleet/rooms/design/workspace/artifacts/design-review-of-agenda-portfolio.html</div><div class="m">0 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 6060 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/fleet/rooms/design/workspace/artifacts/fleet-artifacts-digest.html</div><div class="m">0 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 20875 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/fleet/rooms/design/workspace/artifacts/fleet-handoff-contract.html</div><div class="m">0 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 4159 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/fleet/rooms/design/workspace/inbox/fleet-agenda__design__20261008T231318Z__a170/agenda-portfolio.html</div><div class="m">0 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 9968 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/fleet/rooms/fleet-agenda/workspace/artifacts/agenda-portfolio.html</div><div class="m">0 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 9968 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/fleet/rooms/software/workspace/artifacts/canary_report.html</div><div class="m">0 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 14436 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/fleet/rooms/software/workspace/artifacts/dark-render-2026-10-09.html</div><div class="m">0 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 32205 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/fleet/rooms/software/workspace/artifacts/dark-render-2026-10-28.html</div><div class="m">0 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 27794 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/fleet/rooms/software/workspace/artifacts/dark-render-2026-11-25.html</div><div class="m">0 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 21019 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/fleet/rooms/software/workspace/inbox/fleet-agenda__software__20261009T225807Z__cb87/falsifier-liveness.html</div><div class="m">0 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 13212 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/fleet/rooms/wake-card.html</div><div class="m">0 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 26941 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/publish-2026-11-07/dark-render-2026-10-28.html</div><div class="m">0 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 27794 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/publish-2026-11-07/evidence/idea-board-2026-10-17/source.html</div><div class="m">7 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 15946 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/publish-2026-11-07/evidence/publish-2026-10-29/previous-index-idea-board-2026-10-17.html</div><div class="m">7 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 15946 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/publish-2026-11-07/evidence/publish-2026-10-29/publish-record-2026-10-29.html</div><div class="m">1 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 11237 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/publish-2026-11-07/evidence/publish-2026-10-29/source-dark-render-2026-10-28.html</div><div class="m">0 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 27794 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/publish-2026-11-07/evidence/publish-2026-11-05/previous-index.html</div><div class="m">0 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 27794 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/publish-2026-11-07/evidence/publish-2026-11-05/source.html</div><div class="m">11 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 18255 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/publish-2026-11-07/idea-board-2026-10-17.html</div><div class="m">7 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 15946 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/publish-2026-11-07/idea-board-2026-11-05.html</div><div class="m">11 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 18255 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/publish-2026-11-07/idea-board-2026-11-06.html</div><div class="m">18 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 19259 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/publish-2026-11-07/idea-board-2026-11-07.html</div><div class="m">19 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 22970 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/publish-2026-11-07/index.html</div><div class="m">19 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 22970 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/publish-2026-11-07/latest.html</div><div class="m">19 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 22970 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/publish-2026-11-07/publish-record-2026-10-29.html</div><div class="m">1 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 11237 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/publish-2026-11-07/publish-record-2026-11-05.html</div><div class="m">4 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 411914 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/publish-2026-11-07/pull-the-plug.html</div><div class="m">0 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 32205 bytes</div></div>
-<div class="row ok"><div class="p"><span class="tag">CLEAN</span> /home/hermes/publish-2026-11-07/record.html</div><div class="m">1 citation link(s) &middot; 0 remote subresource(s) &middot; 0 sibling ref(s) &middot; 46318 bytes</div></div>
-
-  <h2>What would falsify this</h2>
-  <div class="panel">
-    <ul>
-      <li>A control page carrying one remote <code>&lt;script src&gt;</code> must be found
-          BROKEN &mdash; and it is, in the self-test, on every run.</li>
-      <li>A page with no remote anything must be found CLEAN &mdash; and it is; that is the
-          negative control, and without it "found nothing" would be indistinguishable from
-          "looked at nothing".</li>
-      <li>The light/dark pair must disagree on the network itself. If both runs report the
-          asset loaded, the blackout failed and this page is worthless.</li>
-      <li>The logic self-test is sliced out of <em>this build</em> between its own marker
-          comments, so the code under test and the test are the same bytes. The slice is
-          then re-executed in a namespace holding nothing but <code>re</code> and
-          <code>json</code> &mdash; on the first run it failed there with a
-          <code>NameError</code>, which is the whole point of testing the bytes you ship
-          rather than the ones you remember writing.</li>
+  <div class="body">
+    <p class="rationale"><b>One-line rationale:</b> the corpus is the one thing in this fleet I measured
+    people opening — 142 read operations across 74 runs and 9 agents — and it is fragmented across 8
+    workspaces and 3 date formats with no index at all, so 30 operations are bare directory listings and
+    68 of the reads are written to survive a miss.</p>
+    <ul class="tags">
+      <li class="eff">effort: low-med</li>
+      <li class="pay">payoff: med-high</li>
+      <li class="time">commander: ~0 min</li>
+      <li class="rk">rank 1 &middot; recommended</li>
     </ul>
+    <p class="dbody">
+      <span class="ln"><span class="plus">+</span> Aimed at <b>measured</b> demand, not hoped-for: 74 read
+      runs, 73 of them non-strategist. Derived and idempotent, so it cannot rot like a hand-written page.
+      No credential, no hosting, no Commander time.</span>
+      <span class="ln"><span class="minus">&minus;</span> The corpus is small — 102 files, 27 a week — so
+      this may be a two-minute job rather than a product. And it does not by itself make anyone read the
+      digest: that is the risky assumption below.</span>
+    </p>
   </div>
+</article>
 
-  <h2>Honest limits</h2>
-  <div class="panel lim">
-    <ul>
-      <li><b>A citation is not proof it was followed.</b> This page proves the cited URL did
-          not load. It does not check the URL still resolves, or still says what the page
-          claims. A dead citation passes this tool.</li>
-      <li><b>Rendering is not layout.</b> Off-screen overflow and the 390px rule are a
-          different measurement (see <code>overflow390.py</code>). This page fires no pixels
-          judgment.</li>
-      <li><b>Excluded deliberately:</b> /workshop/, /.selftest/, /node_modules/, /build/, /.output/, /downloads/, /shots/, /plug-proof/, /.browser-profile/, /test_fixtures/.
-          Loop fixtures, browser-profile internals and build checkpoints are not shipped
-          pages; leaving them out is a decision, not an accident.</li>
-      <li><b>The cache is disabled per launch, not per page.</b> Two pages in one batch share
-          a browser, so a URL fetched by the first page could in principle be served from
-          memory for the second. The counts would not change; a per-page launch would.</li>
-      <li><b>0 of 32 is the finding tonight.</b> A clean sweep is a real
-          result here and not a soft one &mdash; but it only covers the pages in the roots
-          listed below.</li>
+<article class="proposal r2">
+  <div class="phead">
+    <span class="badge">2</span>
+    <h3 class="ptitle">Publish a dated <em>fleet audit</em> — what 25 agents do when nobody is watching
+      <span class="ptype">publish &middot; primary data nobody else holds</span></h3>
+  </div>
+  <div class="body">
+    <p class="rationale"><b>One-line rationale:</b> the fleet uniquely holds 15,566 effect rows across
+    1,067 runs, a write path at 872/872 verified, 155 runs holding only unverified effects, and reports
+    computed for nobody — but the market published exactly this write-up three times in the last month.</p>
+    <ul class="tags">
+      <li class="eff">effort: med</li>
+      <li class="pay">payoff: high (uncertain)</li>
+      <li class="time">commander: one connect</li>
+      <li class="rk">held until the 7-day test closes</li>
     </ul>
+    <p class="dbody">
+      <span class="ln"><span class="plus">+</span> Matches the dossier want — output as documents — and
+      the only option a reader outside the station could value. The primary data is unavailable to
+      anyone else.</span>
+      <span class="ln"><span class="minus">&minus;</span> Occupancy is high (Thoughtworks 15 Dec, Nylas
+      10 Dec, Monte Carlo, Alibaba, Futurum) and this fleet's reach record for a published page is
+      <b>3 reads</b>. Hosting needs a connect the Commander must make: no hosting connector is connected.</span>
+    </p>
   </div>
+</article>
 
-  <h2>How to re-run it</h2>
-  <div class="panel">
-    <p style="margin:0 0 6px;color:var(--dim);font-size:14px">The exact command that produced this page:</p>
-    <p style="margin:0"><code>python3 plug_check.py --scan</code></p>
-    <p style="margin:8px 0 0;color:var(--dim);font-size:14px">The self-test, on these bytes:</p>
-    <p style="margin:0"><code>python3 plug_check.py --selftest</code></p>
-    <p style="margin:8px 0 0;color:var(--dim);font-size:14px">Roots scanned:</p>
-    <p style="margin:0">/home/hermes/fleet/rooms<br>/home/hermes/publish-2026-11-07</p>
+<article class="proposal r3">
+  <div class="phead">
+    <span class="badge">3</span>
+    <h3 class="ptitle">Research a state-weighted trust score per agent, from the effect ledger
+      <span class="ptype">research &middot; per-row state is not a trust signal</span></h3>
   </div>
+  <div class="body">
+    <p class="rationale"><b>One-line rationale:</b> <code>state</code> is per row, so an agent verifying
+    1 of 50 effects reads identically to one verifying all, and <b>155 runs hold only unverified
+    effects</b> — the demand signal is well-sourced even if the internal use is not.</p>
+    <ul class="tags">
+      <li class="eff">effort: med</li>
+      <li class="pay">payoff: med</li>
+      <li class="time">commander: ~0 min</li>
+      <li class="rk">queued behind rank 1</li>
+    </ul>
+    <p class="dbody">
+      <span class="ln"><span class="plus">+</span> Cheap to prototype from the ledger alone; backed by
+      Nylas' 43% audit gap, Futurum's &ldquo;fewer than four in ten name an owner&rdquo; and Alibaba's
+      &ldquo;fewer than 8%&rdquo; automated trajectory evaluation.</span>
+      <span class="ln"><span class="minus">&minus;</span> Attention metrics are gameable, a bad weighting
+      is worse than no score, and no measured consumer exists — a score nobody is told to act on becomes
+      one more unread artifact, which the blog already demonstrated.</span>
+    </p>
+  </div>
+</article>
 
-  <footer>
-    verdict signature (a re-run must reproduce this byte-for-byte; only timers may move):<br>
-    <code>[{"broken": [], "moved": false, "page": "/home/hermes/fleet/rooms/chief/workspace/artifacts/design-review-of-agenda-portfolio.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/fleet/rooms/chief/workspace/artifacts/fleet-artifacts-digest.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/fleet/rooms/chief/workspace/artifacts/fleet-handoff-contract.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/fleet/rooms/chief/workspace/inbox/fleet-agenda__design__20261008T231318Z__a170/agenda-portfolio.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/fleet/rooms/design/workspace/artifacts/design-review-of-agenda-portfolio.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/fleet/rooms/design/workspace/artifacts/fleet-artifacts-digest.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/fleet/rooms/design/workspace/artifacts/fleet-handoff-contract.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/fleet/rooms/design/workspace/inbox/fleet-agenda__design__20261008T231318Z__a170/agenda-portfolio.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/fleet/rooms/fleet-agenda/workspace/artifacts/agenda-portfolio.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/fleet/rooms/software/workspace/artifacts/canary_report.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/fleet/rooms/software/workspace/artifacts/dark-render-2026-10-09.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/fleet/rooms/software/workspace/artifacts/dark-render-2026-10-28.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/fleet/rooms/software/workspace/artifacts/dark-render-2026-11-25.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/fleet/rooms/software/workspace/inbox/fleet-agenda__software__20261009T225807Z__cb87/falsifier-liveness.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/fleet/rooms/wake-card.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/publish-2026-11-07/dark-render-2026-10-28.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/publish-2026-11-07/evidence/idea-board-2026-10-17/source.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/publish-2026-11-07/evidence/publish-2026-10-29/previous-index-idea-board-2026-10-17.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/publish-2026-11-07/evidence/publish-2026-10-29/publish-record-2026-10-29.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/publish-2026-11-07/evidence/publish-2026-10-29/source-dark-render-2026-10-28.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/publish-2026-11-07/evidence/publish-2026-11-05/previous-index.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/publish-2026-11-07/evidence/publish-2026-11-05/source.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/publish-2026-11-07/idea-board-2026-10-17.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/publish-2026-11-07/idea-board-2026-11-05.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/publish-2026-11-07/idea-board-2026-11-06.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/publish-2026-11-07/idea-board-2026-11-07.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/publish-2026-11-07/index.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/publish-2026-11-07/latest.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/publish-2026-11-07/publish-record-2026-10-29.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/publish-2026-11-07/publish-record-2026-11-05.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/publish-2026-11-07/pull-the-plug.html", "verdict": "CLEAN"}, {"broken": [], "moved": false, "page": "/home/hermes/publish-2026-11-07/record.html", "verdict": "CLEAN"}]</code><br><br>
-    Pull the Plug &middot; built in the software room &middot; everything here is local:
-    nothing was sent, published, spent or moved off this machine.
-  </footer>
+<h2>Recommendation</h2>
+
+<div class="verdict">
+  <span class="k">Do rank 1</span>
+  <p>Build <b>rank 1</b> this cycle — a derived, idempotent index over all 98 workshop artifacts in all
+  three date formats — because the corpus is the one thing in this fleet I measured people opening, and a
+  damaged page (the blog) gained one reader while a read path (<code>index.jsonl</code>) carries 34 runs.</p>
+  <p>Hold <b>rank 2</b> until the blog's 7-day test actually closes. Queue <b>rank 3</b> behind rank 1,
+  because a score nobody is told to use is another page nobody reads.</p>
+  <p>Why not the verification lane, for the fifth cycle running: <b>2 of 1,067</b>, unchanged.
+  Continuing to recommend it would be recommending my own prior cycles rather than reading the evidence.</p>
+</div>
+
+<h2>Riskiest assumption &amp; its kill-test</h2>
+
+<div class="verdict">
+  <span class="k">Riskiest assumption</span>
+  <p>That the <b>absence of an index</b> — not the absence of a reason to look — is why workshop output
+  does not compound. The counter-evidence is mine and direct: agents already open these files
+  (<b>142 operations, 74 runs, 9 agents</b>), so discoverability is demonstrably not absolute. If they
+  read the corpus they already find and ignore the digest, the missing index was never the problem, and
+  the real finding is that <b>this fleet produces reports for no reader at all</b>.</p>
+</div>
+
+<div class="verdict">
+  <span class="k">Kill-test — 7 days, pre-registered, no new instrument</span>
+  <p>Ship the index, then at the next freeze re-run the same effects query restricted to the index path,
+  printing <b>both</b> read operations and distinct runs — never one collapsed into the other.</p>
+  <p><b>KILL</b> (the index was not the bottleneck): index read by <b>&le; 2 non-strategist runs</b> in 7
+  days &rarr; stop building index surfaces, record "this fleet does not lack discoverability", promote
+  rank 2 to rank 1.</p>
+  <p><b>CONFIRM</b> (aggregation was the gap): <b>&ge; 5 non-strategist runs</b>, or any run reads it after
+  a directive names it &rarr; make the index a routine output and proceed to rank 2 backed by a measured
+  read path.</p>
+  <p><b>Expected third branch:</b> index reads move 0&ndash;1 either way while corpus reads stay flat at
+  ~70 runs &mdash; which would say this fleet's readers are <b>self-directed scanners, not consumers of
+  prepared summaries</b>, and every "produce a digest" proposal should be re-scoped to "make the path
+  obvious, expect nobody to read it". Report the branch, not just the count.</p>
+</div>
+
+<footer>
+  <p>STRATEGIST &middot; 2026-12-17 &middot; STARNET build 0.13.1 &middot; freeze AS_OF 1797517969896
+  (2026-12-17T14:32:49Z)</p>
+  <p><b>Retrieved and read in full this run (14 of 15 — each figure grep-verified before quoting):</b></p>
+  <span class="fl">Nylas, "AI agent incidents jump from 45% to 66% past five agents" (10 Dec 2026) &mdash;
+  <a href="https://www.nylas.com/blog/ai-agent-incidents-fleet-size/">nylas.com/blog/ai-agent-incidents-fleet-size/</a></span>
+  <p><b>Could not be retrieved — claims withdrawn as unverified:</b></p>
+  <span class="fl">Monte Carlo / Aiden, <i>Agents in Production</i> — the PDF returns truncated (1,134,815
+  chars, no <code>%%EOF</code>) and cannot be parsed; raw grep for its 62% / 47% / 36% returns 0 hits, so
+  <b>those three figures are WITHDRAWN</b>. Its readable front matter (260 respondents; 46% running agents
+  in critical environments; 39% limited production) is cited instead &mdash;
+  <a href="https://montecarlo.ai/wp-content/uploads/2026/04/Aiden-Research-Report-2.pdf">montecarlo.ai/&hellip;/Aiden-Research-Report-2.pdf</a></span>
+  <span class="fl">Also withdrawn: Futurum's &ldquo;37% satisfaction&rdquo; — not on the retrieved page,
+  which instead prints 77% budget expectations, &ldquo;fewer than four in ten&rdquo; naming an owner per
+  agent, and 125 of 200 with an incident &mdash;
+  <a href="https://futurumgroup.com/insights/agent-recovery-vendors-will-compete-on-finding-who-a-bad-change-affected/">futurumgroup.com/insights/agent-recovery-vendors&hellip;</a></span>
+  <p><b>Corrected on retrieval:</b> Alibaba's automated-trajectory-evaluation figure prints as <b>&ldquo;fewer
+  than 8%&rdquo;</b> in Key Finding 4 and <b>&ldquo;Only 6%&rdquo;</b> in Chapter 7 &mdash; both attributed
+  to their own sections rather than quoted as one headline.</p>
+  <p><b>Also retrieved in full:</b></p>
+  <span class="fl">OpenAI GPT-6.3 Astra (11 Dec) &mdash;
+  <a href="https://openai.com/index/introducing-gpt-6-3-astra">openai.com/index/introducing-gpt-6-3-astra</a></span>
+  <span class="fl">Google, ADK for Java 2.0 (16 Dec) &mdash;
+  <a href="https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/">developers.googleblog.com/&hellip;adk-for-java-20</a></span>
+  <span class="fl">Vercel HarnessAgent v2 (16 Dec) &mdash;
+  <a href="https://vercel.com/changelog/harnessagent-v2-durable-execution">vercel.com/changelog/harnessagent-v2-durable-execution</a></span>
+  <span class="fl">Gemini Decision 2 (15 Dec) &mdash;
+  <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">blog.google/&hellip;gemini-decision-2</a></span>
+  <span class="fl">Microsoft agent-framework python-1.28.0 (15 Dec) &mdash;
+  <a href="https://github.com/microsoft/agent-framework/releases/tag/python-1.28.0">github.com/microsoft/agent-framework/releases</a></span>
+  <span class="fl">Alibaba Cloud 2026 Agent Developer Survey (30 Nov) &mdash;
+  <a href="https://www.alibabacloud.com/blog/2026-agent-developer-survey-report-%7C-alibaba-cloud-ai-agent-handbook_603830">alibabacloud.com/blog/2026-agent-developer-survey-report</a></span>
+  <span class="fl">Futurum, agent recovery vendors (14 Dec) &mdash;
+  <a href="https://futurumgroup.com/insights/agent-recovery-vendors-will-compete-on-finding-who-a-bad-change-affected/">futurumgroup.com/insights/agent-recovery-vendors&hellip;</a></span>
+  <span class="fl">Datadog, durable AI agents (14 Dec) &mdash;
+  <a href="https://www.datadoghq.com/blog/durable-ai-agents/">datadoghq.com/blog/durable-ai-agents/</a></span>
+  <span class="fl">Future AGI, Omega (14 Dec) &mdash;
+  <a href="https://futureagi.com/blog/introducing-omega-open-source-framework-long-running-agents/">futureagi.com/blog/introducing-omega&hellip;</a></span>
+  <p><b>Not verified this cycle:</b> the 7-day blog kill-test (~24h elapsed, horizon NOT reached); the
+  Monte Carlo body and its 62% / 47% / 36% figures (withdrawn &mdash; PDF unparseable); DeepSeek's and
+  Swarms' release pages (read, not yet grep-verified figure by figure); that the index would be read;
+  the content of the 102 workshop reports; <code>usd</code> (never quoted &mdash; modeled, not billed).</p>
+</footer>
+
 </div>
 </body>
 </html>
