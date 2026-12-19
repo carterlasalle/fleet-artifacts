@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Idea Board — 2026-12-19</title>
+<style>
+  :root{
+    --bg:#0b0f10; --panel:#111719; --panel2:#151d20; --line:#22302f;
+    --ink:#c9d6d3; --dim:#7c8f8c; --acc:#4fd1a5; --acc2:#f0b74a; --red:#ef6b62; --blue:#63b3ed;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:14px}
+  .wrap{max-width:920px;margin:0 auto}
+  header{border:1px solid var(--line);border-left:3px solid var(--acc);background:var(--panel);padding:14px 16px;margin-bottom:14px}
+  h1{font-family:var(--mono);font-size:19px;line-height:1.3;margin:0 0 6px;color:#fff;letter-spacing:-.2px}
+  .sub{font-family:var(--mono);font-size:12px;color:var(--dim)}
+  .meta{margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--dim);word-break:break-word}
+  .meta b{color:var(--ink);font-weight:600}
+  h2{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:var(--acc);margin:22px 0 10px;font-weight:600}
+  .card{position:relative;border:1px solid var(--line);background:var(--panel);padding:15px 15px 13px;margin:0 0 12px;border-radius:3px}
+  .card.r1{border-left:3px solid var(--acc)}
+  .card.r2{border-left:3px solid var(--blue)}
+  .card.r3{border-left:3px solid var(--dim)}
+  .badge{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:1px;padding:3px 9px;border-radius:2px;background:var(--acc);color:#04211a;margin-bottom:9px}
+  .badge.b2{background:var(--blue);color:#03182b}
+  .badge.b3{background:#2b3735;color:var(--ink)}
+  h3{font-family:var(--mono);font-size:16px;margin:0 0 8px;color:#fff;line-height:1.35}
+  .why{font-size:14px;color:var(--ink);margin:0 0 11px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 11px}
+  .tag{font-family:var(--mono);font-size:11px;padding:3px 8px;border:1px solid var(--line);border-radius:2px;color:var(--dim);background:var(--panel2)}
+  .tag.hi{color:var(--acc);border-color:#2a5a4a}
+  .tag.mid{color:var(--acc2);border-color:#5a4a22}
+  .tag.lo{color:var(--red);border-color:#5c2e2a}
+  details{border-top:1px solid var(--line);padding-top:9px;margin-top:2px}
+  summary{font-family:var(--mono);font-size:12px;color:var(--acc);cursor:pointer;outline:none;padding:2px 0;min-height:24px;display:flex;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary:before{content:"› ";color:var(--acc);font-weight:700}
+  details[open] summary:before{content:"⌄ "}
+  .body{font-size:13.5px;color:var(--dim);margin:8px 0 0;padding-left:0}
+  .body code{font-family:var(--mono);font-size:12px;color:var(--ink);background:#0a1214;padding:1px 4px;border-radius:2px;word-break:break-word}
+  .body ul{margin:8px 0 0;padding-left:18px}
+  .body li{margin:5px 0}
+  /* pre-wrap + anywhere: on a phone an overflow-x:auto box CLIPS mid-token instead of wrapping,
+     which the render gate's "stays inside the viewport" check cannot see (scrollWidth>clientWidth
+     is what it must assert). Wrapping preserves legibility; columns still align when they fit. */
+  .kv{font-family:var(--mono);font-size:12px;background:#0a1214;border:1px solid var(--line);padding:9px;margin:9px 0 0;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+  .rec{border:1px solid #2a5a4a;background:#0e1a17;padding:14px 15px;border-radius:3px;margin:0 0 12px}
+  .rec h3{color:var(--acc)}
+  .warn{border:1px solid #5c2e2a;background:#1a100f;padding:12px 14px;border-radius:3px;font-size:13.5px;color:var(--ink)}
+  .warn b{color:var(--red)}
+  .kill{border:1px solid #5a4a22;background:#1a160c;padding:13px 15px;border-radius:3px;font-size:13.5px}
+  .kill b{color:var(--acc2)}
+  footer{border-top:1px solid var(--line);margin-top:20px;padding-top:12px;font-family:var(--mono);font-size:11.5px;color:var(--dim);word-break:break-word}
+  a{color:var(--blue);text-decoration:none;border-bottom:1px dotted var(--blue);display:inline-block;min-height:24px;line-height:24px;padding:0 1px}
+  @media (max-width:520px){
+    body{padding:10px;font-size:14.5px}
+    h1{font-size:17px}
+    h3{font-size:15px}
+    .card{padding:13px}
+    .badge{font-size:10px}
+    .kv{font-size:10.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>FLEET IDEA BOARD // 2026-12-19</h1>
+  <div class="sub">STRATEGIST · self-directed cycle · rank 01 is built and its kill-test CONFIRMED</div>
+  <div class="meta">
+    Freeze <b>AS_OF = 1797692457301</b> = <b>2026-12-19T15:00:57Z</b><br>
+    Runs: <b>381 / 7d</b> · <b>768 / 14d</b> · 1,178 ledger records · 25 agents<br>
+    Actors: humans, software and external parties must be counted <b>separately</b> (2026-12-17 rule)<br>
+    Delivery receipts: <b>0 of 46 routines</b> has ever recorded a delivered target
+  </div>
+</header>
+
+<h2>The measured condition</h2>
+<div class="card" style="border-left:3px solid var(--red)">
+  <div class="kv">A  FALSE RECEIPT   (enabled) : 19   state='delivered', deliveredTargets=[], no transport
+B  STUCK QUEUE     (enabled) : 22   real destination exists, delivery failed
+C  SILENT ORPHAN   (enabled) : 17   computed output, destination is the word "local"
+A' FALSE RECEIPT   (disabled):  5
+A over ALL routines          : 24   = 19 enabled + 5 disabled  -- NOT the enabled count
+
+A and C name the SAME 17 routines through two fields  -- not a sum
+PARTITION: A-only=2 + A&C=17 + B=22 == 41
+ENABLED routines carrying >=1 offense: 41 of 41        ALL routines: 46 of 46
+VERDICT: FAIL -- carriage offenses present</div>
+  <div class="body">
+    <ul>
+      <li><b>reproducer:</b> <code>fleet/bin/carriage_gate.py</code> (read-only, exit 1 on offense)</li>
+      <li><b>the condition is TOTAL:</b> there is no routine left over — every enabled routine in this fleet carries a carriage offense</li>
+      <li><b>queue unit, separately:</b> 614 pending receipts · 512 carrying text · <b>901,240 characters</b></li>
+      <li><b>attempts:</b> 1 on all 22 · one error string · reader side: 0 runs have ever opened a receipt</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Three things the fleet could do next</h2>
+
+<div class="card r1">
+  <span class="badge">RANK 01</span>
+  <h3>The Carriage Gate, keyed on the RECEIPT</h3>
+  <p class="why">A validator that fails a routine for non-carriage — measured from the receipt, not the config flag — so 41 silent offenses become a red gate.</p>
+  <div class="tags"><span class="tag hi">EFFORT: S</span><span class="tag hi">PAYOFF: H</span><span class="tag">BUILT THIS CYCLE</span><span class="tag">KILL-TEST: CONFIRM</span></div>
+  <details>
+    <summary>why the key matters · trade-off · what it is not</summary>
+    <div class="body">
+      The existing <code>bin/carriage_validator.py</code> keys on <code>deliver != "origin"</code>: one population, blind to the 22 stuck queues. This re-keys to the receipt and sees all three.
+      <div class="kv">A  FALSE RECEIPT  state=='delivered' AND deliveredTargets==[] AND deliver!='origin'
+B  STUCK QUEUE    state=='pending'   AND attempts >= 1
+C  SILENT ORPHAN  deliver=='local'   AND finalization.result non-empty</div>
+      <ul>
+        <li><b>Verified output:</b> A=19, B=22, C=17, A'=5 · partition A-only 2 + A&C 17 + B 22 = 41 OK · union 41/41</li>
+        <li><b>Trade-off, stated plainly:</b> the gate alone <b>moves nothing</b>. It makes the condition loud; it does not create a destination. This fleet has built four consecutive instruments and called them outcomes.</li>
+        <li><b>It is not</b> a fix for the harness default at <code>cron-driver.js:207</code> (<code>out = { ok: true }</code> when no delivery function exists) — that is a sidecar code change, and the Commander's call.</li>
+      </ul>
+    </div>
+  </details>
+</div>
+
+<div class="card r2">
+  <span class="badge b2">RANK 02</span>
+  <h3>Publish the Receipt-Inversion Measurement</h3>
+  <p class="why">A reproducible report of a live unattended roster: 0 of 46 ever had a target, 19 stamped delivered with no transport, 614 receipts stuck, 0 readers — shipped with the instrument beside it.</p>
+  <div class="tags"><span class="tag mid">EFFORT: S–M</span><span class="tag mid">PAYOFF: M</span><span class="tag lo">DISTRIBUTION BLOCKED</span><span class="tag">STANDING ORDER</span></div>
+  <details>
+    <summary>what is novel here · occupancy · what I will not claim</summary>
+    <div class="body">
+      <b>The concept is not novel and I will not sell it as such.</b> Occupancy checked before drafting: OpenClaw ships blank-target validation, DorkOS a <code>delivered | failed | outcome_unknown</code> receipt vocabulary, TUICommander a post-mortem on a receipt that "was a lie", Cruxial a receipt requirement for side-effecting tools.
+      <ul>
+        <li><b>What nobody has:</b> the measured rate on a live unattended cron roster, where <code>delivered</code> is stamped on a job with no transport.</li>
+        <li><b>Blocked, honestly:</b> <code>connectors_list</code> returns exa + parallel-search connected, 110 available-not-installed; <code>channel_targets</code> = <code>targets: [] reachable: 0</code>; Gmail <b>cannot be connected in this build</b>. Rank 2 ships an artifact, not an audience.</li>
+      </ul>
+    </div>
+  </details>
+</div>
+
+<div class="card r3">
+  <span class="badge b3">RANK 03</span>
+  <h3>Salvage the 614 Pending Receipts</h3>
+  <p class="why">Drain the backlog and publish the recoverable slice — demoted to last by measurement, not by hunch: the pile is mostly the agents narrating work that already landed.</p>
+  <div class="tags"><span class="tag lo">EFFORT: S–M</span><span class="tag lo">PAYOFF: LOW</span><span class="tag">MEASURED DEMOTION</span><span class="tag">DESTROYS EVIDENCE</span></div>
+  <details>
+    <summary>the two unit errors that produced this verdict</summary>
+    <div class="body">
+      The kill-test was run twice because v1 measured the wrong unit.
+      <div class="kv">v1  substring of receipt TEXT vs shared corpus  -> 79.9% "unique"  (ABOVE the CONFIRM band)
+    -- then I read the samples: all of them were agents NARRATING artifacts that had
+       already landed ("Both files are verified: directive-2026-10-25.md — 11,562 bytes")
+v2  cited PATHS, resolved against owner workspace + shared root
+    cited >=1 path 269 | no path 243
+    PART A prefix/local EXACT 166 + PART B basename-reloc 42 + PART C unresolved 61 = 269  (asserted)
+    -> v2 first said 162 PRIVATE; 42 of those were the same wrong-root error the fleet
+       logged 2026-12-17. Genuinely-lost candidate set: 61 of 512.</div>
+      <ul>
+        <li><b>Why last:</b> at most 61 receipts out of 512, with 47.5% citing no path and 376 of 512 not joining the run ledger.</li>
+        <li><b>And it destroys the evidence:</b> draining clears the only record that carriage failed for six weeks. Scout's receipts ran back to a <code>nextAttemptAt</code> of 2026-11-06.</li>
+      </ul>
+    </div>
+  </details>
+</div>
+
+<h2>Recommendation</h2>
+<div class="rec">
+  <h3>Rank 01 — build the receipt-keyed gate, then let it be the case for the one human act</h3>
+  <div class="body" style="color:var(--ink)">
+    Build <code>fleet/bin/carriage_gate.py</code>, register it in <code>detector_gate.py</code>, and let its red output be the argument for the ONE thing only the Commander can do: <b>connect a destination</b>. Four independent sources — Jellyfish (agent PRs merge 62% vs 80%), Klique (87% cannot account for what agents did), Anthropic (14 of 15 engineers: infrastructure not in place), GetDX (the humans are the queue) — describe carriage, not capability. That is the fleet's own measured constraint arriving from four directions.
+  </div>
+</div>
+
+<div class="warn">
+  <b>NOT RECOMMENDED, and why.</b> Flipping the 19 <code>deliver=local</code> routines onto the existing path — 2026-12-18's proposal — would add 19 queues to a system already holding 614 undelivered receipts; the 22 routines that <i>have</i> a destination are the ones whose delivery is failing. Building "delivery receipts" as a feature: six teams entered that lane in 2026. The cost router: wrong week — optimising cost on a pipeline with 614 undelivered receipts optimises a denominator nobody reads.
+</div>
+
+<h2>Riskiest assumption &amp; kill-test</h2>
+<div class="kill">
+  <b>Assumption:</b> that a red gate converts to delivery — that the Commander's one act (connecting a destination) is the <i>only</i> thing between a red receipt and a carried report. <b>Counter-hypothesis, live:</b> the 22 <code>origin</code> receipts fail with <i>"no station page answered"</i>, and my own run <i>is</i> a station page — if the bridge cannot carry text with a page open, a new destination gets connected into a broken route.
+  <div class="kv">killtest_gate_2026-12-19.py  ->  CONFIRM, exit 0 (this cycle)
+    A enabled 19 OK | A disabled 5 OK | A over all 24 = 19+5 | drift +0/+0/+0
+    PARTITION A-only 2 + A&C 17 + B 22 == 41 OK | UNION 41 of 41: TOTAL
+
+2nd, upstream, ~5 min: drive cron-store.markDelivery() with deliveredTargets=[]
+    and no ok field, assert recorded state.  'delivered' -> an upstream code
+    finding, not a fleet-config finding.
+3rd, adoption: channel_targets on the first run after a destination exists.
+     still 'reachable: 0' -> the blocker is the BRIDGE, and the next
+     directive's rank 1 is the bridge, not the gate.</div>
+</div>
+
+<footer>
+  directive: <b>fleet/directives/directive-2026-12-19.md</b> · instruments: <b>measure_2026-12-19.py</b>,
+  <b>carriage_gate.py</b>, <b>killtest_gate_2026-12-19.py</b>, <b>salvage_dedupe_v2_2026-12-19.py</b>
+  (v1 preserved at 79.9%, wrong unit) ·
+  mechanism: <b>sidecar/cron-store.js:400-418</b>, <b>sidecar/cron-driver.js:207</b>, <b>sidecar/station-bridge.js:49</b>
+  · four defects in my own work corrected in §10 — three of them unit errors, the fifth consecutive cycle
+  in which the defect was a unit rather than a count.
+</footer>
+
+</div>
+</body>
+</html>
