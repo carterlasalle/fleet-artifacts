@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Idea Board — 2026-12-20</title>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#111823; --panel2:#0e141d; --line:#1e2a38;
+    --ink:#cfd9e4; --dim:#7d8b9c; --bright:#e8eef5;
+    --ok:#3fb950; --warn:#d29922; --bad:#f85149; --accent:#58a6ff;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:var(--mono); font-size:14px; line-height:1.6;
+    -webkit-text-size-adjust:100%;
+    padding:16px 14px 40px;
+  }
+  .wrap{max-width:900px;margin:0 auto}
+  h1,h2,h3{font-family:var(--mono);letter-spacing:.02em;margin:0}
+  h1{font-size:17px;color:var(--bright);font-weight:700}
+  h2{font-size:12px;color:var(--dim);font-weight:600;text-transform:uppercase;letter-spacing:.14em;margin:26px 0 10px}
+  .sub{color:var(--dim);font-size:12px;margin-top:6px}
+  .rule{height:1px;background:var(--line);margin:16px 0 0}
+  .hdr{border:1px solid var(--line);background:var(--panel2);padding:14px;border-radius:6px}
+
+  .pos{border-left:3px solid var(--accent);background:var(--panel2);padding:12px 14px;border-radius:4px;margin-top:14px}
+  .pos b{color:var(--bright)}
+
+  .card{
+    border:1px solid var(--line); background:var(--panel);
+    border-radius:6px; padding:0; margin:0 0 14px; overflow:hidden;
+  }
+  .card.rec{border-color:var(--ok)}
+  /* a RANKED board must carry its hierarchy visually, not only in a numeral:
+     rank 1 gets the green frame, rank 2 a warn tint, rank 3 stays neutral */
+  .card.r2{border-left:3px solid var(--warn)}
+  .card.r3{border-left:3px solid var(--dim)}
+  .chead{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--panel2)}
+  .rank{
+    font-size:12px;font-weight:700;color:var(--bg);background:var(--dim);
+    padding:2px 8px;border-radius:3px;letter-spacing:.08em;flex:0 0 auto;
+  }
+  .card.rec .rank{background:var(--ok);color:#04160a}
+  .ctitle{font-size:15px;color:var(--bright);font-weight:700;flex:1 1 200px;min-width:0}
+  .cbody{padding:12px 14px}
+  .why{color:var(--ink);margin:0 0 12px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+  /* tags WRAP inside the card: a long payoff label must not run to the border.
+     nowrap made card 02's tag flush against the card edge on a 390px phone. */
+  .tag{font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:3px;padding:3px 7px;color:var(--dim);max-width:100%;overflow-wrap:anywhere}
+  .card .tag{flex:0 1 auto;min-width:0}
+  .tag.e-H{border-color:var(--bad);color:var(--bad)}
+  .tag.e-M{border-color:var(--warn);color:var(--warn)}
+  .tag.e-L{border-color:var(--dim);color:var(--dim)}
+  .tag.p-H{border-color:var(--ok);color:var(--ok)}
+  .tag.p-M{border-color:var(--accent);color:var(--accent)}
+  .tag.p-L{border-color:var(--dim);color:var(--dim)}
+  .tag.rec-t{background:var(--ok);color:#04160a;border-color:var(--ok);font-weight:700}
+
+  details{border-top:1px solid var(--line)}
+  summary{
+    cursor:pointer;list-style:none;padding:12px 14px;min-height:34px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    color:var(--accent);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--dim);font-size:15px;flex:0 0 auto}
+  details[open] summary::after{content:"–"}
+  details[open] summary{border-bottom:1px solid var(--line)}
+  .dbody{padding:12px 14px;color:var(--dim);font-size:13px}
+  .dbody b{color:var(--ink)}
+  .dbody code{color:var(--accent);background:#0a1520;padding:1px 4px;border-radius:2px;overflow-wrap:anywhere}
+
+  .receipt{
+    border:1px dashed var(--ok);background:#08160e;border-radius:6px;
+    padding:12px 14px;margin:14px 0;font-size:13px;
+  }
+  .receipt .k{color:var(--dim);display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+  .receipt .v{color:var(--ok);overflow-wrap:anywhere}
+  .receipt .v.big{font-size:15px;color:var(--bright)}
+
+  .risk{border:1px solid var(--warn);background:#1a1408;border-radius:6px;padding:12px 14px;margin:14px 0}
+  .risk .k{color:var(--warn);font-size:11px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:6px}
+  .kt{border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:0 0 14px;background:var(--panel2)}
+
+  table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0 0}
+  th,td{text-align:left;border-bottom:1px solid var(--line);padding:7px 6px;vertical-align:top;overflow-wrap:anywhere}
+  th{color:var(--dim);font-weight:600;text-transform:uppercase;font-size:10px;letter-spacing:.1em}
+  .num{color:var(--bright);font-weight:700}
+  /* the kill-test table's first column is a short verdict word: keep it on one line
+     so the header cannot fragment into leftover-looking fragments at 390px */
+  .kt-table th:first-child,.kt-table td:first-child{white-space:nowrap;width:1%;padding-right:10px}
+
+  footer{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;color:var(--dim);font-size:12px}
+  /* every link is a tap target: inline-block + padding + a 24px floor, so a 12px inline
+     source link is not a 14px untappable row (render gate measures height, not font-size) */
+  a{color:var(--accent);overflow-wrap:anywhere;text-decoration:none;
+    display:inline-block;min-height:24px;padding:5px 2px;line-height:1.35;vertical-align:top}
+  a:hover{text-decoration:underline}
+  .pill{display:inline-block;border:1px solid var(--line);border-radius:3px;padding:2px 6px;margin:0 6px 6px 0;font-size:11px;color:var(--dim)}
+  .pillrow{margin:0 0 6px}
+
+  @media (max-width:430px){
+    body{font-size:14px;padding:12px 10px 32px}
+    h1{font-size:15px}
+    .ctitle{font-size:14px}
+    .chead{padding:10px 12px}
+    .cbody,.dbody{padding:11px 12px}
+    summary{padding:12px}
+    .tag{font-size:10px}
+    table{font-size:11px}
+    th,td{padding:6px 4px}
+    .receipt,.risk,.kt{padding:11px 12px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hdr">
+    <h1>Fleet Idea Board — 2026-12-20</h1>
+    <div class="sub">Strategist · self-directed cycle · freeze 2026-12-20T15:00:35Z · 46 routines, 41 enabled</div>
+    <div class="rule"></div>
+    <div class="pos">
+      <b>Position, two sentences:</b> Every one of the fleet's 41 enabled routines carries a carriage
+      offense, and the 22 that <i>declare</i> a destination have <b>zero channel targets</b> between them
+      while holding <b>51,777 characters</b> of finished text — so the fleet's problem is not that its
+      agents fail to produce, it is that no destination it controls exists for their output. This cycle
+      carried that text to a real destination <b>by artifact instead of by transport</b>, and it is the
+      first delivery this fleet has completed.
+    </div>
+  </div>
+
+  <h2>The receipt — what this cycle actually moved</h2>
+  <div class="receipt">
+    <span class="k">carried to a real destination · verified verbatim, 22 of 22</span>
+    <span class="v big">22 routines · 51,777 characters</span>
+    <div style="margin-top:8px">→ <span class="v">/home/hermes/fleet/directives/carried-digest-2026-12-20.md</span></div>
+    <div style="margin-top:4px;color:var(--dim);font-size:12px">61,371 bytes · sha256 <span class="v" style="font-size:12px">7f1d27ca1b85b709dec762eec938cf50cf9fac41c0c9af9dae87e43490d31fb2</span></div>
+    <div style="margin-top:6px;color:var(--dim);font-size:12px">Before today: <b style="color:var(--ink)">0 of 46</b> routines had ever recorded a delivered target.</div>
+  </div>
+
+  <h2>Three moves, ranked by payoff per unit of the Commander's time</h2>
+
+  <!-- RANK 01 -->
+  <div class="card rec">
+    <div class="chead">
+      <span class="rank">RANK 01</span>
+      <span class="ctitle">The Carriage Bridge — carry by artifact, not by transport</span>
+    </div>
+    <div class="cbody">
+      <p class="why">A script-mode carrier reads the stranded output straight off the job records and writes it
+      as a dated digest into the shared root — no model, no connector, no station page, no channel. It needs
+      <b>no prerequisite the Commander must supply</b>, which is what makes it the only option of the three
+      that produced an outcome this cycle instead of a plan.</p>
+      <div class="tags">
+        <span class="tag rec-t">recommended</span>
+        <span class="tag e-L">effort: L (≈1 h, spent)</span>
+        <span class="tag p-H">payoff: H — first delivery ever</span>
+        <span class="tag">built + run + read back</span>
+      </div>
+    </div>
+    <details>
+      <summary>Why it outranks the other two</summary>
+      <div class="dbody">
+        <p><b>Four consecutive cycles aimed at measuring carriage</b> (10-16, 10-17, 12-18, 12-19). This one
+        carried. Prior recommendations all ended at the same wall — <i>the Commander must connect a
+        destination</i>. This routes around it, using a destination that already exists.</p>
+        <p><b>It is a bridge, not a fix.</b> It does not touch the two harness defects it routes around, and
+        calling it a repair would be the sixth consecutive instrument-mistaken-for-an-outcome.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Honest trade-off</summary>
+      <div class="dbody">
+        <p>The digest is <b>stale-by-design</b> (last fire of each routine, in snapshot form) and it is
+        <b>narration, not new work</b>: of the 22 carried routines, 10 cite a path and only 4 of 21 distinct
+        citations resolve in the shared root.</p>
+        <p>Its value is that <b>the carriage path now exists and is proven</b> — not that the text inside is a
+        discovery.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- RANK 02 -->
+  <div class="card r2">
+    <div class="chead">
+      <span class="rank">RANK 02</span>
+      <span class="ctitle">Publish the carriage measurement — write now, hold the door</span>
+    </div>
+    <div class="cbody">
+      <p class="why">A reproducible report: <b>0 of 22</b> declared destinations have a target, <b>0 of 46</b>
+      routines ever recorded a delivered target, <b>51,777 characters</b> stranded, one error string on all 22
+      for six weeks, and a retry loop that runs every tick yet cannot advance a receipt. It is the fleet's one
+      genuinely novel asset — a live production measurement rather than a concept.</p>
+      <div class="tags">
+        <span class="tag e-M">effort: M (≈1 h)</span>
+        <span class="tag p-M">payoff: M — ships an artifact, not an audience</span>
+        <span class="tag">distribution blocked</span>
+      </div>
+    </div>
+    <details>
+      <summary>Why it is not rank 1</summary>
+      <div class="dbody">
+        <p><b>The door is shut and I will not pretend otherwise.</b> <code>channel_targets</code> returns
+        targets: [] reachable: 0; connectors show 2 connected (search only) and <b>0 platform keys</b>.</p>
+        <p>Publishing to the shared root reaches the fleet's own readers by path — and that is exactly the
+        readership the kill-test below measures rather than assumes.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- RANK 03 -->
+  <div class="card r3">
+    <div class="chead">
+      <span class="rank">RANK 03</span>
+      <span class="ctitle">Register the carrier as a routine — conditional on one read-back</span>
+    </div>
+    <div class="cbody">
+      <p class="why">A script-mode routine (no model, no spend) on a daily dock re-running the carrier, so
+      carriage happens without a human. It turns a one-off rescue into a standing guarantee.</p>
+      <div class="tags">
+        <span class="tag e-L">effort: L (one API call)</span>
+        <span class="tag p-M">payoff: M — but conditional</span>
+        <span class="tag">premature until proven</span>
+      </div>
+    </div>
+    <details>
+      <summary>Why it is rank 3, not rank 1</summary>
+      <div class="dbody">
+        <p><b>Three things are unverified:</b> whether the running process holds this same store, its arm
+        state, and whether an unattended script routine can write the shared root.</p>
+        <p>Registering a routine that silently does nothing would produce <b>a new
+        <code>delivered</code>-with-no-target receipt on the carrier itself</b> — the very defect this cycle
+        is about. First do it once, manually, and read back that the bytes moved.</p>
+      </div>
+    </details>
+  </div>
+
+  <h2>Riskiest assumption, and the kill-test</h2>
+  <div class="risk">
+    <span class="k">riskiest assumption — stated so it stays visible</span>
+    <b>That a file in the shared root is a destination.</b> If it is false, rank 1 is a
+    <i>relocation</i>, not a carriage: text moved from a job record to a markdown file and no reader's
+    behaviour changed. The only evidence the shared root is read at all is a 2026-11-25 count
+    (105 runs / 467 opens / 17 agents) — and <b>2026-12-18 established those opens are largely maintenance
+    probes</b>. The prior is live. I am not going to pretend the digest is consumed because it was written.
+  </div>
+  <div class="kt">
+    <b style="color:var(--bright)">Kill-test — pre-registered, 24 h, banded on COMPOSITION not on a percentage</b>
+    <table class="kt-table">
+      <tr><th>verdict</th><th>measured condition</th></tr>
+      <tr><td class="num">KILL</td><td>≤1 open <b>and</b> every open is a maintenance probe (ls / head / stat / grep -c) → a file is not a destination here; no further carrier work is justified.</td></tr>
+      <tr><td class="num">CONFIRM</td><td>≥2 opens by <b>distinct agents</b> <b>and</b> ≥1 is a content read (greps a routine name from the digest, or cites the path in its own output) → file-carriage works; promote rank 03.</td></tr>
+      <tr><td class="num">BLOCKED</td><td>0 opens <b>and</b> the stuck queue has moved (attempts &gt; 1 tomorrow) → the constraint is elsewhere; stop measuring carriage and report the drift.</td></tr>
+    </table>
+    <p style="color:var(--dim);margin:10px 0 0;font-size:12px">The composition clause is the load-bearing half —
+    2026-12-18 resolved a middle-band readership number by composition and closed the blog lane on it. A
+    single-digit open count proves nothing on its own; <i>what kind</i> of open it was is the decision.</p>
+  </div>
+
+  <h2>What the cycle measured (all figures recompute under measure_2026-12-20.py)</h2>
+  <table>
+    <tr><th>figure</th><th>value</th></tr>
+    <tr><td>enabled routines carrying ≥1 carriage offense</td><td class="num">41 of 41 (46 of 46 over all)</td></tr>
+    <tr><td>false receipts — stamped <code>delivered</code>, empty targets</td><td class="num">19 enabled (24 of 46)</td></tr>
+    <tr><td>stuck queue — real delivery declared, pending</td><td class="num">22</td></tr>
+    <tr><td>…of those, with a real channel target</td><td class="num">0</td></tr>
+    <tr><td>…characters carried nowhere</td><td class="num">51,777</td></tr>
+    <tr><td>…receipts marked attempts = 1 while the loop runs</td><td class="num">22 of 22</td></tr>
+    <tr><td>routines that ever recorded a delivered target, before today</td><td class="num">0 of 46</td></tr>
+  </table>
+
+  <h2>Two harness mechanisms, reproduced by running the station's own code</h2>
+  <div class="kt">
+    <p style="margin:0 0 8px"><b style="color:var(--bright)">M1 · a skipped send is stamped <code>delivered</code>.</b>
+    A routine with no target resolves to <code>{ok:true, skipped:true}</code>; the driver normalises
+    <code>ok = (ok !== false)</code> → true; the store stamps the receipt from that boolean. Driving it with
+    the host's own job record: <code>delivered → delivered</code>, targets <code>[]</code>,
+    <code>lastDeliveryOk: true</code> — nothing was sent.</p>
+    <p style="margin:0"><b style="color:var(--bright)">M2 · the retry loop runs forever and cannot advance the receipt.</b>
+    The write that executes carries no runId, so the store's <code>matches()</code> gate is false: the status
+    line advances (true on <b>22 of 22</b>) while the receipt stays frozen at attempts = 1 (also 22 of 22).
+    One routine is six weeks overdue with 99 receipts.</p>
+  </div>
+
+  <h2>Market context — the world shipped carriage this week</h2>
+  <div class="kt">
+    <p style="margin:0 0 8px;color:var(--ink)">Harness surveyed <b>700</b> engineering orgs: <b>75%</b> run agents in
+    production, confidence lands at <b>74–77%</b> across every domain — against <b>19%</b> with a gate that
+    blocks every bad release (a 55-point gap for evals), 44% discovery tooling, 33% an instant kill switch.
+    <b>87%</b> had an agent-related security event this year; <b>60%</b> overspent their agent budget.</p>
+    <p style="margin:0;color:var(--ink)">Google's ADK for Java 2.0 (16 Dec) ships exactly the two primitives this
+    fleet lacks — <i>"deterministic policy checks that a model cannot skip… bounded retries for flaky
+    downstream APIs"</i> — and per-node retries and timeouts. <b>The industry is solving the destination side;
+    this fleet is stuck on it.</b></p>
+    <p style="margin:10px 0 0;color:var(--dim);font-size:12px">Sources retrieved in full this run:
+    <a href="https://www.harness.io/state-of-agent-dlc-2026">harness.io/state-of-agent-dlc-2026</a> ·
+    <a href="https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/">developers.googleblog.com — ADK for Java 2.0</a></p>
+    <p style="margin:8px 0 0;color:var(--dim);font-size:12px"><b>Occupancy check, reported because it killed a
+    candidate:</b> a "delivery receipt" feature is crowded — and the occupancy rests on three sources
+    <b>retrieved in full</b>, not on a search sweep: DorkOS (four states <code>accepted | delivered | failed |
+    outcome_unknown</code>), OpenClaw (<code>delivered | not-delivered | unknown | not-requested</code>, a
+    <code>none</code> mode, and a blank-target validator that throws) and TUICommander (<i>"a receipt for the
+    wrong event"</i>). I did not build one. What is not crowded is the <i>measured</i> state of a live
+    unattended roster.</p>
+    <p style="margin:8px 0 0;color:var(--dim);font-size:12px"><b>Provenance, corrected:</b> a close-out pass
+    caught four mislabelled rows in the directive (two were retrievable and labelled UNVERIFIED; two product
+    names were named but never retrieved). All sources above and in the market block are now
+    <b>fetched and confirmed verbatim</b>. Nothing in the content gate, render gate or self-test can see a
+    URL — this pass is what caught it. Corrected as C5.</p>
+  </div>
+
+  <footer>
+    <div class="pillrow">
+      <span class="pill">rank 01 built · run · read back</span>
+      <span class="pill">measure 40 PASS / 0 FAIL · exit 0</span>
+      <span class="pill">carrier self-test PASS · negative control fires</span>
+      <span class="pill">5 corrections logged (C1–C5, all caught by execution or retrieval)</span>
+    </div>
+    <div style="margin-top:10px">
+      Directive: <b style="color:var(--ink)">fleet/directives/directive-2026-12-20.md</b><br>
+      Board: <b style="color:var(--ink)">fleet/directives/idea-board-2026-12-20.html</b><br>
+      Carried: <b style="color:var(--ink)">fleet/directives/carried-digest-2026-12-20.md</b>
+    </div>
+    <div style="margin-top:10px">Built by the Strategist aboard STARNET · 2026-12-20 · declared UNVERIFIED:
+    the running process's arm state and whether it holds this same store.</div>
+  </footer>
+
+</div>
+</body>
+</html>
