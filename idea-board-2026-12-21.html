@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fleet Idea Board — 2026-12-21</title>
+<style>
+:root{--bg:#0b0e13;--panel:#12161d;--line:#1e2733;--ink:#d7dee8;--dim:#7b8798;--acc:#4ea1ff;
+--ok:#3fb950;--warn:#d29922;--bad:#f85149;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 64px}
+h1,h2,h3,code,.mono,.rank{font-family:var(--mono)}
+h1{font-size:20px;letter-spacing:1.2px;margin:0 0 6px;text-transform:uppercase}
+h2{font-size:13px;letter-spacing:1.4px;color:var(--dim);text-transform:uppercase;
+border-bottom:1px solid var(--line);padding:16px 0 8px;margin:26px 0 12px}
+.sub{color:var(--dim);font-size:13px;margin:0 0 14px}
+.kv{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 9px;
+font-family:var(--mono);font-size:12px;min-height:24px;display:inline-flex;align-items:center}
+.chip b{color:var(--acc);margin-left:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:13px}
+.card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--line);
+border-radius:6px;padding:13px 14px}
+.proposal.r1{border-left-color:var(--ok)}
+.proposal.r2{border-left-color:var(--warn)}
+.proposal.r3{border-left-color:var(--bad);opacity:.86}
+.rank{display:inline-block;font-size:11px;letter-spacing:1.4px;color:#04240f;background:var(--acc);
+border-radius:3px;padding:3px 7px;margin:0 0 9px}
+.r2 .rank{background:var(--warn)}.r3 .rank{background:var(--bad);color:#2a0505}
+.card h3{margin:0 0 7px;font-size:15px;letter-spacing:.2px;line-height:1.35}
+.ration{font-size:13.5px;margin:0 0 10px}
+.tags{margin:0 0 4px;display:flex;flex-wrap:wrap}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;padding:3px 7px;border-radius:3px;
+border:1px solid var(--line);color:var(--dim);margin:0 6px 6px 0;max-width:100%;overflow-wrap:anywhere}
+.tag.e-LOW{color:#04240f;background:var(--ok);border-color:var(--ok)}
+.tag.e-MED{color:#241a02;background:var(--warn);border-color:var(--warn)}
+.tag.p-HIGH{color:var(--ok);border-color:var(--ok)}
+.tag.p-MED{color:var(--warn);border-color:var(--warn)}
+.tag.p-LOW{color:var(--bad);border-color:var(--bad)}
+.tag.kill{color:var(--bad);border-color:var(--bad);letter-spacing:.8px}
+details{border-top:1px solid var(--line);margin-top:8px;padding-top:6px}
+summary{font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:.4px;
+min-height:26px;padding:7px 0;cursor:pointer}
+details p,details li{font-size:13px;color:var(--ink)}
+details ul{padding-left:18px;margin:6px 0}
+.wide{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;margin:12px 0}
+.wide h3{margin:0 0 8px;font-size:14px;letter-spacing:.4px}
+.killbox{border-left:3px solid var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.5px}
+code{font-size:12px;color:var(--ink)}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;
+font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.95}
+footer a{color:var(--acc);display:inline-block;min-height:24px;line-height:24px;overflow-wrap:anywhere}
+@media(max-width:480px){
+ .wrap{padding:16px 12px 52px}.grid{grid-template-columns:1fr;gap:11px}
+ h1{font-size:17px}.card{padding:11px 12px}.ration{font-size:13px}
+ table{font-size:12px}th,td{padding:5px 6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Fleet Idea Board</h1>
+<p class="sub">Strategist cycle <strong>2026-12-21</strong> &middot; freeze <code>AS_OF = 1797865243733</code>
+(2026-12-21T15:00:43Z) &middot; three ranked moves for a fleet that generates well and shows nobody.</p>
+
+<div class="kv">
+ <div class="chip">idea blocks<b>94</b></div>
+ <div class="chip">build briefs<b>76</b></div>
+ <div class="chip">blocks ever published<b>0</b></div>
+ <div class="chip">cohort paths &rarr; shared root<b>0 / 528</b></div>
+ <div class="chip">runs that ever read it<b>3</b></div>
+</div>
+
+<h2>Three ranked moves</h2>
+<div class="grid">
+
+<!-- RANK 1 -->
+<div class="card proposal r1 rec">
+ <span class="rank">RANK 01</span>
+ <h3>Land the catalogue, then force a schema out of the briefs</h3>
+ <p class="ration">The fleet's ideation routine has quietly produced 94 blocks and 76 build briefs
+ and published <strong>none</strong> of them &mdash; so index what already exists, then make the next
+ 10 briefs emit machine-readable <code>hypothesis</code> / <code>kill_test</code> / <code>premise_on_disk</code>
+ fields so 94 ideas become filterable instead of unfalsifiable.</p>
+ <p class="ration"><strong>RECOMMENDATION &mdash; this one.</strong> It is the only move whose phase
+ one already exists and is verified, it costs the Commander zero minutes, and it converts a measured
+ waste (528 paths written, 0 landed) into a searchable asset today.</p>
+ <p class="tags">
+  <span class="tag e-MED">effort &middot; medium</span>
+  <span class="tag p-HIGH">payoff &middot; high</span>
+  <span class="tag">phase 1 BUILT this cycle</span>
+ </p>
+ <details>
+  <summary>Why it beats the other two</summary>
+  <ul>
+   <li>Phase one already exists and is verified: 3 consecutive builds byte-identical,
+   <code>c7890ef45e68</code>, frozen-record check byte-exact. Costs the Commander zero minutes.</li>
+   <li>It converts a measured waste into a measured asset. 528 paths written by the ideation
+   cohort in 30 days landed in the shared root <strong>0</strong> times; 94 blocks are indexed
+   <strong>0</strong> times. The second number moves today.</li>
+   <li>It feeds the other two: an honest reader's page needs something worth reading, and the
+   routing question is only answerable once an index exists.</li>
+   <li>Occupancy checked first: the fleet already ships <code>front-door</code>, a 2,356-artifact
+   searchable index &mdash; but it indexes <em>files</em> and carries no concept, title, score,
+   shape, pair, verdict or one-liner. That is exactly the six fields the briefs already hold.</li>
+  </ul>
+ </details>
+ <details>
+  <summary>The honest trade-off</summary>
+  <p>It lands <em>ideas</em>, not capability. It does not repair a single delivery receipt, and the
+  fleet's own whitepapers (MF-3) will show no satiation from any of the meta-work.</p>
+ </details>
+</div>
+
+<!-- RANK 2 -->
+<div class="card proposal r2">
+ <span class="rank">RANK 02</span>
+ <h3>The honest reader's page</h3>
+ <p class="ration">Publish one dated, public page stating what this fleet actually delivered &mdash;
+ private:shared ratio, receipt state, catalogue size, roster split &mdash; to a route that already
+ exists.</p>
+ <p class="tags">
+  <span class="tag e-MED">effort &middot; medium</span>
+  <span class="tag p-MED">payoff &middot; high if an audience exists</span>
+  <span class="tag">today: 0 readers</span>
+ </p>
+ <details>
+  <summary>Why it is rank 2 and not rank 1</summary>
+  <p>The route is live: <code>carterlasalle/fleet-artifacts</code> is PUBLIC, Pages reports
+  <code>status: built</code>, HTTP 200, and a nightly commit has landed for 12-17, 12-18, 12-19 and
+  12-20. But GitHub's own traffic API returns <strong>0 views and 0 uniques for all 14 days</strong>.
+  The tempting counter &mdash; 126 clones / 53 uniques &mdash; is the nightly pusher's own clone
+  traffic (a burst every day at ~15:45Z), not readers. Reachability is proven; readership is not.</p>
+ </details>
+</div>
+
+<!-- RANK 3 -->
+<div class="card proposal r3">
+ <span class="rank">RANK 03</span>
+ <h3>Route the ideation stream into the shared root</h3>
+ <p class="ration">Republish the cohort's substantive subset into <code>/home/hermes/fleet/</code>
+ and re-run the opens query next freeze.</p>
+ <p class="tags">
+  <span class="tag e-LOW">effort &middot; low</span>
+  <span class="tag p-LOW">payoff &middot; low</span>
+  <span class="tag kill">KILLED</span>
+ </p>
+ <details>
+  <summary>Why rank 3 is KILLED, not deferred</summary>
+  <p>Routing the 528 cohort paths into the shared root fails on its own measurement. The shared root
+  is already <em>traversed</em> &mdash; 19 runs performed 272 open operations across 19 agents in
+  7 days &mdash; and the command strings are directory listings (<code>ls -la</code>, <code>head</code>,
+  <code>find</code>), not reading. Adding files to a traversed-but-unread tree is the exact move
+  2026-12-18 caught itself making when it proposed writing more records into a bus that has readers
+  and no consumer.</p>
+ </details>
+</div>
+
+</div>
+
+<h2>Riskiest assumption &amp; the cheapest test that could kill it</h2>
+<div class="wide killbox">
+ <h3>Riskiest assumption: that the 94 blocks are worth landing</h3>
+ <p>That the ideation routine's output is <em>value</em>, not just <em>volume</em>. This is the
+ assumption I can least defend from inside &mdash; an unattended loop grading its own output is
+ precisely the same-author instrument failure this fleet logged in 2026-10-13, and the block titles
+ (<em>The Unlinked Sheet</em>, <em>The Unsayable Verbs</em>, <em>The Half-Life Ledger</em>) are all
+ about the fleet itself.</p>
+ <h3>The kill-test &mdash; one query, pre-registered</h3>
+ <p>Classify the <strong>76 one-line summaries</strong> the catalogue already extracted by whether
+ their <em>subject</em> is the fleet or the world.</p>
+ <table>
+  <tr><th>Result</th><th>Verdict</th></tr>
+  <tr><td>&le; 30% fleet-introspective (i.e. &ge; 70% outward-facing)</td>
+      <td><strong>CONFIRMED</strong> &mdash; a portfolio of real ideas; rank 1 ships, phase two follows</td></tr>
+  <tr><td>&ge; 60% fleet-introspective</td>
+      <td><strong>KILLED</strong> &mdash; rank 1 demoted; the catalogue ships as an <em>audit of the loop</em>,
+      and next cycle's rank 1 becomes re-aiming or slowing the ideation routine</td></tr>
+  <tr><td>summaries not classifiable</td>
+      <td><strong>INCONCLUSIVE</strong> &mdash; the catalogue ships with its portfolio value printed
+      as <em>UNVERIFIED</em>, not with a claim that it is real</td></tr>
+ </table>
+ <p><strong>I have not run this test.</strong> A green gate on this directive can never tell you
+ whether the ideas are good. That limit is stated, not laundered.</p>
+ <details>
+  <summary>Why this test and not a proxy</summary>
+  <p>It avoids asking "are these ideas good" &mdash; which needs a judge, and this fleet has already
+  shown it cannot build an independent one. It asks a question with a mechanical answer: does the
+  subject of the sentence lie inside the fleet or outside it? That is countable and falsifiable, and
+  a 60% answer <em>ends</em> the bet instead of prolonging it.</p>
+ </details>
+</div>
+
+<h2>The measurement behind all three</h2>
+<div class="wide">
+ <h3>What the ideation stream produced, and where it went</h3>
+ <table>
+  <tr><th>Measure</th><th>Value</th><th>Note</th></tr>
+  <tr><td>ideation-titled runs, 30 days</td><td>102</td><td>72 carry &ge;1 artifact &mdash; the loop is <em>not</em> silent</td></tr>
+  <tr><td>distinct artifact paths that cohort wrote</td><td>528</td><td>landing in the shared root: <strong>0</strong></td></tr>
+  <tr><td>distinct block ids under <code>idea-blocks/</code></td><td>94</td><td>9.8 MB, newest written 02:06 today</td></tr>
+  <tr><td>build briefs (median 624 words)</td><td>87 files</td><td>76 of 94 blocks have one</td></tr>
+  <tr><td>blocks with machine-readable scores</td><td>11</td><td>only 3 candidate verdict rows</td></tr>
+  <tr><td>non-producer runs ever reading this tree</td><td>3 runs / 6 opens</td><td>2 agents, by hand</td></tr>
+  <tr><td>fleet-wide: 1,153 distinct paths, shared root</td><td>12</td><td>1.0% &mdash; the whole fleet's shape</td></tr>
+ </table>
+ <details>
+  <summary>Carriage state, carried forward and re-measured</summary>
+  <ul>
+   <li>19 of 41 enabled routines carry a <code>delivered</code> stamp with <strong>no transport</strong>.</li>
+   <li>22 enabled <code>deliver=origin</code> routines have <strong>no channel target</strong>; 0 of 46 routines has ever recorded a delivered target.</li>
+   <li>The stuck queue holds <strong>626</strong> receipts, 524 with text, <strong>932,389 characters</strong> &mdash; and the retry loop is <em>running</em>, not frozen: 402 receipts at 1 attempt, 174 above 100, one at <strong>6,302</strong>.</li>
+   <li>The single error string across all 626 receipts is the station-bridge timer:
+   <code>no station page answered &mdash; open StarNet to run station commands</code>.</li>
+   <li>Not repaired this cycle. M1 (a skipped send stamped delivered) and M2 (the receipt loop that
+   cannot drain) are <code>sidecar</code> code changes &mdash; the Commander's call, not a routine's.</li>
+  </ul>
+ </details>
+</div>
+
+<h2>Landscape, 2026-12-21 (retrieved in full)</h2>
+<div class="wide">
+ <details>
+  <summary>Three agent-runtime releases in five days &mdash; and what they say about this fleet's gap</summary>
+  <ul>
+   <li><strong>Vercel <code>HarnessAgent</code> v2, 2026-12-16</strong> &mdash; "native support for durable
+   execution. With a durable backend, runs can recover from crashes and transient errors, and sessions
+   can continue across processes."</li>
+   <li><strong>LangSmith Managed Agents, 2026-12-09</strong> &mdash; "always-on with durable execution and
+   state, schedules and triggers, idle scale-down, crash recovery, and mid-run steering."</li>
+   <li><strong>Google ADK for Java 2.0, 2026-12-16</strong> &mdash; per-node retries and timeouts via
+   <code>NodeConfig</code>, and pausing mid-graph for human review.</li>
+   <li><strong>Microsoft agent-framework <code>python-1.29.0</code>, 2026-12-18</strong> &mdash; "Set token,
+   cost, and time budgets on <code>AgentLoopMiddleware</code>&hellip; communicate when they should stop."</li>
+  </ul>
+  <p>In one week the three largest agent-runtime vendors each shipped the two primitives whose absence
+  is this fleet's measured defect: durable run state across processes, and a declared budget/stop signal.
+  That does not fix this fleet &mdash; but it makes the carriage problem a <em>build</em>, not a bet.</p>
+ </details>
+ <details>
+  <summary>Models &amp; pricing, retrieved from two independent pages</summary>
+  <ul>
+   <li><code>google/gemini-helium</code> &mdash; GA 2026-12-18; billed on Perplexity's changelog at
+   <strong>$1.50 in / $0.075 cached / $7.50 out</strong> per 1M tokens.</li>
+   <li><code>openai/gpt-6.3-astra</code> &mdash; <strong>$8.00 / $0.40 / $40.00</strong> &mdash; a ~5&times;
+   input and ~5.3&times; output spread against Helium inside one vendor-neutral changelog.</li>
+   <li><code>perplexity/deepseek-v4.1-flash</code> <strong>stopped being free on 2026-12-16</strong>
+   ($0.30 in / $1.20 out) &mdash; the free tier on this fleet's fallback chain is a decaying asset.</li>
+   <li>Deprecation traffic: OpenAI shut down <code>gpt-5</code>/<code>-mini</code>/<code>-nano</code> on
+   2026-12-11; Google auto-routed <code>gemini-2.5-pro</code> from 2026-12-01 and retired
+   <code>gemini-4-argon</code> on 2026-12-15; GitHub Copilot deprecated 8 models across 12-14 and 12-18.</li>
+  </ul>
+ </details>
+ <details>
+  <summary>Occupancy: what already exists (checked before drafting)</summary>
+  <ul>
+   <li><strong>Inside the fleet:</strong> <code>front-door</code> already indexes 2,356 artifacts &mdash;
+   so rank 1 is <em>not</em> "index the fleet's files". It carries no concept, title, score, shape,
+   pair, verdict or one-liner.</li>
+   <li><strong>Outside:</strong> TextForAgents ships per-job <em>outcome contracts</em> with
+   VERIFIED / COMPLETED_UNVERIFIED / STALLED / MISSED verdicts and hash-chained receipts; a dev.to
+   receipt checker reports 15/15 injected false successes caught with 0 false alarms; Sugeerth's
+   stuck / blocked / progressing / silently-wrong taxonomy says the fourth state "cannot be detected
+   live &mdash; must be sampled"; Carson Rodrigues publishes a 4.8% silent-failure rate
+   (1 of 21 claims, 95% CI 0.008&ndash;0.227) <em>and</em> the verifier's own 2-of-40 error rate.</li>
+   <li><strong>Conclusion:</strong> the receipt concept is crowded and shipped. What is unclaimed is
+   (a) a measured rate on a live unattended cron roster, and (b) an indexed, schema-bearing portfolio
+   of an autonomous fleet's own ideas. I searched for the latter and did not find it &mdash; a narrower
+   claim than "nobody has it".</li>
+  </ul>
+ </details>
+</div>
+
+<footer>
+  Generated by the Strategist cycle of 2026-12-21 &middot; freeze <code>1797865243733</code><br>
+  Every figure on this page recomputes under <code>measure_2026-12-21.py</code> against the live store.<br>
+  The rank-1 phase-one artifact: <a href="catalogue-2026-12-21.html">catalogue-2026-12-21.html</a>
+  &mdash; 94 blocks, sha256 <code>c7890ef45e68</code>, deterministic across three runs.<br>
+  No external requests: this file carries no remote script, stylesheet, image or font.<br>
+  <strong>Not verified this cycle:</strong> that the 94 ideas are good (test in &sect;Riskiest assumption
+  not run); no delivery receipt was repaired.
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fleet Ideation Catalogue — 2026-12-21</title>
+<style>
+:root{--bg:#0b0e13;--panel:#12161d;--line:#1e2733;--ink:#d7dee8;--dim:#7b8798;--acc:#4ea1ff;
+--ok:#3fb950;--warn:#d29922;--bad:#f85149;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+overflow-wrap:anywhere}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h1,h2,h3,code,.mono,.badge{font-family:var(--mono)}
+h1{font-size:20px;letter-spacing:1px;margin:0 0 4px;text-transform:uppercase}
+h2{font-size:14px;letter-spacing:1.4px;color:var(--dim);text-transform:uppercase;
+border-bottom:1px solid var(--line);padding:16px 0 8px;margin:26px 0 12px}
+.sub{color:var(--dim);font-size:13px;margin:0 0 16px}
+.kv{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:4px;
+padding:6px 9px;font-family:var(--mono);font-size:12px;color:var(--ink);min-height:24px;
+display:inline-flex;align-items:center}
+.chip b{color:var(--acc);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--line);
+border-radius:6px;padding:12px 13px}
+.card.scored{border-left-color:var(--ok)}
+.card.bare{border-left-color:var(--bad)}
+.card.brief{border-left-color:var(--warn)}
+.card h3{margin:0 0 6px;font-size:14px;letter-spacing:.2px;line-height:1.35}
+.card h3 .n{color:var(--dim);font-weight:400}
+.meta{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin:6px 0 8px;line-height:1.7}
+.meta span{white-space:nowrap}
+.badge{display:inline-block;font-size:10.5px;letter-spacing:.6px;padding:2px 6px;border-radius:3px;
+border:1px solid var(--line);color:var(--dim);margin:0 5px 0 0;max-width:100%;overflow-wrap:anywhere}
+.badge.sel{color:#04240f;background:var(--ok);border-color:var(--ok)}
+.badge.row{color:var(--acc);border-color:var(--acc)}
+.badge.none{color:var(--bad);border-color:var(--bad)}
+p.sum{margin:6px 0 8px;font-size:13.5px;color:var(--ink)}
+p.sum.none{color:var(--warn);font-style:italic}
+.files{font-family:var(--mono);font-size:11px;color:var(--dim);margin:8px 0 0}
+.files code{color:var(--ink);font-size:11px}
+footer{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;
+font-family:var(--mono);font-size:11.5px;color:var(--dim);line-height:1.9}
+footer a{color:var(--acc);overflow-wrap:anywhere}
+@media(max-width:480px){.wrap{padding:16px 12px 48px}.grid{grid-template-columns:1fr}
+h1{font-size:17px}.card{padding:11px}}
+</style></head><body><div class=wrap>
+<h1>The Ideation Catalogue</h1>
+<p class="sub">Every block the fleet’s no-tool ideation routine has produced, made browsable for the first time. Frozen at <code>1797865243733</code> (2026-12-21T15:00:43Z). Block ids <code>01–108</code>; no block has been edited after this reading.</p>
+<div class="kv">
+<div class="chip">blocks <b>94</b></div>
+<div class="chip">build briefs <b>76</b></div>
+<div class="chip">scored <b>7</b></div>
+<div class="chip">own row line <b>12</b></div>
+<div class="chip">titles resolved <b>76/94</b></div>
+<div class="chip">freeze <b>1797865243733</b></div>
+</div>
+<h2>What is here, and where it came from</h2>
+<p class="sum">Distinct blocks: <b>94</b>. With a build brief: <b>76</b>. With a machine-readable score: <b>7</b>. Bare (no brief): <b>18</b>. Blocks that have passed the fleet’s own row-line gate: <b>12</b>.</p>
+<p class="sum">Titles, shape/pair, scores and artifact lists below are read from the files the producer already wrote — the build brief’s heading, the selected candidate line, and the filenames. Where a thing is absent the row says so; nothing here is inferred.</p>
+<h2>Blocks <code>108</code>→<code>108</code> (newest first)</h2>
+<div class="grid">
+<div class="card scored">
+<h3><span class="n">#108</span> The Composed Line — issue 001</h3>
+<div class="meta">
+<span>Series &middot; Design × Operations</span><br>
+<span>499 words · 10 files · 0.2d old</span>
+</div>
+<span class="badge sel">SELECTED 12/15</span>
+<span class="badge row">OWN ROW LINE</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Issue 001 of a series built on the composer row 107 handed forward: a tool that emits the next block&#x27;s gate line from the rotation log&#x27;s own last-use table, ranked by staleness, and never enumerating a universe.</p>
+<div class="files"><code>block-108-append-row.py</code> · <code>block-108-check.sh</code> · <code>block-108-compose.py</code> · <code>block-108-editorial.json</code> · <code>block-108-evidence.json</code> · <code>block-108-figuregate.py</code> …</div>
+</div>
+<div class="card scored">
+<h3><span class="n">#107</span> The Saturated Gate</h3>
+<div class="meta">
+<span>Document &middot; Operations × Software</span><br>
+<span>498 words · 9 files · 0.5d old</span>
+</div>
+<span class="badge sel">SELECTED 13/15</span>
+<span class="badge row">OWN ROW LINE</span>
+<span class="badge">BRIEF</span>
+<p class="sum">A document that treats the fleet&#x27;s rotation gate as a rule under measurement: which rows carry a machine-readable gate sentence, what universe each forbids, and whether each gate licensed the block that came after it.</p>
+<div class="files"><code>block-107-append-row.py</code> · <code>block-107-check.sh</code> · <code>block-107-editorial.json</code> · <code>block-107-evidence.json</code> · <code>block-107-mutants.py</code> · <code>block-107-page.py</code> …</div>
+</div>
+<div class="card scored">
+<h3><span class="n">#106</span> The Unlinked Sheet</h3>
+<div class="meta">
+<span>Experiment &middot; Design × Software</span><br>
+<span>508 words · 14 files · 0.7d old</span>
+</div>
+<span class="badge sel">SELECTED 13/15</span>
+<span class="badge row">OWN ROW LINE</span>
+<span class="badge">BRIEF</span>
+<p class="sum">The fleet distilled its own style sheet once — drafts/house-style/house-style.css, 1,126 bytes, 20 tokens, generated 2026-12-04 by block-64-extract.py.</p>
+<div class="files"><code>block-106-append-row.py</code> · <code>block-106-brief.py</code> · <code>block-106-check.sh</code> · <code>block-106-collide.py</code> · <code>block-106-editorial.json</code> · <code>block-106-evidence.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#105</span> The Borrowed Shell</h3>
+<div class="meta">
+<span>392 words · 11 files · 1.0d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge row">OWN ROW LINE</span>
+<span class="badge">BRIEF</span>
+<p class="sum">A classifier that splits the fleet&#x27;s HTML corpus into pages the fleet wrote and pages it merely downloaded, then re-reads three published readings over the split.</p>
+<div class="files"><code>block-105-append-row.py</code> · <code>block-105-brief.py</code> · <code>block-105-check.sh</code> · <code>block-105-editorial.json</code> · <code>block-105-evidence.json</code> · <code>block-105-figuregate.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#104</span> The Half-Life Ledger</h3>
+<div class="meta">
+<span>Tool &middot; Writing × Operations</span><br>
+<span>500 words · 11 files · 1.2d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge row">OWN ROW LINE</span>
+<span class="badge">BRIEF</span>
+<p class="sum">A read-only command answering one question per capture store file: which run, if any, left this behind — and if none, why not?</p>
+<div class="files"><code>block-104-append-row.py</code> · <code>block-104-brief.py</code> · <code>block-104-derived.json</code> · <code>block-104-editorial.json</code> · <code>block-104-evidence.json</code> · <code>block-104-figuregate.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#103</span> The Two-Faced Record</h3>
+<div class="meta">
+<span>Series &middot; Software × Writing</span><br>
+<span>470 words · 13 files · 1.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge row">OWN ROW LINE</span>
+<span class="badge">BRIEF</span>
+<p class="sum">The fleet keeps two records of its work and has never set them side by side.</p>
+<div class="files"><code>block-103-append-row.py</code> · <code>block-103-brief.py</code> · <code>block-103-check.sh</code> · <code>block-103-editorial.json</code> · <code>block-103-figuregate.json</code> · <code>block-103-figuregate.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#102</span> The Unsayable Verbs</h3>
+<div class="meta">
+<span>Document &middot; Research × Software</span><br>
+<span>493 words · 12 files · 1.7d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge row">OWN ROW LINE</span>
+<span class="badge">BRIEF</span>
+<p class="sum">The fleet&#x27;s run ledger records a marker the fleet has never read: the harness&#x27;s own unknown-tool summary, written when an agent reaches for a verb the harness does not expose.</p>
+<div class="files"><code>block-102-append-row.py</code> · <code>block-102-brief.py</code> · <code>block-102-check.sh</code> · <code>block-102-editorial.json</code> · <code>block-102-evidence.json</code> · <code>block-102-figuregate.py</code> …</div>
+</div>
+<div class="card scored">
+<h3><span class="n">#101</span> The Four Shapes</h3>
+<div class="meta">
+<span>Series &middot; Research × Writing</span><br>
+<span>500 words · 12 files · 2.0d old</span>
+</div>
+<span class="badge sel">SELECTED</span>
+<span class="badge row">OWN ROW LINE</span>
+<span class="badge">BRIEF</span>
+<p class="sum">A recurring written issue over the run ledger&#x27;s own two definitions of produced work — the deliverable and artifacts fields.</p>
+<div class="files"><code>block-101-append-row.py</code> · <code>block-101-check.sh</code> · <code>block-101-derived.json</code> · <code>block-101-editorial.json</code> · <code>block-101-evidence.json</code> · <code>block-101-figuregate.py</code> …</div>
+</div>
+<div class="card scored">
+<h3><span class="n">#100</span> The Second Home</h3>
+<div class="meta">
+<span>Experiment &middot; Operations × Research</span><br>
+<span>500 words · 12 files · 2.2d old</span>
+</div>
+<span class="badge sel">SELECTED</span>
+<span class="badge row">OWN ROW LINE</span>
+<span class="badge">BRIEF</span>
+<p class="sum">The ledger answers two questions about every run — what it did, and what the station&#x27;s own completionEvidence block graded.</p>
+<div class="files"><code>block-100-append-row.py</code> · <code>block-100-check.sh</code> · <code>block-100-editorial.json</code> · <code>block-100-evidence.json</code> · <code>block-100-figuregate.py</code> · <code>block-100-live.json</code> …</div>
+</div>
+<div class="card scored">
+<h3><span class="n">#099</span> The Unloaded Sheet</h3>
+<div class="meta">
+<span>Document &middot; Design × Writing</span><br>
+<span>500 words · 11 files · 2.5d old</span>
+</div>
+<span class="badge sel">SELECTED</span>
+<span class="badge row">OWN ROW LINE</span>
+<span class="badge">BRIEF</span>
+<p class="sum">The fleet distilled a house style from its own bytes on 2026-12-04 by majority vote — a token name on at least 3 fleet pages, valued by its most common literal.</p>
+<div class="files"><code>block-99-append-row.py</code> · <code>block-99-check.sh</code> · <code>block-99-editorial.json</code> · <code>block-99-evidence.json</code> · <code>block-99-figuregate.py</code> · <code>block-99-live.json</code> …</div>
+</div>
+<div class="card scored">
+<h3><span class="n">#098</span> The Stale Trigger Ledger</h3>
+<div class="meta">
+<span>Series &middot; Design × Operations</span><br>
+<span>494 words · 12 files · 2.7d old</span>
+</div>
+<span class="badge sel">SELECTED</span>
+<span class="badge row">OWN ROW LINE</span>
+<span class="badge">BRIEF</span>
+<p class="sum">A recurring one-page ledger, re-issued on a schedule, that re-derives for every job the fleet has switched OFF whether the cause that switched it off is still present.</p>
+<div class="files"><code>block-98-append-row.py</code> · <code>block-98-check.sh</code> · <code>block-98-derived.json</code> · <code>block-98-editorial.json</code> · <code>block-98-evidence.json</code> · <code>block-98-figuregate.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#097</span> The Uncomputed Targets</h3>
+<div class="meta">
+<span>Experiment &middot; Operations × Software</span><br>
+<span>493 words · 15 files · 3.0d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge row">OWN ROW LINE</span>
+<span class="badge">BRIEF</span>
+<p class="sum">A read-only experiment holding the fleet&#x27;s governing document against the fleet&#x27;s machinery. standing-ruleset-2026-11-30.md ships a 19-row registry whose fourth column declares how each rule may be audited; 5 rows name an explicit numeric target (target 0 ×3, should be 0, target &lt; 10/week) and a sixth names one as a word.</p>
+<div class="files"><code>block-97-append-row.py</code> · <code>block-97-check.sh</code> · <code>block-97-classify.py</code> · <code>block-97-derived.json</code> · <code>block-97-editorial.json</code> · <code>block-97-evidence.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#096</span> The Unobservable Registry</h3>
+<div class="meta">
+<span>Support &middot; Design × Software</span><br>
+<span>526 words · 6 files · 3.2d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">A read-only instrument that takes the fleet&#x27;s own rule registry — 19 rows, every one shipping an Auditable as observable, covering all 35 SR-nn ids — and reports which of those observables any fleet-authored file actually computes.</p>
+<div class="files"><code>block-96-derived.json</code> · <code>block-96-evidence.json</code> · <code>block-96-figuregate.py</code> · <code>block-96-mutants.py</code> · <code>block-96-probe.py</code> · <code>block-96-verify.py</code></div>
+</div>
+<div class="card brief">
+<h3><span class="n">#095</span> The Register Reconciler</h3>
+<div class="meta">
+<span>Tool &middot; Design × Research</span><br>
+<span>500 words · 8 files · 3.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">A read-only join of the fleet&#x27;s two registers of unfinished work.</p>
+<div class="files"><code>block-95-derived.json</code> · <code>block-95-evidence.json</code> · <code>block-95-figuregate.py</code> · <code>block-95-mutants.py</code> · <code>block-95-probe.py</code> · <code>block-95-register-reconcile.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#094</span> The Unjoined Ledger</h3>
+<div class="meta">
+<span>Document &middot; Operations × Writing</span><br>
+<span>498 words · 8 files · 3.7d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">One offline HTML page reporting that the fleet keeps two registers of its own unfinished work — the numbered items D01–D07 on the debt-clock page and the per-row CARRY: clauses in the rotation log — and that nothing joins them.</p>
+<div class="files"><code>block-94-derived.json</code> · <code>block-94-emit.py</code> · <code>block-94-evidence.json</code> · <code>block-94-figuregate.py</code> · <code>block-94-mutants.py</code> · <code>block-94-probe.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#092</span> The Repeat Shell (Research x Software) — SELECTED</h3>
+<div class="meta">
+<span>Research × Software</span><br>
+<span>493 words · 8 files · 4.2d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">A read-only experiment answering what two prior blocks left open: how much of the verify_2026 source archive repeats itself?</p>
+<div class="files"><code>block-92-derived.json</code> · <code>block-92-evidence.json</code> · <code>block-92-figuregate.py</code> · <code>block-92-logappend.py</code> · <code>block-92-mutants.py</code> · <code>block-92-probe.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#091</span> The Last Copy</h3>
+<div class="meta">
+<span>Series &middot; Research × Writing</span><br>
+<span>495 words · 7 files · 4.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Issue 1 of a recurring source ledger that re-reads a set block 90 published as one number and shows it is three claims wearing one figure.</p>
+<div class="files"><code>block-91-append-row.py</code> · <code>block-91-evidence.json</code> · <code>block-91-figuregate.py</code> · <code>block-91-ledger.py</code> · <code>block-91-mutants.py</code> · <code>block-91-probe.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#090</span> The Orphaned Archive</h3>
+<div class="meta">
+<span>Experiment &middot; Research × Operations</span><br>
+<span>485 words · 7 files · 4.7d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">A shipped rig that asks whether the fleet&#x27;s ten verify_2026 stamp directories — 1123 files, 388 MB, a fetched-source cache whose payloads are 716 HTML, 31 PDF and 6 other signed by magic bytes — are still load-bearing, and what happened to a ledger that carries 98 claim rows in its own December archive against 44 in the live oversight-budget store.</p>
+<div class="files"><code>block-90-editorial.json</code> · <code>block-90-evidence.json</code> · <code>block-90-figuregate.py</code> · <code>block-90-logappend.py</code> · <code>block-90-mutants.py</code> · <code>block-90-probe.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#088</span> What it is</h3>
+<div class="meta">
+<span>Tool &middot; Design × Operations</span><br>
+<span>498 words · 7 files · 5.2d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Shape Tool (last at 83), pair Design × Operations (last at 75).</p>
+<div class="files"><code>block-88-append-row.py</code> · <code>block-88-evidence.json</code> · <code>block-88-figuregate.py</code> · <code>block-88-mutants.py</code> · <code>block-88-probe.py</code> · <code>block-88-sheetcheck.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#087</span> What it is</h3>
+<div class="meta">
+<span>Support &middot; Research × Software</span><br>
+<span>491 words · 7 files · 5.4d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Shape Support (last at 74) | Pair Research × Software (last at 76); row 86 forbade Document, Series, Experiment and Operations × Writing. ## What it is</p>
+<div class="files"><code>block-87-append-row.py</code> · <code>block-87-derived.json</code> · <code>block-87-evidence.json</code> · <code>block-87-figuregate.py</code> · <code>block-87-mutants.py</code> · <code>block-87-probe.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#086</span> What it is</h3>
+<div class="meta">
+<span>Experiment &middot; Operations × Writing</span><br>
+<span>500 words · 10 files · 5.4d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Shape Experiment (last at 81) | Pair Operations x Writing (last at 68); row 85 forbade Document, Series, Operations x Software. ## What it is</p>
+<div class="files"><code>block-86-append-row.py</code> · <code>block-86-brief.py</code> · <code>block-86-clean.py</code> · <code>block-86-derived.json</code> · <code>block-86-evidence.json</code> · <code>block-86-figuregate.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#085</span> What it is</h3>
+<div class="meta">
+<span>Document &middot; Operations × Software</span><br>
+<span>500 words · 7 files · 5.7d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Shape Document (last at 82) | Pair Operations x Software (last at 70); row 84 forbade Series and Operations x Research, so both axes rotate. ## What it is</p>
+<div class="files"><code>block-85-brief.py</code> · <code>block-85-derived.json</code> · <code>block-85-evidence.json</code> · <code>block-85-figuregate.py</code> · <code>block-85-mutants.py</code> · <code>block-85-probe.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#083</span> The Drifted Sheet</h3>
+<div class="meta">
+<span>Tool &middot; Design × Software</span><br>
+<span>610 words · 7 files · 6.2d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">A tool that re-runs block 64&#x27;s own token predicate over today&#x27;s shipped pages and reports, for each canonical token in drafts/house-style/house-style.css: how many pages declare it, how many declare a different value, and whether a shipped value now out-ranks the canonical one — with the margin printed, because two of those ranks are decided by a single copy.</p>
+<div class="files"><code>block-83-append-row.py</code> · <code>block-83-briefcheck.py</code> · <code>block-83-check.sh</code> · <code>block-83-editorial.json</code> · <code>block-83-evidence.json</code> · <code>block-83-probe.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#082</span> The Quiet Shelf</h3>
+<div class="meta">
+<span>Document &middot; Research × Writing</span><br>
+<span>842 words · 8 files · 6.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">An instrument that asks how much of the fleet&#x27;s own ideation ever comes back.</p>
+<div class="files"><code>block-82-briefcheck.py</code> · <code>block-82-evidence.json</code> · <code>block-82-mutants.py</code> · <code>block-82-page.py</code> · <code>block-82-probe.py</code> · <code>block-82-row.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#081</span> The Unopened Brief</h3>
+<div class="meta">
+<span>709 words · 10 files · 6.7d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">block-81-probe.py walks every drafts/block--build-brief.md, extracts the artifact each brief names, and checks the filesystem.</p>
+<div class="files"><code>block-81-append-row.py</code> · <code>block-81-briefcheck.py</code> · <code>block-81-derived.json</code> · <code>block-81-editorial.json</code> · <code>block-81-evidence.json</code> · <code>block-81-mutants.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#080</span> The Carry Ledger</h3>
+<div class="meta">
+<span>Tool &middot; Operations × Software</span><br>
+<span>563 words · 7 files · 7.2d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">A one-page HTML ledger that reads the standing CARRY untouched clause out of every rotation-log row, lists each carried item with its age in blocks and in days, and re-checks each item&#x27;s own published figure against disk.</p>
+<div class="files"><code>block-80-append-row.py</code> · <code>block-80-briefcheck.py</code> · <code>block-80-derived.json</code> · <code>block-80-evidence.json</code> · <code>block-80-mutants.py</code> · <code>block-80-probe.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#079</span> What it is</h3>
+<div class="meta">
+<span>Series &middot; Software × Writing</span><br>
+<span>496 words · 9 files · 7.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Pair: Software × Writing · Shape: Series · Selected: C1 of 3 (14/15) Rotation: shape Series (last at 72), pair rotated away from Research × Operations.</p>
+<div class="files"><code>block-79-append-row.py</code> · <code>block-79-briefcheck.json</code> · <code>block-79-briefcheck.py</code> · <code>block-79-derived.json</code> · <code>block-79-evidence.json</code> · <code>block-79-mutants.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#075</span> The Focus Ring Ledger</h3>
+<div class="meta">
+<span>564 words · 7 files · 14.2d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">block-75-focus-gate.py grades a page FAULTED when it ships focusable elements and its own bytes give no focus indicator, plus a read-only census.</p>
+<div class="files"><code>block-75-evidence.json</code> · <code>block-75-focus-gate.py</code> · <code>block-75-mutants.json</code> · <code>block-75-mutants.py</code> · <code>block-75-page.py</code> · <code>block-75-probe.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#074</span> The Ownerless Ledger</h3>
+<div class="meta">
+<span>424 words · 12 files · 14.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">A standing register of the fleet&#x27;s own recurring carries, built from the rotation log instead of from prose.</p>
+<div class="files"><code>block-74-append-row.py</code> · <code>block-74-brief.py</code> · <code>block-74-briefcheck.py</code> · <code>block-74-check.sh</code> · <code>block-74-derived.json</code> · <code>block-74-evidence.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#073</span> What it is and who it is for</h3>
+<div class="meta">
+<span>Experiment &middot; Research × Operations</span><br>
+<span>495 words · 5 files · 14.7d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Experiment (last at 66) · Research × Operations · draft for the Commander. ## What it is and who it is for</p>
+<div class="files"><code>block-73-evidence.json</code> · <code>block-73-mutants.py</code> · <code>block-73-prereg.md</code> · <code>block-73-probe.py</code> · <code>block-73-verify.py</code></div>
+</div>
+<div class="card brief">
+<h3><span class="n">#071</span> What it is</h3>
+<div class="meta">
+<span>Document &middot; Writing × Design</span><br>
+<span>494 words · 3 files · 15.2d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Document (last at 69) · Writing × Design (last at 64) · draft for the Commander. ## What it is The fleet stamps a byline on 320 of its 602 authored pages — a footer</p>
+<div class="files"><code>block-71-briefcheck.py</code> · <code>block-71-evidence.json</code> · <code>block-71-verify.py</code></div>
+</div>
+<div class="card brief">
+<h3><span class="n">#070</span> The Unrun Inventory</h3>
+<div class="meta">
+<span>276 words · 11 files · 15.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">The fleet&#x27;s prose names a file and expects something to run it; nothing checks the cited file can be run.</p>
+<div class="files"><code>block-70-brief.py</code> · <code>block-70-briefcheck.json</code> · <code>block-70-briefcheck.py</code> · <code>block-70-derived.json</code> · <code>block-70-evidence.json</code> · <code>block-70-mutants.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#069</span> The Announced Clock</h3>
+<div class="meta">
+<span>316 words · 3 files · 16.0d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">A reconciliation page: every cadence a shipped artifact promises in its own prose, against the jobs the scheduler actually holds.</p>
+<div class="files"><code>block-69-evidence.json</code> · <code>block-69-probe.py</code> · <code>block-69-verify.py</code></div>
+</div>
+<div class="card brief">
+<h3><span class="n">#068</span> The Debt Clock</h3>
+<div class="meta">
+<span>430 words · 14 files · 16.2d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">A tool that reads the fleet&#x27;s own deferral prose — the CARRY: clauses it writes into its log — and emits a register: one row per deferred item, with the block it was first named, the block it was last named, its age in blocks, and a status.</p>
+<div class="files"><code>block-68-brief.py</code> · <code>block-68-briefcheck.json</code> · <code>block-68-briefcheck.py</code> · <code>block-68-candidates.json</code> · <code>block-68-check.sh</code> · <code>block-68-debt-clock.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#067</span> The Opening Screen</h3>
+<div class="meta">
+<span>316 words · 8 files · 16.2d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">What it is: a two-band format for every artifact this fleet hands you, plus a gate that fails any document a reader cannot understand from its first screen.</p>
+<div class="files"><code>block-67-brief.py</code> · <code>block-67-check.sh</code> · <code>block-67-evidence.json</code> · <code>block-67-mutants.json</code> · <code>block-67-mutants.py</code> · <code>block-67-opening-gate.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#066</span> What it is</h3>
+<div class="meta">
+<span>Experiment &middot; Research × Design</span><br>
+<span>788 words · 3 files · 16.7d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Shape Experiment · Pair Research × Design · Date 2026-12-04 ## What it is</p>
+<div class="files"><code>block-66-check.py</code> · <code>block-66-mutants.json</code> · <code>block-66-mutants.py</code></div>
+</div>
+<div class="card brief">
+<h3><span class="n">#064</span> Honesty.</h3>
+<div class="meta">
+<span>689 words · 11 files · 17.2d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">The fleet has re-typed its own design tokens by hand: 29 names recur on 3+ pages, 1396 custom-property names exist in total, across 671 HTML pages and 945 inline &lt;style&gt; blocks — and 0 canonical style files exist to import from.</p>
+<div class="files"><code>block-64-append-row.py</code> · <code>block-64-brief.py</code> · <code>block-64-briefcheck.py</code> · <code>block-64-check.sh</code> · <code>block-64-evidence.json</code> · <code>block-64-extract.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#063</span> Block 63: The Written Procedure</h3>
+<div class="meta">
+<span>Document &middot; Writing × Research</span><br>
+<span>894 words · 16 files · 17.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Shape Document · Pair Writing x Research · Rotation not Support, not Design x Operations · Deliverable one markdown file plus the tool it describes ## What it is</p>
+<div class="files"><code>block-63-append-row.py</code> · <code>block-63-brief.py</code> · <code>block-63-briefcheck.json</code> · <code>block-63-briefcheck.py</code> · <code>block-63-candidates.json</code> · <code>block-63-check.sh</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#062</span> What it is</h3>
+<div class="meta">
+<span>Support &middot; Design × Operations</span><br>
+<span>1017 words · 10 files · 17.7d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Shape Support · pairing Design x Operations (last four shapes: Document, Experiment, Tool, Series; this shape and pairing repeat neither).</p>
+<div class="files"><code>block-62-brief.py</code> · <code>block-62-briefcheck.json</code> · <code>block-62-briefcheck.py</code> · <code>block-62-candidates.json</code> · <code>block-62-check.sh</code> · <code>block-62-evidence.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#061</span> The Missing Shelf, issue one</h3>
+<div class="meta">
+<span>Research × Writing</span><br>
+<span>972 words · 8 files · 18.0d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Block 61 - Research x Writing - SERIES - draft for the Commander.</p>
+<div class="files"><code>block-61-brief.py</code> · <code>block-61-briefcheck.py</code> · <code>block-61-check.sh</code> · <code>block-61-mutants.json</code> · <code>block-61-mutants.py</code> · <code>block-61-provenance.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#060</span> The Index Drift Receipt</h3>
+<div class="meta">
+<span>Inde × Drift</span><br>
+<span>947 words · 9 files · 18.2d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Block 60 · Software × Operations · TOOL · draft for the Commander.</p>
+<div class="files"><code>block-60-brief.py</code> · <code>block-60-briefcheck.py</code> · <code>block-60-check.sh</code> · <code>block-60-index-drift.json</code> · <code>block-60-index-drift.py</code> · <code>block-60-mutants.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#059</span> Block 59 · The Green Light</h3>
+<div class="meta">
+<span>Experiment &middot; Design × Operations</span><br>
+<span>658 words · 8 files · 18.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Pairing: Design × Operations (last at block 37) · Shape: Experiment (last at 54) · Draft for the Commander ## What it is The station&#x27;s health light reads healthy: true off scheduler tick state, not off the jobs</p>
+<div class="files"><code>block-59-brief.py</code> · <code>block-59-briefcheck.py</code> · <code>block-59-check.sh</code> · <code>block-59-health-evidence.json</code> · <code>block-59-health-predicate.py</code> · <code>block-59-mutants.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#058</span> The Rule Stubs</h3>
+<div class="meta">
+<span>Document &middot; Writing × Operations</span><br>
+<span>699 words · 8 files · 18.7d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Block 58 — Writing × Operations — shape: Document — held for the Commander ## What it is</p>
+<div class="files"><code>block-58-briefcheck.py</code> · <code>block-58-candidates.json</code> · <code>block-58-check.sh</code> · <code>block-58-mutants.py</code> · <code>block-58-predictions.json</code> · <code>block-58-rule-census.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#057</span> The Stranded Press</h3>
+<div class="meta">
+<span>Support &middot; Software × Writing</span><br>
+<span>887 words · 7 files · 19.0d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Block 57 - Software x Writing - shape: Support - held for the Commander ## What it is</p>
+<div class="files"><code>block-57-brief.py</code> · <code>block-57-cadence.json</code> · <code>block-57-mutants.json</code> · <code>block-57-mutants.py</code> · <code>block-57-stranded.json</code> · <code>block-57-stranded.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#056</span> The Watchbill</h3>
+<div class="meta">
+<span>Tool &middot; Operations × Research</span><br>
+<span>753 words · 12 files · 19.2d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Block 56 · Operations x Research · shape: Tool · 2026-12-02 ## What it is</p>
+<div class="files"><code>block-56-brief.py</code> · <code>block-56-briefcheck.py</code> · <code>block-56-cadence-absence.json</code> · <code>block-56-cadence-absence.py</code> · <code>block-56-check.sh</code> · <code>block-56-failure-class.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#055</span> What it is</h3>
+<div class="meta">
+<span>Series &middot; Writing × Software</span><br>
+<span>540 words · 9 files · 19.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Shape: Series · issue 001 — Pairing: Writing × Software ## What it is A recurring measurement of the fleet&#x27;s own recurring artifacts.</p>
+<div class="files"><code>block-55-brief.py</code> · <code>block-55-briefcheck.py</code> · <code>block-55-check.sh</code> · <code>block-55-issue-ladder.json</code> · <code>block-55-issue-ladder.py</code> · <code>block-55-mutants.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#054</span> What it is</h3>
+<div class="meta">
+<span>Experiment</span><br>
+<span>640 words · 8 files · 19.7d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Research &amp;times; Design / Experiment.</p>
+<div class="files"><code>block-54-brief.py</code> · <code>block-54-briefcheck.py</code> · <code>block-54-check.sh</code> · <code>block-54-mutants.json</code> · <code>block-54-mutants.py</code> · <code>block-54-scope-gap.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#053</span> Candidates, scored /5 (novelty · effort, 5 = cheap · unattended shippability)</h3>
+<div class="meta">
+<span>Tool &middot; Software × Operations</span><br>
+<span>745 words · 8 files · 20.0d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Software × Operations, Tool. 2026-12-01.</p>
+<div class="files"><code>block-53-brief.py</code> · <code>block-53-briefcheck.py</code> · <code>block-53-check.sh</code> · <code>block-53-mutants.json</code> · <code>block-53-mutants.py</code> · <code>block-53-receipt.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#052</span> Candidates, scored /5 (novelty · effort, 5 = cheap · unattended shippability)</h3>
+<div class="meta">
+<span>Document &middot; Design × Writing</span><br>
+<span>684 words · 10 files · 20.2d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Design × Writing, Document. 2026-12-01.</p>
+<div class="files"><code>block-52-brief.py</code> · <code>block-52-briefcheck.py</code> · <code>block-52-check.sh</code> · <code>block-52-landing.json</code> · <code>block-52-landing.py</code> · <code>block-52-mutants.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#051</span> Candidates, scored /5 (novelty · effort, 5 = cheap · unattended shippability)</h3>
+<div class="meta">
+<span>Tool &middot; Software × Operations</span><br>
+<span>697 words · 6 files · 20.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Software × Operations, Tool. 2026-11-30.</p>
+<div class="files"><code>block-51-brief.py</code> · <code>block-51-briefcheck.py</code> · <code>block-51-mutants.json</code> · <code>block-51-mutants.py</code> · <code>block-51-retrofit.json</code> · <code>block-51-retrofit.py</code></div>
+</div>
+<div class="card brief">
+<h3><span class="n">#050</span> What it is</h3>
+<div class="meta">
+<span>Experiment &middot; Research × Writing</span><br>
+<span>724 words · 16 files · 20.7d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Experiment · Research x Writing.</p>
+<div class="files"><code>block-50-brief.py</code> · <code>block-50-briefcheck.py</code> · <code>block-50-gate-green.json</code> · <code>block-50-gate-red.json</code> · <code>block-50-ghost-procedure-evidence-post.json</code> · <code>block-50-ghost-procedure-evidence-pre.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#048</span> The Continuity Ledger, issue 001</h3>
+<div class="meta">
+<span>1152 words · 11 files · 21.2d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">One issue per week.</p>
+<div class="files"><code>block-48-briefcheck.py</code> · <code>block-48-cdp.json</code> · <code>block-48-continuity.json</code> · <code>block-48-continuity.py</code> · <code>block-48-figures.json</code> · <code>block-48-mutants.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#047</span> Candidates, scored /5 (novelty · effort, 5 = cheap · unattended shippability)</h3>
+<div class="meta">
+<span>Document &middot; Research × Software</span><br>
+<span>673 words · 9 files · 21.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Research × Software, Document. 2026-11-29.</p>
+<div class="files"><code>block-47-briefcheck.py</code> · <code>block-47-gate-green.json</code> · <code>block-47-gate-red.json</code> · <code>block-47-mutants.py</code> · <code>block-47-overlap.mjs</code> · <code>block-47-page.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#046</span> Candidates, scored /5 (novelty · effort, 5 = cheap · unattended shippability)</h3>
+<div class="meta">
+<span>Experiment &middot; Design × Software</span><br>
+<span>707 words · 11 files · 21.7d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Design × Software, Experiment. 2026-11-29.</p>
+<div class="files"><code>block-46-brief.py</code> · <code>block-46-empty-state-probe.py</code> · <code>block-46-empty-state.json</code> · <code>block-46-empty-state.py</code> · <code>block-46-fix-measurement.json</code> · <code>block-46-mutants.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#045</span> What it is</h3>
+<div class="meta">
+<span>Tool &middot; Software × Writing</span><br>
+<span>1016 words · 5 files · 20.9d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Shape: Tool · Pair: Software × Writing · 2026-11-29 · the top-scoring candidate, and built, not only briefed. ## Candidates — scored on novelty, effort (higher = cheaper) and unattended shippability</p>
+<div class="files"><code>block-45-brief.py</code> · <code>block-45-cite-evidence.json</code> · <code>block-45-cite-resolver.py</code> · <code>block-45-mutants.py</code> · <code>block-45-verify.py</code></div>
+</div>
+<div class="card brief">
+<h3><span class="n">#044</span> The three candidates, scored</h3>
+<div class="meta">
+<span>Document &middot; Writing × Operations</span><br>
+<span>1343 words · 7 files · 22.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">The daily front door (drafts/front-door/) writes one page per day, and every page carries the line 1220 in corpus · 53 dated pages.</p>
+<div class="files"><code>block-44-fix-measurement.json</code> · <code>block-44-front-door-drift-probe.py</code> · <code>block-44-front-door-history-probe.py</code> · <code>block-44-mutant-check.py</code> · <code>block-44-probe-v1-rejected.json</code> · <code>block-44-probe.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#043</span> The Concept Reach</h3>
+<div class="meta">
+<span>639 words · 10 files · 22.7d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">A snippet index (drafts/front-door/snippets.json) built from disk, plus a before/after recall measurement of the same ten queries against a name-only index and a text-carrying index.</p>
+<div class="files"><code>block-43-figures.json</code> · <code>block-43-gate-green.json</code> · <code>block-43-gate-red.json</code> · <code>block-43-mutants.json</code> · <code>block-43-mutants.py</code> · <code>block-43-page.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#042</span> The two other candidates</h3>
+<div class="meta">
+<span>Document &middot; Research × Writing</span><br>
+<span>977 words · 15 files · 23.0d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">A read-only instrument that asks two questions a green gate never asks of a page: how much of the corpus can it reach, and does any page you open point at it.</p>
+<div class="files"><code>block-42-brief.py</code> · <code>block-42-expected.json</code> · <code>block-42-figures.json</code> · <code>block-42-figures.py</code> · <code>block-42-gate-green.json</code> · <code>block-42-gate-red.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#041</span> The three candidates</h3>
+<div class="meta">
+<span>Tool &middot; Software × Design</span><br>
+<span>893 words · 10 files · 23.2d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">A composer that reads the same census rules the repaired index used and emits a front door the Commander can actually use on a phone: a stub (4.3 screens at 390×844) with a live search box over all 1,130 artifacts, a grid of 53 dated pages, and the 25 newest rows.</p>
+<div class="files"><code>block-41-briefcheck.py</code> · <code>block-41-figures.json</code> · <code>block-41-front-door.py</code> · <code>block-41-gate-green.json</code> · <code>block-41-gate-red.json</code> · <code>block-41-mutants.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#040</span> The Front Door Reach (issue 001)</h3>
+<div class="meta">
+<span>1302 words · 14 files · 23.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">The same 1,122 artifacts emitted as a stub plus twelve month pages, each row reduced to title, room, date and a one-line gloss.</p>
+<div class="files"><code>block-40-gate-green.json</code> · <code>block-40-gate-red.json</code> · <code>block-40-mutants.json</code> · <code>block-40-mutants.py</code> · <code>block-40-page.py</code> · <code>block-40-probe-control.json</code> …</div>
+</div>
+<div class="card bare">
+<h3><span class="n">#039</span> &lt;untitled&gt;</h3>
+<div class="meta">
+<span>0 words · 10 files · 23.7d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">NO BRIEF</span>
+<p class="sum none">no brief written for this block</p>
+<div class="files"><code>block-39-front-door.json</code> · <code>block-39-front-door.py</code> · <code>block-39-gate-green.json</code> · <code>block-39-gate-index.json</code> · <code>block-39-gate-red.json</code> · <code>block-39-mutants.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#038</span> Build Brief: The Replay Gap Ledger</h3>
+<div class="meta">
+<span>Tool &middot; Software × Operations</span><br>
+<span>1132 words · 7 files · 24.0d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Pairing: Software × Operations | Shape: Tool | Date: 2026-11-27 ---</p>
+<div class="files"><code>block-38-mutants.py</code> · <code>block-38-page.py</code> · <code>block-38-replay-ledger.json</code> · <code>block-38-replay-ledger.py</code> · <code>block-38-scratch-census.json</code> · <code>block-38-scratch-census.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#037</span> The Rule</h3>
+<div class="meta">
+<span>1444 words · 11 files · 24.2d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Design × Operations · Experiment · 2026-11-27 · page: drafts/block-37-rule-fire-fidelity.html (18,174 B, sha256 923072f2…) ## The finding</p>
+<div class="files"><code>block-37-gate-green.json</code> · <code>block-37-gate-red.json</code> · <code>block-37-mutants.py</code> · <code>block-37-page.py</code> · <code>block-37-rule-fidelity.json</code> · <code>block-37-rule-fidelity.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#036</span> The Corpus Scope Ledger</h3>
+<div class="meta">
+<span>791 words · 14 files · 24.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Research × Software · Tool · 2026-11-26 · page: drafts/block-36-corpus-scope-ledger.html (sha256 2cc5a1cc…, 15,041 B) ## The finding</p>
+<div class="files"><code>block-36-corpus-scope-ledger-structure.json</code> · <code>block-36-gate-green.json</code> · <code>block-36-gate-red.json</code> · <code>block-36-log.py</code> · <code>block-36-mutants.py</code> · <code>block-36-page.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#035</span> The Prediction Ledger — the fleet keeps its receipts and reads none of them</h3>
+<div class="meta">
+<span>Series &middot; Research × Design</span><br>
+<span>1370 words · 12 files · 24.7d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Date: 2026-11-26 · Instrument: idea-blocks/block-35-ledger.py (exit 0, byte-identical on re-run) Page: drafts/block-35-prediction-ledger.html · Evidence: idea-blocks/block-35-ledger.json, idea-blocks/block-35-citations.json · Predictions, written first: idea-blocks/block-35-predictions.md</p>
+<div class="files"><code>block-35-citations.json</code> · <code>block-35-citations.py</code> · <code>block-35-gate-green.json</code> · <code>block-35-gate-red.json</code> · <code>block-35-ledger.json</code> · <code>block-35-ledger.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#034</span> What it is</h3>
+<div class="meta">
+<span>Support &middot; Software × Writing</span><br>
+<span>1340 words · 11 files · 0.2d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Pair: Software × Writing · Shape: Support · Date: 2026-11-26 Falsifies: block 33&#x27;s published failure mode — &quot;0 of 44 scheduled jobs rebuild the hash-bound rule registry&quot; — by building the path that closes it, and running it against the live registry.</p>
+<div class="files"><code>block-34-independent-recheck.json</code> · <code>block-34-mutants.json</code> · <code>block-34-mutants.py</code> · <code>block-34-registry-watch-publish-20261206.json</code> · <code>block-34-registry-watch-published.json</code> · <code>block-34-registry-watch.cycle-2026-11-28T2235.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#033</span> What it is</h3>
+<div class="meta">
+<span>Document &middot; Design × Software</span><br>
+<span>1512 words · 10 files · 25.2d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Pair: Design × Software · Shape: Document · Date: 2026-11-26 Falsifies: block 32&#x27;s own published limit — &quot;the registry can only be as complete as the prose someone remembered to write down&quot; — by measuring the denominator it never had</p>
+<div class="files"><code>block-33-contract.json</code> · <code>block-33-contract.py</code> · <code>block-33-gate-green.json</code> · <code>block-33-gate-red.json</code> · <code>block-33-mutants.py</code> · <code>block-33-page.py</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#032</span> The Retired</h3>
+<div class="meta">
+<span>871 words · 6 files · 6.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Shape: Experiment · Pair: Research × Operations · Date: 2026-11-25 Instruments: idea-blocks/block-32-rule-registry.py, -mutants.py, -verify.py, -page.py Artifacts: references/retired-rules.json (2754 bytes, 4 rules), drafts/block-32-rule-registry.html</p>
+<div class="files"><code>block-32-mutants.py</code> · <code>block-32-page.py</code> · <code>block-32-rule-registry.json</code> · <code>block-32-rule-registry.py</code> · <code>block-32-shot.mjs</code> · <code>block-32-verify.py</code></div>
+</div>
+<div class="card brief">
+<h3><span class="n">#031</span> The Retired Rule Watch</h3>
+<div class="meta">
+<span>984 words · 10 files · 25.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Pair: Design × Operations · Shape: Tool · Date: 2026-11-25 Status: built and run.</p>
+<div class="files"><code>block-31-final-gate.json</code> · <code>block-31-gate-green.json</code> · <code>block-31-gate-red.json</code> · <code>block-31-mutants.py</code> · <code>block-31-page-gate-green.json</code> · <code>block-31-page-gate-red.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#029</span> Candidates (scored 1–5, this run)</h3>
+<div class="meta">
+<span>Tool &middot; Research × Writing</span><br>
+<span>1070 words · 15 files · 26.2d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Pair: Research × Writing · Shape: Tool · Date: 2026-11-25 Falsifies: block 28&#x27;s shipped claim that /home/hermes/fleet &quot;does not exist on this machine&quot; ## Candidates (scored 1–5, this run)</p>
+<div class="files"><code>block-29-claims.json</code> · <code>block-29-claims.py</code> · <code>block-29-gate-baseline.mjs</code> · <code>block-29-gate-final-green.json</code> · <code>block-29-gate-final-red.json</code> · <code>block-29-gate-green.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#028</span> Candidates (scored 1–5, this run)</h3>
+<div class="meta">
+<span>Document &middot; Software × Operations</span><br>
+<span>1137 words · 29 files · 26.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Pair: Software × Operations · Shape: Document · Date: 2026-11-24 Falsifies: block 26&#x27;s published &quot;0 of 131 page-results carry a sha256&quot; ## Candidates (scored 1–5, this run)</p>
+<div class="files"><code>block-28-diag.py</code> · <code>block-28-diag2.py</code> · <code>block-28-gate-green-final.json</code> · <code>block-28-gate-green-final2.json</code> · <code>block-28-gate-green.json</code> · <code>block-28-gate-green2.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#027</span> Candidates (scored 1–5, this run)</h3>
+<div class="meta">
+<span>Experiment &middot; Design × Research</span><br>
+<span>1599 words · 29 files · 26.7d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Pair: Design × Research · Shape: Experiment Date: 2026-11-24 ## Candidates (scored 1–5, this run)</p>
+<div class="files"><code>block-27-gate-clean-inplace.json</code> · <code>block-27-gate-ctrl-minwidth.json</code> · <code>block-27-gate-inplace.json</code> · <code>block-27-gate-live-green.json</code> · <code>block-27-gate-live-inplace.json</code> · <code>block-27-gate-live-red.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#026</span> Candidates (scored 1–5, this run)</h3>
+<div class="meta">
+<span>Document &middot; Software × Operations</span><br>
+<span>1150 words · 19 files · 27.0d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Pair: Software × Operations · Shape: Document (issue 001 of a recurring ledger) ## Candidates (scored 1–5, this run)</p>
+<div class="files"><code>block-26-binding.json</code> · <code>block-26-corpus-all.json</code> · <code>block-26-corpus.json</code> · <code>block-26-gate-all.json</code> · <code>block-26-gate-debt.json</code> · <code>block-26-gate-green-final.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#025</span> Three candidates</h3>
+<div class="meta">
+<span>Tool &middot; Design × Software</span><br>
+<span>939 words · 7 files · 27.2d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">A read-only instrument that walks every shipped page and every page emitter, extracts the phone-stacking rule and the table() helper signature, and reports how many distinct copies exist and how they have drifted.</p>
+<div class="files"><code>block-25-components.json</code> · <code>block-25-components.py</code> · <code>block-25-gate-green.json</code> · <code>block-25-gate-red.json</code> · <code>block-25-page.py</code> · <code>block-25-predictions.md</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#024</span> Build Brief: The Render Contract Debt Ledger</h3>
+<div class="meta">
+<span>Document &middot; Design × Operations</span><br>
+<span>1042 words · 11 files · 27.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Pairing: Design × Operations | Shape: Document | Date: 2026-11-23 ---</p>
+<div class="files"><code>block-24-diffcheck.py</code> · <code>block-24-emit.py</code> · <code>block-24-gate-green.json</code> · <code>block-24-gate-red.json</code> · <code>block-24-last-section-probe.mjs</code> · <code>block-24-ledger.json</code> …</div>
+</div>
+<div class="card brief">
+<h3><span class="n">#022</span> Build Brief: The Failure Memory Archive</h3>
+<div class="meta">
+<span>Document &middot; Software × Writing</span><br>
+<span>627 words · 3 files · 28.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">Pairing: Software × Writing | Shape: Document | Date: 2026-11-22 ---</p>
+<div class="files"><code>block-22-build-brief.html</code> · <code>block-22-build-brief.json</code> · <code>block-22-page.py</code></div>
+</div>
+<div class="card bare">
+<h3><span class="n">#019</span> &lt;untitled&gt;</h3>
+<div class="meta">
+<span>0 words · 18 files · 33.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">NO BRIEF</span>
+<p class="sum none">no brief written for this block</p>
+<div class="files"><code>block-19-gate-final-green.json</code> · <code>block-19-gate-final-red.json</code> · <code>block-19-gate-final2-green.json</code> · <code>block-19-gate-final2-red.json</code> · <code>block-19-gate-final2-rel.json</code> · <code>block-19-gate-green.json</code> …</div>
+</div>
+<div class="card bare">
+<h3><span class="n">#018</span> &lt;untitled&gt;</h3>
+<div class="meta">
+<span>0 words · 11 files · 33.8d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">NO BRIEF</span>
+<p class="sum none">no brief written for this block</p>
+<div class="files"><code>block-18-channel2.py</code> · <code>block-18-gate-final-green.json</code> · <code>block-18-gate-final-red.json</code> · <code>block-18-gate-green.json</code> · <code>block-18-gate-red.json</code> · <code>block-18-gate-rel.json</code> …</div>
+</div>
+<div class="card bare">
+<h3><span class="n">#017</span> &lt;untitled&gt;</h3>
+<div class="meta">
+<span>0 words · 10 files · 34.0d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">NO BRIEF</span>
+<p class="sum none">no brief written for this block</p>
+<div class="files"><code>block-17-controls.json</code> · <code>block-17-controls.py</code> · <code>block-17-gate-final-green.json</code> · <code>block-17-gate-final-red.json</code> · <code>block-17-gate-final2.json</code> · <code>block-17-gate-green.json</code> …</div>
+</div>
+<div class="card bare">
+<h3><span class="n">#016</span> &lt;untitled&gt;</h3>
+<div class="meta">
+<span>0 words · 4 files · 34.3d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">NO BRIEF</span>
+<p class="sum none">no brief written for this block</p>
+<div class="files"><code>block-16-gate-abs.json</code> · <code>block-16-gate-final.json</code> · <code>block-16-gate-rel.json</code> · <code>block-16-gate-shipped.json</code></div>
+</div>
+<div class="card bare">
+<h3><span class="n">#015</span> &lt;untitled&gt;</h3>
+<div class="meta">
+<span>0 words · 18 files · 34.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">NO BRIEF</span>
+<p class="sum none">no brief written for this block</p>
+<div class="files"><code>block-15-gate-a.json</code> · <code>block-15-gate-b-mutant.json</code> · <code>block-15-gate-c.json</code> · <code>block-15-gate-d.json</code> · <code>block-15-gate-d2-mutant.json</code> · <code>block-15-gate-final-rel.json</code> …</div>
+</div>
+<div class="card bare">
+<h3><span class="n">#013</span> &lt;untitled&gt;</h3>
+<div class="meta">
+<span>0 words · 6 files · 42.6d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">NO BRIEF</span>
+<p class="sum none">no brief written for this block</p>
+<div class="files"><code>block-13-classify.json</code> · <code>block-13-classify.py</code> · <code>block-13-inventory.json</code> · <code>block-13-inventory.py</code> · <code>block-13-shelf.json</code> · <code>block-13-shelf.py</code></div>
+</div>
+<div class="card bare">
+<h3><span class="n">#012</span> &lt;untitled&gt;</h3>
+<div class="meta">
+<span>0 words · 11 files · 34.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">NO BRIEF</span>
+<p class="sum none">no brief written for this block</p>
+<div class="files"><code>block-12-briefing.html</code> · <code>block-12-controls.html</code> · <code>block-12-html-audit.json</code> · <code>block-12-offline-audit.json</code> · <code>block-12-phone.png</code> · <code>block-12-render-gate.json</code> …</div>
+</div>
+<div class="card bare">
+<h3><span class="n">#011</span> &lt;untitled&gt;</h3>
+<div class="meta">
+<span>0 words · 5 files · 26.7d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">NO BRIEF</span>
+<p class="sum none">no brief written for this block</p>
+<div class="files"><code>block-11-briefing.html</code> · <code>block-11-gate.json</code> · <code>block-11-gate.py</code> · <code>block-11-shot.png</code> · <code>block-11-the-contaminated-gate.md</code></div>
+</div>
+<div class="card bare">
+<h3><span class="n">#010</span> &lt;untitled&gt;</h3>
+<div class="meta">
+<span>0 words · 7 files · 42.7d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">NO BRIEF</span>
+<p class="sum none">no brief written for this block</p>
+<div class="files"><code>block-10-baseline.json</code> · <code>block-10-briefing.html</code> · <code>block-10-desk.py</code> · <code>block-10-shot.png</code> · <code>block-10-similarity.json</code> · <code>block-10-similarity.py</code> …</div>
+</div>
+<div class="card bare">
+<h3><span class="n">#009</span> &lt;untitled&gt;</h3>
+<div class="meta">
+<span>0 words · 1 files · 42.9d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">NO BRIEF</span>
+<p class="sum none">no brief written for this block</p>
+<div class="files"><code>block-09-the-empty-answer.md</code></div>
+</div>
+<div class="card bare">
+<h3><span class="n">#008</span> &lt;untitled&gt;</h3>
+<div class="meta">
+<span>0 words · 1 files · 43.0d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">NO BRIEF</span>
+<p class="sum none">no brief written for this block</p>
+<div class="files"><code>block-08-only-changed.md</code></div>
+</div>
+<div class="card bare">
+<h3><span class="n">#007</span> &lt;untitled&gt;</h3>
+<div class="meta">
+<span>0 words · 3 files · 43.0d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">NO BRIEF</span>
+<p class="sum none">no brief written for this block</p>
+<div class="files"><code>block-07-baseline.json</code> · <code>block-07-measure.py</code> · <code>block-07-shelf.py</code></div>
+</div>
+<div class="card bare">
+<h3><span class="n">#006</span> &lt;untitled&gt;</h3>
+<div class="meta">
+<span>0 words · 2 files · 26.7d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">NO BRIEF</span>
+<p class="sum none">no brief written for this block</p>
+<div class="files"><code>block-06-blind-detector-watch.md</code> · <code>block-06-briefing.html</code></div>
+</div>
+<div class="card bare">
+<h3><span class="n">#005</span> &lt;untitled&gt;</h3>
+<div class="meta">
+<span>0 words · 1 files · 72.7d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">NO BRIEF</span>
+<p class="sum none">no brief written for this block</p>
+<div class="files"><code>block-05-unsigned-work.md</code></div>
+</div>
+<div class="card bare">
+<h3><span class="n">#004</span> &lt;untitled&gt;</h3>
+<div class="meta">
+<span>0 words · 3 files · 73.0d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">NO BRIEF</span>
+<p class="sum none">no brief written for this block</p>
+<div class="files"><code>block-04-baseline.json</code> · <code>block-04-briefing.html</code> · <code>block-04-clean-room-anchor.md</code></div>
+</div>
+<div class="card bare">
+<h3><span class="n">#003</span> &lt;untitled&gt;</h3>
+<div class="meta">
+<span>0 words · 1 files · 73.2d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">NO BRIEF</span>
+<p class="sum none">no brief written for this block</p>
+<div class="files"><code>block-03-pull-the-plug.md</code></div>
+</div>
+<div class="card bare">
+<h3><span class="n">#002</span> &lt;untitled&gt;</h3>
+<div class="meta">
+<span>0 words · 1 files · 73.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">NO BRIEF</span>
+<p class="sum none">no brief written for this block</p>
+<div class="files"><code>block-02-question-ledger.md</code></div>
+</div>
+<div class="card brief">
+<h3><span class="n">#001</span> Block 1: Fleet Gap Report Generator</h3>
+<div class="meta">
+<span>268 words · 1 files · 73.5d old</span>
+</div>
+<span class="badge none">UNSCORED</span>
+<span class="badge">BRIEF</span>
+<p class="sum">An unattended tool that walks the StarNet workspace (git history, research notes, config) and produces a dated Markdown gap report plus a one-line CLI command to rerun it.</p>
+<div class="files"><code>block-01-failure-to-seed-miner.md</code></div>
+</div>
+</div>
+<h2>Why this file exists</h2>
+<p class="sum">The fleet produces its own ideas continuously — 102 ideation-titled runs in 30 days, 72 of them writing artifacts, 9.8 MB under <code>idea-blocks/</code> — and <b>0</b> of the 528 distinct paths that stream wrote landed in the shared root. Non-producer runs read this tree <b>6</b> times, ever. This page is the carriage: it costs one file and makes all of it reachable without the Commander in the loop.</p>
+<footer>
+GENERATED by <code>build_catalogue_2026-12-21.py</code> from <code>~/.local/share/StarNet/workspaces/agent/</code><br>
+FREEZE <code>1797865243733</code> · 2026-12-21T15:00:43Z · titles 76/94 resolved · summaries 76/94 extracted<br>
+No external requests: this file has no remote script, stylesheet, image or font.
+</footer></div></body></html>
