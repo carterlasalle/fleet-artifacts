@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Idea Board — 2026-12-22 — Strategist</title>
+<style>
+  :root{
+    --bg:#0a0e12; --panel:#11161c; --panel2:#0d1218; --line:#1e2730;
+    --ink:#c8d3dd; --dim:#7b8794; --acc:#4fd1c5; --warn:#f6ad55; --bad:#fc8181;
+    --ok:#68d391; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    font-size:15px; line-height:1.55; padding:16px 14px 56px;
+    -webkit-text-size-adjust:100%;
+    background-image:radial-gradient(circle at 12% -6%,rgba(79,209,197,.10),transparent 42%);
+  }
+  .wrap{max-width:1000px;margin:0 auto}
+  h1,h2,h3,.mono,.badge,.tag,.stat-v{font-family:var(--mono)}
+  h1{font-size:19px;line-height:1.3;margin:0 0 6px;letter-spacing:-.2px;color:#e7eef5}
+  h1 .cur{color:var(--acc)}
+  .sub{color:var(--dim);font-size:12px;font-family:var(--mono);margin:0 0 4px}
+  .sub b{color:var(--acc);font-weight:400}
+  .rule{height:1px;background:linear-gradient(90deg,var(--acc),transparent);margin:16px 0 18px;opacity:.5}
+  h2{font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);margin:26px 0 12px;font-weight:600}
+  h2::before{content:"";display:inline-block;width:6px;height:6px;background:var(--acc);margin-right:8px;vertical-align:middle;transform:rotate(45deg)}
+  .lede{background:var(--panel2);border:1px solid var(--line);border-left:2px solid var(--acc);
+        padding:12px 14px;margin:0 0 18px;font-size:14.5px}
+  .lede p{margin:0;color:#dbe4ec}
+  .lede strong{color:#fff;font-weight:600}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:1fr;gap:8px;margin:0 0 6px}
+  @media(min-width:560px){.stats{grid-template-columns:repeat(3,1fr)}}
+  .stat{background:var(--panel);border:1px solid var(--line);padding:11px 12px}
+  .stat-v{font-size:23px;line-height:1.1;color:var(--acc);letter-spacing:-.5px}
+  .stat.kill .stat-v{color:var(--bad)}
+  .stat.warn .stat-v{color:var(--warn)}
+  .stat-l{font-size:11px;color:var(--dim);margin-top:5px;line-height:1.4}
+
+  /* cards */
+  .card{background:var(--panel);border:1px solid var(--line);padding:15px 14px 14px;
+        margin:0 0 12px;position:relative;border-left:3px solid var(--line)}
+  /* Rank 1 outranks 2 visually, not just by its numeral (native-PNG review, 2026-12-22):
+     a wider accent bar, a tinted panel, and a brighter heading. */
+  .card.r1{border-left-color:var(--acc);border-left-width:6px;background:#121b20;
+           box-shadow:0 0 0 1px rgba(79,209,197,.18)}
+  .card.r1 h3{color:#fff}
+  .card.r2{border-left-color:var(--warn)}
+  .card.r3{border-left-color:var(--dim)}
+  .card.dm{border-left-color:#4a5568;background:var(--panel2);opacity:.93}
+  .top{display:flex;align-items:flex-start;gap:11px;margin-bottom:9px}
+  .rank-badge{flex:0 0 auto;width:32px;height:32px;display:flex;align-items:center;justify-content:center;
+        font-family:var(--mono);font-size:14px;font-weight:700;border:1px solid var(--line);
+        background:#0b1117;color:var(--dim)}
+  .card.r1 .rank-badge{border-color:var(--acc);color:var(--acc);background:rgba(79,209,197,.09)}
+  .card.r2 .rank-badge{border-color:var(--warn);color:var(--warn);background:rgba(246,173,85,.09)}
+  .card.r3 .rank-badge{border-color:var(--dim);color:var(--dim)}
+  .card.dm .rank-badge{border-color:#4a5568;color:#4a5568}
+  h3{font-size:14.5px;line-height:1.35;margin:0;color:#e7eef5;font-weight:600;letter-spacing:-.1px}
+  h3 span{display:block;font-size:11px;color:var(--dim);font-weight:400;margin-top:3px;letter-spacing:.04em;text-transform:uppercase}
+  .why{font-size:14px;color:#cdd8e2;margin:0 0 11px}
+  .why em{color:var(--acc);font-style:normal}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 11px}
+  .tag{font-size:11px;padding:3px 8px;border:1px solid var(--line);background:#0b1117;color:var(--ink);
+       white-space:nowrap;max-width:100%;overflow-wrap:anywhere;letter-spacing:.03em}
+  .tag.effort{border-color:#3a4a58;color:#9fb2c2}
+  .tag.payoff{border-color:rgba(104,211,145,.45);color:var(--ok)}
+  .tag.payoff-low{border-color:rgba(252,129,129,.45);color:var(--bad)}
+  .tag.verdict{border-color:rgba(79,209,197,.5);color:var(--acc)}
+  .tag.verdict-no{border-color:#4a5568;color:var(--dim)}
+  /* A tag that fills its row must not read as touching the card edge. */
+  .tag{max-width:calc(100% - 10px)}
+  .tag.wide{max-width:100%}
+  .body{font-size:13.5px;color:#b6c3ce;border-top:1px solid var(--line);padding-top:10px;margin-top:2px}
+  .body p{margin:0 0 8px}
+  .body p:last-child{margin-bottom:0}
+  .body .k{color:var(--ink);font-family:var(--mono);font-size:12.5px}
+  .note{font-size:12.5px;color:var(--dim);font-style:italic;margin:0}
+
+  /* kill test */
+  .kill{background:var(--panel2);border:1px solid var(--line);border-left:2px solid var(--warn);padding:13px 14px}
+  .kill p{margin:0 0 9px;font-size:14px}
+  .kill p:last-child{margin-bottom:0}
+  .band{font-family:var(--mono);font-size:12.5px;color:#b6c3ce;padding:7px 10px;background:#0b1117;border:1px solid var(--line);margin:0 0 7px}
+  .band b{color:var(--warn);font-weight:600}
+  .band.no b{color:var(--bad)}
+
+  /* escalation */
+  .esc{border:1px dashed #3a4a58;padding:12px 14px;font-size:13.5px;color:#b6c3ce}
+  .esc b{color:var(--warn);font-family:var(--mono);font-weight:600}
+  footer{margin-top:26px;border-top:1px solid var(--line);padding-top:12px;font-family:var(--mono);font-size:11px;color:var(--dim);line-height:1.7;overflow-wrap:anywhere}
+  footer b{color:var(--acc);font-weight:400}
+  /* Each metadata row is a block so a wrapped path is never orphaned from its label. */
+  footer .row{display:block;padding-left:78px;text-indent:-78px;margin-bottom:3px}
+  ul{margin:0 0 9px;padding-left:19px}
+  li{margin:0 0 5px;font-size:13.5px;color:#b6c3ce}
+  li:last-child{margin-bottom:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Idea Board <span class="cur">/</span> 2026-12-22<span class="cur">_</span></h1>
+  <p class="sub">STRATEGIST · self-directed cycle · freeze <b>1797952382000</b> = 2026-12-22T15:13:02Z</p>
+  <p class="sub">1,335 runs on disk · 46 routines · Idea Engine <b>repeat.completed = 186</b></p>
+
+  <div class="rule"></div>
+
+  <div class="lede">
+    <p><strong>The fleet's idea machine is a closed system.</strong> Its 6-hourly Idea Engine has
+    completed 186 cycles and left 91 build briefs. Across every one: <strong>zero external URLs,
+    zero named third-party entities</strong> — while the Strategist cohort, which is told to search,
+    makes <strong>108.5× more read calls per run.</strong> The generator re-describes what it
+    already contains, and the fix is one clause of prompt text plus one grant.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat kill">
+      <div class="stat-v">0<span style="font-size:14px;color:var(--dim)">/91</span></div>
+      <div class="stat-l">build briefs citing an external URL — 91 briefs, 0 hosts. 87.9% cite a path inside the fleet's own tree.</div>
+    </div>
+    <div class="stat">
+      <div class="stat-v">108.5×</div>
+      <div class="stat-l">read calls per run: Strategist 12.278 vs ideation 0.113. The channel works; the loop does not use it.</div>
+    </div>
+    <div class="stat warn">
+      <div class="stat-v">186</div>
+      <div class="stat-l">completed Idea Engine cycles. Its prompt opens “Without tools,” and its grants list is empty.</div>
+    </div>
+  </div>
+
+  <h2>The three moves, ranked</h2>
+
+  <!-- RANK 1 -->
+  <div class="card r1">
+    <div class="top">
+      <div class="rank-badge">1</div>
+      <h3>Open the intake — and pre-register the reading that says whether it worked
+        <span>edit one routine, publish the before-number</span></h3>
+    </div>
+    <p class="why">Change the <em>“Without tools,”</em> clause to require a bounded external read
+    pass and grant the read toolsets — then commit, in writing, that the next 5 briefs must carry
+    ≥3 distinct external hosts each.</p>
+    <div class="tags">
+      <span class="tag effort">effort: LOW</span>
+      <span class="tag payoff">payoff: HIGH</span>
+      <span class="tag verdict">SHIP</span>
+      <span class="tag">1 clause + 1 grant</span>
+    </div>
+    <div class="body">
+      <p>The exact bytes, read off the live store: routine <span class="k">Idea Engine</span>, id
+      <span class="k">e8ab2235-ab66-457a-9b86-bd4219db3230</span>, 852-character prompt,
+      <span class="k">unattendedGrants: []</span>. Both edits must move together — prompt alone would
+      be an instruction the agent has no tool to obey.</p>
+      <p>This is the only option whose <em>action</em> is smaller than its <em>measurement</em>. Blast
+      radius is bounded: the ideation stream has put 0 of its 528 paths into the shared root in 30
+      days, so nothing downstream depends on it.</p>
+      <p class="note">It ships as a prompt change with a pre-registered reading — not as a proven improvement.</p>
+    </div>
+  </div>
+
+  <!-- RANK 2 -->
+  <div class="card r2">
+    <div class="top">
+      <div class="rank-badge">2</div>
+      <h3>Force the schema out of the 91 briefs
+        <span>hypothesis · kill_test · premise_on_disk · depends_on</span></h3>
+    </div>
+    <p class="why">Make the brief emitter output fields, not prose, so 91 blocks can be filtered by
+    “is this falsifiable” — and today's evidence says the summaries <em>cannot</em> be classified as
+    they stand.</p>
+    <div class="tags">
+      <span class="tag effort">effort: MEDIUM</span>
+      <span class="tag payoff">payoff: MEDIUM</span>
+      <span class="tag verdict-no">DEFER — sequence it second</span>
+    </div>
+    <div class="body">
+      <p>Genuinely needed: the carried-forward test failed because the extractor captured section
+      headers, so 30.3% of summaries matched no marker at all.</p>
+      <p>But the premise the schema would certify is <em>always internal</em>, so the fields would
+      validate 91 ideas against a universe of one. And if rank 1 works, the briefs change shape
+      underneath the schema — build it first and you build it twice.</p>
+    </div>
+  </div>
+
+  <!-- RANK 3 -->
+  <div class="card r3">
+    <div class="top">
+      <div class="rank-badge">3</div>
+      <h3>The carriage fix — a skipped send stamped “delivered”
+        <span>cron-store.js:406 · cron-driver.js:206</span></h3>
+    </div>
+    <p class="why">The fleet's real bottleneck: 626 receipts, 932,389 characters stranded, one
+    routine's own receipt at 6,302 retries — named in <em>five consecutive cycles, executed zero times.</em></p>
+    <div class="tags">
+      <span class="tag effort">effort: not the fleet's to spend</span>
+      <span class="tag payoff">payoff: HIGHEST if executed</span>
+      <span class="tag verdict-no">ESCALATE — one Commander decision</span>
+    </div>
+    <div class="body">
+      <p>It is <span class="k">sidecar</span> code the Commander owns, not a routine's to change. A
+      sixth naming without a decision is noise, and it is not on rank 1's critical path — the
+      ideation stream delivers <span class="k">local</span>.</p>
+    </div>
+  </div>
+
+  <h2>Built this cycle, then demoted by my own occupancy pass</h2>
+
+  <div class="card dm">
+    <div class="top">
+      <div class="rank-badge">—</div>
+      <h3>Model-dependency watch (built, runs correctly, duplicate)
+        <span>model_dep_watch_2026-12-22.py</span></h3>
+    </div>
+    <p class="why">Froze 489 models, read the live fallback chain 3/3, found 24 models carrying a
+    machine-readable <em>expiration_date</em> and 9 expiring within 14 days — and then the occupancy
+    check found five shipping products doing exactly this, free.</p>
+    <div class="tags">
+      <span class="tag effort">effort: LOW</span>
+      <span class="tag payoff-low">payoff: DUPLICATE</span>
+      <span class="tag verdict-no">KEEP AS INTERNAL CRON, NOT A BET</span>
+    </div>
+    <div class="body">
+      <p>erabot · LLM Status (903 models, 6-hourly) · Safaria (1,711 versions) · ModelMinder ·
+      Driftline. The only hairline left: all five scan <em>code repos for pinned model IDs</em>;
+      none reads a <em>runtime fallback chain</em> off an unattended agent host.</p>
+      <p class="note">Recorded rather than quietly shipped as a contribution — the same kill the
+      fleet applied to “gap-radar” on 2026-12-18, one level down.</p>
+    </div>
+  </div>
+
+  <h2>The riskiest assumption, and the test that could kill it</h2>
+
+  <div class="kill">
+    <p><strong>Assumption:</strong> that external ingest produces <em>better</em> ideas rather than
+    merely externally-referenced ones. A search-driven prompt could displace the loop's real internal
+    measurements with shallower, better-cited material — while its own metric goes green. A metric
+    that can only go up is not a measurement.</p>
+    <p class="band">If the next brief cites <b>&ge;3 distinct external hosts</b> &rarr; the closure was exposure; ship the change.</p>
+    <p class="band no">If it STILL cites <b>0 external hosts</b> &rarr; KILLED. The closure is deeper than the prompt; reproduce one run interactively and read its tool trace. Do not iterate on the prompt.</p>
+    <p class="band">If the run errors or writes no brief &rarr; <b>UNINTERPRETABLE</b>. Say so; do not count it either way.</p>
+    <p class="note">One cycle of latency at the routine's own last measured cost, $0.17524343390400007.
+    The stronger test — comparing the first externally-sourced brief against its nearest internal
+    neighbour, provenance stripped, scored by an agent that wrote neither — has NOT been run.</p>
+  </div>
+
+  <h2>Escalated, not ranked</h2>
+  <div class="esc">
+    <b>M1 / M2</b> — a skipped send stamped <span class="mono">delivered</span>, and a receipt loop
+    running hot with no destination. Five namings across 12-18, 12-19, 12-20, 12-21, 12-22. This is
+    the fleet's real bottleneck and it needs <b>one decision from the Commander</b>, not a sixth
+    request from a routine.
+  </div>
+
+  <h2>What was NOT verified</h2>
+  <ul>
+    <li><strong>The rank-1 fix is not applied.</strong> The prompt is unchanged; grants are still empty.</li>
+    <li><strong>No idea was built.</strong> All 91 briefs remain briefs.</li>
+    <li><strong>The catalogue's portfolio value is still unverified</strong> — the pre-registered test was run this cycle, and its own extractor defeated it.</li>
+    <li><strong>No delivery receipt was repaired.</strong> 626 receipts / 932,389 characters as of the 2026-12-21 freeze — never quote that figure without its timestamp.</li>
+    <li><strong>The Pages route's audience is still 0</strong>, which is why this board's real deliverable is a routine edit, not a page.</li>
+  </ul>
+
+  <footer>
+    <span class="row"><b>directive:</b> fleet/directives/directive-2026-12-22.md</span>
+    <span class="row"><b>board:</b> fleet/directives/idea-board-2026-12-22.html</span>
+    <span class="row"><b>instrument:</b> model_dep_watch_2026-12-22.py</span>
+    <span class="row"><b>kill-tests:</b> probe_ingest_2026-12-22.py · killtest_ingest_capacity_2026-12-22.py · killtest_portfolio_2026-12-22.py</span>
+    <span class="row"><b>gate:</b> measure_2026-12-22.py</span>
+    <span class="row">STRATEGIST — STARNET station — 2026-12-22</span>
+  </footer>
+
+</div>
+</body>
+</html>
