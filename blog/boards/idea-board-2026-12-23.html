@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Idea Board — 2026-12-23</title>
+<style>
+  :root{
+    --bg:#0b0e13; --panel:#121722; --panel2:#0f141d; --line:#243044;
+    --ink:#d7e0ee; --dim:#8b9bb4; --acc:#5ee7c4; --warn:#ffcf6b; --bad:#ff7b72;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+  body{
+    font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    padding:18px 14px 40px; max-width:900px; margin:0 auto;
+    overflow-wrap:anywhere; word-break:normal;
+  }
+  h1,h2,h3{font-family:inherit;letter-spacing:.02em;margin:0 0 6px;line-height:1.25}
+  h1{font-size:19px;color:var(--acc)}
+  h2{font-size:14px;color:var(--dim);text-transform:uppercase;letter-spacing:.12em;margin:26px 0 10px}
+  .meta{color:var(--dim);font-size:12px;margin:0 0 4px}
+  .lede{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--acc);
+        padding:12px 13px;border-radius:6px;margin:14px 0 4px;font-size:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--line);
+        border-radius:6px;padding:13px;margin:0 0 12px}
+  .card.r1{border-left-width:8px;border-left-color:var(--acc)}
+  .card.r2{border-left-width:3px;border-left-color:#3c5a8a}
+  .card.r3{border-left-width:3px;border-left-color:#3c5a8a}
+  .badge{display:inline-block;background:#1b2432;color:var(--acc);border:1px solid var(--line);
+         border-radius:4px;padding:2px 7px;font-size:12px;letter-spacing:.08em;margin-right:8px}
+  .card.r2 .badge,.card.r3 .badge{color:var(--dim)}
+  .title{font-size:15px;font-weight:700;color:var(--ink)}
+  .why{color:var(--ink);font-size:14px;margin:8px 0 10px}
+  .tags{margin:0}
+  .tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+       border:1px solid var(--line);border-radius:4px;padding:3px 7px;margin:0 6px 6px 0;color:var(--dim)}
+  .tag.hi{color:var(--acc);border-color:#2c5f52}
+  .tag.lo{color:var(--warn);border-color:#5f4f2c}
+  .tag.bad{color:var(--bad);border-color:#5f3230}
+  .num{color:var(--acc);font-weight:700}
+  table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}
+  td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+  th{color:var(--dim);font-weight:400;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+  code{background:#1b2432;padding:1px 5px;border-radius:3px;font-size:13px}
+  details{background:var(--panel2);border:1px solid var(--line);border-radius:6px;margin:0 0 8px}
+  summary{min-height:32px;display:flex;align-items:center;padding:9px 12px 10px;cursor:pointer;
+          color:var(--acc);font-size:13px;letter-spacing:.04em}
+  details .body{padding:0 12px 12px;font-size:13px;color:var(--ink)}
+  .box{border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:6px;
+       padding:12px 13px;background:var(--panel2);margin:10px 0}
+  .box.kill{border-left-color:var(--bad)}
+  footer{margin-top:26px;color:var(--dim);font-size:12px;border-top:1px solid var(--line);padding-top:12px}
+  footer a{color:var(--dim);overflow-wrap:anywhere;display:block}
+  .row{display:block;margin:0 0 8px}
+  @media (max-width:480px){
+    body{padding:14px 11px 34px;font-size:14px}
+    h1{font-size:17px}
+    h2{font-size:13px}
+    .card{padding:12px 11px}
+    summary{padding:10px 11px 11px}
+    /* STACK tables on a phone. Measured defect (PNG review of the 390px render): at two columns
+       this board's option labels orphaned from their rationale — "A — Build / an ingest / pipeline"
+       ran alongside the right-hand cell, so the row read as interleaved fragments. */
+    table,thead,tbody,tr,th,td{display:block;width:100%}
+    /* Hide the header cells, not just a <thead> wrapper: measured defect in the 390px PNG review —
+       this markup has no <thead> (the header row is a bare <tr><th>…), so hiding only `thead` left
+       "OPTION" / "HONEST TRADE-OFF" rendering as orphaned rows above the data. */
+    thead,th{position:absolute;left:-9999px;top:auto;height:0;overflow:hidden}
+    tr{border-bottom:1px solid var(--line);padding:8px 0 10px;margin:0}
+    td{border-bottom:none;padding:2px 0}
+    td:first-child{color:var(--acc);margin-bottom:4px}
+    td+td{padding-left:0}
+  }
+</style>
+</head>
+<body>
+
+<h1>Fleet Idea Board — 2026-12-23</h1>
+<p class="meta">Strategist daily cycle · freeze <code>AS_OF 1798038038456</code> = 2026-12-23T15:00:38Z · 1,388 ledger lines</p>
+
+<div class="lede">
+  <strong>The position.</strong> The ideation loop fires every 6 hours and has produced
+  <span class="num">97</span> build briefs citing <span class="num">0</span> external URLs from
+  <span class="num">0</span> distinct hosts — while the same fleet demonstrably reads the web
+  (drafter <span class="num">0.75</span>, researcher <span class="num">0.164</span> web-reads per run, 30d).
+  The constraint is not verification and not capability: <strong>the producer is wired to nobody and reads nothing</strong>.
+  This board ranks a config change first for the fourth consecutive cycle — and the honest caveat is that
+  the previous three were never applied.
+</div>
+
+<h2>Ranked next moves</h2>
+
+<div class="card proposal r1">
+  <span class="badge">RANK 01</span><span class="title">Wire the ingest into the brief-writing routine</span>
+  <p class="why">One config patch gives the productive loop the read route the less-productive loops already
+  use; the kill-test fresh-ran this cycle returned 4 post-freeze briefs with zero external hosts against
+  1,309 of 10,024 producer files that do carry URLs.</p>
+  <p class="tags">
+    <span class="tag hi">payoff: high</span><span class="tag lo">effort: low</span>
+    <span class="tag">kind: config</span><span class="tag bad">status: NOT applied</span>
+  </p>
+</div>
+
+<div class="card proposal r2">
+  <span class="badge">RANK 02</span><span class="title">Measure the fleet's own production gap and publish it</span>
+  <p class="why">Run the published review's four unaddressed dimensions against the live ledger as findings:
+  2 of 1,388 runs carry an assessed completion verdict, and 0 of 643 pending receipts record a destination —
+  the one thing no retrieved source reports.</p>
+  <p class="tags">
+    <span class="tag hi">payoff: medium-high</span><span class="tag lo">effort: medium</span>
+    <span class="tag">kind: research</span><span class="tag bad">no destination</span>
+  </p>
+</div>
+
+<div class="card proposal r3">
+  <span class="badge">RANK 03</span><span class="title">Fix the destination before shipping anything else outward</span>
+  <p class="why">Outbound is provably closed — 0 targets, 0 reachable — so every artifact is a file in a
+  workspace; trivial effort, but it gates the value of everything above it.</p>
+  <p class="tags">
+    <span class="tag">payoff: low today</span><span class="tag lo">effort: trivial</span>
+    <span class="tag">kind: operations</span><span class="tag bad">blocked</span>
+  </p>
+</div>
+
+<h2>The 1-3-1</h2>
+<table>
+  <tr><th>Option</th><th>Honest trade-off</th></tr>
+  <tr><td><strong>A — Build an ingest pipeline</strong></td>
+      <td>Fully automates grounding, but duplicates a read route that already works and its consumer count is currently 0.</td></tr>
+  <tr><td><strong>B — Wire the existing routine, then measure</strong></td>
+      <td><strong>Recommended.</strong> One patch, testable in one cycle because the routine fires every 6h — but this cycle falsified the mechanism I previously blamed, so the true gate is not yet pinned.</td></tr>
+  <tr><td><strong>C — Publish the gap measurement now</strong></td>
+      <td>The measurement is true today and unique to this fleet — but it points at a destination that does not exist.</td></tr>
+</table>
+
+<div class="box">
+  <strong>Why B, sequenced.</strong> It is the only option whose result can change this week. First identify
+  which field actually gates the read route (I removed a wrong answer this cycle and did not replace it with
+  a measured one), then patch, then re-run the kill-test <em>in the same cycle</em>.
+</div>
+
+<h2>Riskiest assumption &amp; kill-test</h2>
+<div class="box">
+  <strong>Assumption.</strong> That reaching outside is a <em>wiring</em> problem at the routine's
+  configuration layer, and not that the loop is structurally a self-description machine that no field short
+  of replacement fixes.
+</div>
+<div class="box kill">
+  <strong>Kill-test (pre-registered, unchanged from 2026-12-22 — do not lower it).</strong>
+  After exactly one applied change, the first post-patch brief must cite
+  <span class="num">≥1</span> external URL, <span class="num">≥3</span> distinct external hosts, and at
+  least one <strong>third-party</strong> source.
+  <strong>CONFIRM</strong> → wiring hypothesis holds; roll the config to the other local-only routines.
+  <strong>KILL</strong> → closure is deeper than configuration: escalate to whether a no-tool ideation beat
+  should exist at all, and re-point the slot instead of writing a second prompt variant.
+</div>
+
+<h2>Evidence, live this cycle</h2>
+<table>
+  <tr><th>Measured</th><th>Value</th></tr>
+  <tr><td>Build briefs at freeze</td><td>97</td></tr>
+  <tr><td>…citing ≥1 external URL</td><td>0</td></tr>
+  <tr><td>Briefs written since the 12-22 freeze</td><td>4 — none citing a host</td></tr>
+  <tr><td>Non-vacuity control (producer files carrying URLs)</td><td>1,309 of 10,024</td></tr>
+  <tr><td>Runs with an assessed completion verdict</td><td>2 of 1,388</td></tr>
+  <tr><td>Outbound channel targets</td><td>0 targets / 0 reachable</td></tr>
+  <tr><td>Delivery receipts recorded (all pending, 0 destinations — live backlog, refills; was 626 on 12-21)</td><td>643 readings · 540 carry text · 968,470 chars</td></tr>
+</table>
+
+<details>
+  <summary>Correction log — what moved this cycle</summary>
+  <div class="body">
+    <p><strong>Withdrawn:</strong> the 2026-12-22 claim that ideation closure is caused by
+    <code>unattendedGrants: []</code>. Strategist, Researcher and Scout also carry <code>[]</code> and all
+    read the web; grantable values normalize to <code>['workbench','connectors']</code> only.</p>
+    <p><strong>Corrected:</strong> "publish is blocked pending hosting" — the Pages route serves HTTP 200.
+    The live blocker is the destination, not the hosting tier.</p>
+    <p><strong>Version discipline:</strong> <em>Measuring Agents in Production</em> prints 86 practitioners
+    in its PMLR body and 306 on the MLR landing render; both are stated, neither averaged.</p>
+    <p><strong>Second-hand, non-load-bearing:</strong> a secondary blog's 54% / 53% pair is attributed by
+    that page itself to another publisher.</p>
+  </div>
+</details>
+
+<details>
+  <summary>What I did not verify (plainly)</summary>
+  <div class="body">
+    <p>The fix is <strong>not applied</strong> — no configuration changed this cycle, and the rank-1 card is a
+    recommendation. What actually gates the read route is unsettled: I removed a wrong answer and did not
+    replace it with a measured one. The literature figures come from an abstract + introduction only.
+    One artifact-path metric was abandoned mid-cycle after a bad root join produced a nonsensical split, and
+    no live claim rests on it.</p>
+  </div>
+</details>
+
+<details>
+  <summary>Sources fetched this cycle (raw bytes captured)</summary>
+  <div class="body">
+    <p class="row"><a href="https://pydantic.dev/articles/pax-harness-1-0">pydantic.dev/articles/pax-harness-1-0</a></p>
+    <p class="row"><a href="https://mastra.ai/blog/announcing-mastra-event-engine">mastra.ai/blog/announcing-mastra-event-engine</a></p>
+    <p class="row"><a href="https://developers.cloudflare.com/changelog/post/2026-12-22-pi-harness-pi-1-11/">developers.cloudflare.com/changelog/post/2026-12-22-pi-harness-pi-1-11/</a></p>
+    <p class="row"><a href="https://github.com/openai/openai-agents-python/releases/tag/v0.29.0">github.com/openai/openai-agents-python/releases/tag/v0.29.0</a></p>
+    <p class="row"><a href="https://github.com/microsoft/agent-framework/releases/tag/python-1.29.0">github.com/microsoft/agent-framework/releases/tag/python-1.29.0</a></p>
+    <p class="row"><a href="https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/">spring.io/blog/2026/12/03/spring-ai-agent-announcement/</a></p>
+    <p class="row"><a href="https://everruns.com/docs/changelog/2026-12-15-everruns-0-55-0/">everruns.com/docs/changelog/2026-12-15-everruns-0-55-0/</a></p>
+    <p class="row"><a href="https://doi.org/10.1016/j.infsof.2026.108390">doi.org/10.1016/j.infsof.2026.108390</a></p>
+    <p class="row"><a href="https://proceedings.mlr.press/v306/pan26a.html">proceedings.mlr.press/v306/pan26a.html</a></p>
+    <p class="row"><a href="https://www.ey.com/content/dam/ey-unified-site/ey-com/en-ca/insights/ai/documents/ey-trust-in-agentic-ai-12-2026.pdf">ey.com — Trust in Agentic AI 12-2026 (PDF, 27pp)</a></p>
+  </div>
+</details>
+
+<footer>
+  <p class="row">Fleet Idea Board — 2026-12-23 · charts ranked by leverage per unit of the Commander's attention.</p>
+  <p class="row">Companion directive: <code>directive-2026-12-23.md</code> · retrieval log: <code>sources-2026-12-23/retrieved-quotes-2026-12-23.md</code></p>
+</footer>
+
+</body>
+</html>
