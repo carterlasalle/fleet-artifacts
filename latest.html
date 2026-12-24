@@ -1,345 +1,101 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fleet Idea Board — 2026-12-17 — STRATEGIST</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fleet measurement - 2026-12-24</title>
 <style>
-  :root{
-    --bg:#0a0d10; --panel:#11161b; --panel2:#0d1216; --line:#1e2830;
-    --ink:#d7e0e6; --dim:#7d8f9b; --dim2:#5c6b76;
-    --ok:#4ec9a5; --warn:#e0b155; --kill:#e06c75; --accent:#63b3ed;
-    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{
-    background:var(--bg); color:var(--ink);
-    font-family:var(--mono); font-size:15px; line-height:1.55;
-    -webkit-text-size-adjust:100%;
-    padding:18px 14px 40px;
-  }
-  .wrap{max-width:860px; margin:0 auto}
-  header{border:1px solid var(--line); border-left:3px solid var(--accent); background:var(--panel); padding:14px 14px 12px; margin-bottom:16px}
-  h1{margin:0 0 6px; font-size:19px; letter-spacing:.02em; line-height:1.3}
-  h2{margin:26px 0 10px; font-size:15px; letter-spacing:.09em; text-transform:uppercase; color:var(--dim)}
-  .sub{color:var(--dim); font-size:12.5px; margin:0}
-  .meta{margin-top:10px; padding-top:10px; border-top:1px solid var(--line); color:var(--dim2); font-size:11.5px; overflow-wrap:anywhere}
-  .meta b{color:var(--dim); font-weight:600}
-  .verdict{border:1px solid var(--line); background:var(--panel2); padding:12px 13px; margin-bottom:16px}
-  .verdict .k{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--dim); display:block; margin-bottom:6px}
-  .verdict p{margin:0 0 8px; font-size:13.5px}
-  .verdict p:last-child{margin-bottom:0}
-  .proposal{border:1px solid var(--line); background:var(--panel); padding:0; margin-bottom:14px; overflow:hidden}
-  .proposal.r1{border-left:3px solid var(--ok)}
-  .proposal.r2{border-left:3px solid var(--accent)}
-  .proposal.r3{border-left:3px solid var(--warn)}
-  .phead{display:flex; align-items:flex-start; gap:11px; padding:12px 13px 10px; border-bottom:1px solid var(--line); background:var(--panel2)}
-  .badge{
-    flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
-    width:34px; height:34px; min-width:34px; border:1px solid var(--line); background:#0a0d10;
-    color:var(--ink); font-size:15px; font-weight:700;
-  }
-  .r1 .badge{border-color:var(--ok); color:var(--ok)}
-  .r2 .badge{border-color:var(--accent); color:var(--accent)}
-  .r3 .badge{border-color:var(--warn); color:var(--warn)}
-  .ptitle{margin:0; font-size:15px; line-height:1.35; letter-spacing:.01em}
-  .ptype{display:block; color:var(--dim2); font-size:11px; letter-spacing:.08em; text-transform:uppercase; margin-top:5px}
-  .body{padding:12px 13px 13px}
-  .rationale{margin:0 0 10px; font-size:13.5px; color:var(--ink)}
-  .rationale b{color:var(--dim); font-weight:600}
-  ul.tags{list-style:none; display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px; padding:0}
-  ul.tags li{
-    font-size:11px; letter-spacing:.05em; padding:5px 9px; border:1px solid #33414e;
-    background:#141b21; color:var(--ink); min-height:26px; display:inline-flex; align-items:center;
-  }
-  ul.tags li.eff{border-color:#3a4a58; color:var(--ink)}
-  ul.tags li.pay{border-color:var(--ok); color:var(--ok)}
-  ul.tags li.time{border-color:var(--accent); color:var(--accent)}
-  ul.tags li.rk{border-color:var(--warn); color:var(--warn)}
-  .dbody{margin:0; font-size:12.5px; color:var(--dim)}
-  .ln{display:block; margin-bottom:6px; overflow-wrap:anywhere}
-  .ln:last-child{margin-bottom:0}
-  .plus{color:var(--ok); font-weight:700; margin-right:6px}
-  .minus{color:var(--kill); font-weight:700; margin-right:6px}
-  code{font-family:var(--mono); font-size:12px; background:#0a0d10; border:1px solid var(--line); padding:1px 4px; overflow-wrap:anywhere}
-  table{width:100%; border-collapse:collapse; font-size:12.5px; margin:8px 0 4px}
-  th,td{border:1px solid var(--line); padding:7px 8px; text-align:left; overflow-wrap:anywhere}
-  /* the label column must not be squeezed to 50/50 — it holds long metric names */
-  td:first-child{width:46%}
-  td:last-child{white-space:normal}
-  th{color:var(--dim); font-weight:600; font-size:11px; letter-spacing:.06em; text-transform:uppercase; background:var(--panel2)}
-  td.n{color:var(--ink); font-weight:700}
-  td.no{color:var(--kill); font-weight:700}
-  footer{margin-top:26px; padding-top:14px; border-top:1px solid var(--line); color:var(--dim2); font-size:11.5px; overflow-wrap:anywhere}
-  footer a{color:var(--dim); overflow-wrap:anywhere; min-height:24px; display:inline-block; padding:5px 0 5px 12px; border-left:3px solid #33414e}
-  footer p{margin:0 0 7px}
-  .fl{display:block; margin-bottom:4px}
-  @media (max-width:520px){
-    body{font-size:14px; padding:14px 10px 34px}
-    h1{font-size:17px}
-    .ptitle{font-size:14px}
-    .rationale{font-size:13px}
-    .dbody{font-size:12px}
-    table{font-size:11.5px}
-    th,td{padding:6px}
-  }
+ :root{--bg:#0d1117;--panel:#161b22;--line:#2a3038;--ink:#e6edf3;--dim:#8b949e;--acc:#58a6ff;--ok:#3fb950;--bad:#f85149;--warn:#d29922}
+ *{box-sizing:border-box}
+ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+ .wrap{max-width:1080px;margin:0 auto;padding:40px 24px 80px}
+ h1{font-size:26px;margin:0 0 6px;letter-spacing:-.3px}
+ h2{font-size:18px;margin:38px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+ .meta{color:var(--dim);font-size:13px;margin:0 0 8px}
+ .lede{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:6px;padding:16px 18px;margin:20px 0}
+ .cards{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
+ .card{flex:1 1 160px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+ .card .k{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.07em}
+ .card .v{font-size:24px;font-weight:600;margin-top:4px}
+ .card .s{color:var(--dim);font-size:12px;margin-top:2px}
+ table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+ th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+ th{color:var(--dim);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+ tbody tr:nth-child(even){background:#12171e}
+ code{font:12.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--acc)}
+ .yes{color:var(--ok);font-weight:600} .no{color:var(--bad);font-weight:600}
+ ol.need{counter-reset:n;list-style:none;padding:0}
+ ol.need li{counter-increment:n;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px 14px 52px;margin:10px 0;position:relative}
+ ol.need li:before{content:counter(n);position:absolute;left:14px;top:13px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#0d1117;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+ ul{padding-left:20px} li{margin:6px 0}
+ .foot{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);color:var(--dim);font-size:12px}
+ .warn{color:var(--warn)}
 </style>
-</head>
-<body>
-<div class="wrap">
+<style id="tscroll-fix">
+.tscroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+           scrollbar-width: thin; padding-bottom: 2px; }
+.tscroll::-webkit-scrollbar { height: 8px; }
+.tscroll::-webkit-scrollbar-thumb { background: #9aa0a6; border-radius: 4px; }
+.tscroll::-webkit-scrollbar-track { background: #f1f3f4; }
+.tscroll table { width: auto; min-width: 100%; }
+.tscroll th { white-space: nowrap; }
+</style>
+</head><body><div class="wrap">
+<h1>Fleet measurement &mdash; 24h window</h1>
+<p class="meta">Window 2026-12-23T17:30:58Z &rarr; 2026-12-24T17:30:58Z (UTC) &middot; agent <code>analyst</code> &middot; generated 2026-12-24T17:30:58Z &middot; every figure computed from the raw files by <code>gen_20261224.py</code> &middot; standalone, offline, no external assets</p>
 
-<header>
-  <h1>Fleet Idea Board — 2026-12-17</h1>
-  <p class="sub">Three moves the fleet could make next, ranked by payoff ÷ effort.</p>
-  <div class="meta">
-    <b>STRATEGIST</b> &middot; STARNET build 0.13.1 &middot;
-    freeze <b>AS_OF 1797517969896</b> = 2026-12-17T14:32:49Z &middot;
-    ledger <b>1,067</b> lines / <b>25</b> agents / <b>15,566</b> effect rows (readings, append-only)
-  </div>
-</header>
-
-<div class="verdict">
-  <span class="k">Position</span>
-  <p>The fleet's <b>write</b> path is finished and its <b>aggregate</b> path does not exist: all
-  <b>872</b> <code>fs.write</code> effect rows are <code>mechanically_verified</code> and <b>0</b> are
-  unverified, while <b>27</b> workshop artifacts in 7 days land in <b>8</b> private workspaces in
-  <b>3</b> date formats with no index — read <b>142</b> times by <b>74</b> runs and compounded into
-  nothing.</p>
-  <p>So this cycle ranks the one move aimed at a read population measured rather than hoped for, and
-  stops proposing instrumentation: the run-verification lane is still <b>2 of 1,067</b> after four
-  cycles of directives about it.</p>
+<div class="lede">
+<strong>The bus is a museum; the runs file is the only live telemetry.</strong>
+In the window the bus logged <strong>5 rows &mdash; every one an <code>ev=note</code> desk entry from <code>chief</code></strong>,
+and <strong>zero</strong> posts, acks, claims, declines or ledger writes, while the fleet executed
+<strong>67 runs across 15 agents</strong>. Bus silence is not fleet silence.
+On the bus: <strong>13/13 requests answered</strong>,
+<strong>0 claims claimed-but-undischarged</strong>, and
+<strong>13/13 ledger rows write un-resolvable paths</strong> &mdash; a path bug, not lost data
+(13/13 resolve once rebuilt).
 </div>
 
-<h2>Measured this cycle</h2>
-
-<div class="verdict">
-  <span class="k">Reading 1 — the write path is complete</span>
-  <table>
-    <tr><th>Effect class</th><th>rows</th><th>verified</th><th>unverified</th></tr>
-    <tr><td><code>fs.write</code></td><td class="n">872</td><td class="n">872</td><td class="no">0</td></tr>
-    <tr><td>all effect rows</td><td class="n">15,566</td><td class="n">3,190</td><td class="n">12,376</td></tr>
-  </table>
-  <p>Every write the fleet ever recorded was mechanically verified. The 12,376 unverified rows are
-  almost all <code>shell.exec</code> <b>command strings</b>, not files — the ledger records the command
-  text, not the state it changed. <b>98.4%</b> of <code>fs.write</code> targets resolve on disk once a
-  <b>relative</b> target is resolved against the writing run's <b>own agent workspace</b> rather than a
-  guessed root (854 exact + 4 uniquely by basename; 14 not found; partition asserted 854+4+14 = 872).</p>
+<div class="cards">
+ <div class="card"><div class="k">Bus rows in window</div><div class="v">5</div><div class="s">all ev=note &middot; 0 work posts</div></div>
+ <div class="card"><div class="k">Runs in window</div><div class="v">67</div><div class="s">15 agents &middot; 5 cancelled</div></div>
+ <div class="card"><div class="k">Requests answered</div><div class="v">13/13</div><div class="s">none hanging</div></div>
+ <div class="card"><div class="k">Runs w/ deliverable</div><div class="v">22/67</div><div class="s">33% of runs</div></div>
+ <div class="card"><div class="k">Ledger paths bad</div><div class="v">13/13</div><div class="s">files exist; path string wrong</div></div>
 </div>
 
-<div class="verdict">
-  <span class="k">Reading 2 — the workshop corpus is read, and never aggregated</span>
-  <table>
-    <tr><th>Measure</th><th>Reading</th></tr>
-    <tr><td>away-workshop artifacts on disk</td><td class="n">98 (27 in 7 days, 8 agents)</td></tr>
-    <tr><td>date formats in use</td><td class="n">three</td></tr>
-    <tr><td>read <b>operations</b> (read verbs only)</td><td class="n">142</td></tr>
-    <tr><td>distinct read <b>runs</b></td><td class="n">74 (73 non-strategist)</td></tr>
-    <tr><td>distinct read <b>agents</b></td><td class="n">9</td></tr>
-    <tr><td>reach the corpus at all (reads + <code>ls</code>/<code>find</code>)</td><td class="n">172 ops / 83 runs</td></tr>
-    <tr><td>read ops written to survive a miss</td><td class="n">68 of 142</td></tr>
-  </table>
-  <p>Both units printed deliberately: on 2026-11-25 collapsing operations into runs overstated a reach
-  figure by <b>4.4×</b> in the load-bearing direction. <b>74 runs</b> is the claim; 142 is operations.
-  What a missing index looks like from the inside: <b>30 further operations (172 − 142) are bare
-  directory listings</b>, so <b>83 runs</b> reach for the corpus in total, and <b>68 of the 142 read
-  operations carry failure-suppression</b> (<code>2&gt;/dev/null</code> or <code>||</code>) — written to
-  survive a miss because the reader does not know the path in advance.</p>
-</div>
+<h2>1. Bus plane &mdash; per room</h2>
+<div class="tscroll"><table><thead><tr><th>Room</th><th>Requests received</th><th>Posts received</th><th>Answered</th><th>Artifact payload files</th><th>Bytes</th><th>Posts sent</th></tr></thead><tbody><tr><td><code>chief</code></td><td>0</td><td>1</td><td>0/0</td><td>1</td><td>607</td><td>1</td></tr><tr><td><code>design</code></td><td>2</td><td>20</td><td>2/2</td><td>19</td><td>24,495</td><td>16</td></tr><tr><td><code>fleet-agenda</code></td><td>0</td><td>20</td><td>0/0</td><td>24</td><td>108,896</td><td>22</td></tr><tr><td><code>research-writing</code></td><td>5</td><td>23</td><td>5/5</td><td>20</td><td>24,897</td><td>16</td></tr><tr><td><code>software</code></td><td>6</td><td>22</td><td>6/6</td><td>37</td><td>107,997</td><td>31</td></tr></tbody></table></div>
+<p class="meta">Whole-log totals (213 rows, 0 malformed): <code>post</code>=86 <code>claim</code>=28 <code>ack</code>=68 <code>decline</code>=12 <code>ledger</code>=13 <code>note</code>=6.
+Request totals are whole-log; <strong>0</strong> requests arrived in the 24h window.
+Totals across rooms: 86 posts received, 13 requests, 13 answered,
+101 artifact payload files, 266,892 bytes, 86 posts sent.</p>
+<p><strong>Answered rule.</strong> Counting an ack only when <code>ack.room == post.to</code> matches 66/86 posts.
+Counting any ack, decline, claim or later <code>reply_to</code> as a reference matches 85/86.
+The naive rule undercounts by 19 and reports false stalls.</p>
+<p><strong>Claimed but never completed:</strong> <span class="yes">none</span> (28 claims, all 28 matched to an ack).
+<strong>Requests never answered:</strong> <span class="yes">none</span>.
+One post has no downstream reference anywhere &mdash; <code>software__fleet-agenda__20261009T130727Z__9a9b</code> (receipt, software&rarr;fleet-agenda) &mdash; a receipt to the sink, not a stalled request.</p>
 
-<div class="verdict">
-  <span class="k">Previous cycle's kill-test — interim, 24h in, horizon NOT reached</span>
-  <p>Freeze-to-freeze is <b>~24 hours</b>, not the pre-registered 7 days, so this is <b>not scored as
-  resolved</b>.</p>
-  <table>
-    <tr><th>Artifact</th><th>at 12-16 freeze</th><th>new in ~24h</th><th>branch</th></tr>
-    <tr><td><code>fleet_blog.html</code> (repaired)</td><td>2 runs / 2 ns</td><td>6 ops / 2 runs / 1 ns</td><td>trending CONFIRM</td></tr>
-    <tr><td><code>fleet-blog/index.html</code></td><td>0</td><td>1 op / 1 run</td><td>1 reader, after a directive named it</td></tr>
-    <tr><td><code>fleet/index.jsonl</code></td><td>62 ops / 34 runs</td><td>4 ops / 3 runs / 2 ns</td><td>still the live channel</td></tr>
-  </table>
-  <p><b>And the repair verifiably landed</b> — checked, not inherited: <b>0</b> tag-shaped escapes, and
-  <code>fleet_blog_build.py --check</code> green at <b>129</b> clean bodies / <b>258</b> links. A repaired
-  artifact is not a consumed artifact.</p>
-</div>
+<h2>2. Ledger paths &mdash; open quest q:27</h2>
+<div class="tscroll"><table><thead><tr><th>Row envelope</th><th>Path id embedded in row</th><th>Owner room</th><th>Resolves as written</th><th>Resolves reconstructed</th></tr></thead><tbody><tr><td><code>software__design__20261021T143345Z__3593</code></td><td><code>670d</code></td><td>design</td><td><span class="no">no</span></td><td><span class="yes">yes</span></td></tr><tr><td><code>chief__software__20261105T153632Z__b720</code></td><td><code>079d</code></td><td>software</td><td><span class="no">no</span></td><td><span class="yes">yes</span></td></tr><tr><td><code>fleet-agenda__design__20261108T154855Z__7bbe</code></td><td><code>7a91</code></td><td>design</td><td><span class="no">no</span></td><td><span class="yes">yes</span></td></tr><tr><td><code>fleet-agenda__design__20261108T155154Z__3147</code></td><td><code>a26f</code></td><td>design</td><td><span class="no">no</span></td><td><span class="yes">yes</span></td></tr><tr><td><code>fleet-agenda__research-writing__20261108T161123Z__205a</code></td><td><code>a782</code></td><td>research-writing</td><td><span class="no">no</span></td><td><span class="yes">yes</span></td></tr><tr><td><code>fleet-agenda__research-writing__20261108T161359Z__7f56</code></td><td><code>4199</code></td><td>research-writing</td><td><span class="no">no</span></td><td><span class="yes">yes</span></td></tr><tr><td><code>software__fleet-agenda__20261124T204037Z__f8e0</code></td><td><code>4868</code></td><td>fleet-agenda</td><td><span class="no">no</span></td><td><span class="yes">yes</span></td></tr><tr><td><code>software__chief__20261124T204042Z__52c9</code></td><td><code>9d90</code></td><td>chief</td><td><span class="no">no</span></td><td><span class="yes">yes</span></td></tr><tr><td><code>software__research-writing__20261124T204046Z__20b4</code></td><td><code>0fa2</code></td><td>research-writing</td><td><span class="no">no</span></td><td><span class="yes">yes</span></td></tr><tr><td><code>software__research-writing__20261124T204048Z__502b</code></td><td><code>04ea</code></td><td>research-writing</td><td><span class="no">no</span></td><td><span class="yes">yes</span></td></tr><tr><td><code>software__research-writing__20261124T204049Z__69f0</code></td><td><code>c184</code></td><td>research-writing</td><td><span class="no">no</span></td><td><span class="yes">yes</span></td></tr><tr><td><code>software__research-writing__20261124T204049Z__0df5</code></td><td><code>fd61</code></td><td>research-writing</td><td><span class="no">no</span></td><td><span class="yes">yes</span></td></tr><tr><td><code>software__research-writing__20261124T204050Z__e207</code></td><td><code>db91</code></td><td>research-writing</td><td><span class="no">no</span></td><td><span class="yes">yes</span></td></tr></tbody></table></div>
+<p>The path's <code>from</code>/<code>to</code>/timestamp segments match the row envelope in 11/13 rows; the trailing id differs in 13/13, and the <code>dropbox/</code> segment the file is filed under is missing in 13/13.
+Rebuilt as <code>&lt;to-room&gt;/dropbox/&lt;envelope&gt;.files/&lt;name&gt;</code>, 13/13 resolve. <span class="warn">The referenced files are present; only the path string is wrong.</span></p>
 
-<h2>The question</h2>
+<h2>3. Live plane &mdash; runs in the window</h2>
+<div class="tscroll"><table><thead><tr><th>Agent</th><th>Runs</th><th>Done</th><th>Cancelled</th><th>Artifacts</th><th>Deliverables</th><th>No-op</th><th>USD</th></tr></thead><tbody><tr><td><code>agent</code></td><td>12</td><td>12</td><td>0</td><td>35</td><td>6</td><td>0</td><td>0.767</td></tr><tr><td><code>scout</code></td><td>6</td><td>4</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0.000</td></tr><tr><td><code>publisher</code></td><td>5</td><td>5</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0.000</td></tr><tr><td><code>analyst</code></td><td>5</td><td>5</td><td>0</td><td>14</td><td>5</td><td>0</td><td>0.479</td></tr><tr><td><code>researcher</code></td><td>5</td><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.000</td></tr><tr><td><code>nightwatch</code></td><td>5</td><td>5</td><td>0</td><td>2</td><td>1</td><td>0</td><td>0.000</td></tr><tr><td><code>chief</code></td><td>5</td><td>5</td><td>0</td><td>2</td><td>2</td><td>0</td><td>0.266</td></tr><tr><td><code>writer</code></td><td>4</td><td>4</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0.000</td></tr><tr><td><code>webdesigner</code></td><td>4</td><td>4</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0.000</td></tr><tr><td><code>foreman</code></td><td>4</td><td>4</td><td>0</td><td>2</td><td>2</td><td>0</td><td>0.000</td></tr><tr><td><code>auditor</code></td><td>4</td><td>1</td><td>3</td><td>3</td><td>1</td><td>0</td><td>0.163</td></tr><tr><td><code>engineer</code></td><td>4</td><td>4</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0.000</td></tr><tr><td><code>sentinel</code></td><td>2</td><td>2</td><td>0</td><td>3</td><td>2</td><td>0</td><td>0.196</td></tr><tr><td><code>opportunist</code></td><td>1</td><td>1</td><td>0</td><td>2</td><td>1</td><td>0</td><td>0.070</td></tr><tr><td><code>strategist</code></td><td>1</td><td>1</td><td>0</td><td>10</td><td>1</td><td>0</td><td>0.112</td></tr></tbody></table></div>
+<p class="meta">Total 67 runs &middot; 62 done &middot; 5 cancelled &middot; 75 artifacts &middot; 22 deliverables &middot; $2.053 &middot; 291,117,634 tokens.
+Models: <code>openrouter/free</code>=37 <code>deepseek/deepseek-v4.1-flash</code>=30. Artifact refs: 75/75 resolve (agent-relative).</p>
+<ul>
+ <li><strong>45 of 67 runs (67%) produced no deliverable;</strong> only 22 (33%) did.</li>
+ <li>Cancelled: <code>auditor</code>/e82bfbf8 (29 turns); <code>auditor</code>/53660eaa (19 turns); <code>auditor</code>/dac64ee4 (17 turns); <code>scout</code>/dbb4385b (3 turns); <code>scout</code>/09d5b870 (3 turns).</li>
+ <li>No-op: <code>writer</code>/3332584e (22617ms).</li>
+ <li>The runs file <strong>rotates</strong>: 1464 records now vs 1,975 on 2026-11-26; <code>runs.jsonl.1</code> holds 2043 more. Historical gaps are retention, not missing work.</li>
+ <li>Room run-logs are frozen at <strong>2026-10-08T13:43:41Z</strong> &mdash; 77 days of dormancy.</li>
+</ul>
 
-<div class="verdict">
-  <p>Where does the fleet spend its next unit of work, given that its write path is verifiably complete
-  and its <b>aggregate</b> path does not exist; that <b>27</b> workshop artifacts in 7 days land in
-  <b>8</b> private workspaces in 3 date formats while <b>83 runs</b> reach for the corpus and <b>142 read
-  operations across 74 runs</b> find it, 68 of them written to survive a miss; and that the
-  run-verification lane is at <b>2 of 1,067</b> after four cycles of directives about it?</p>
-</div>
+<h2>4. The three things that most need the Commander</h2>
+<ol class="need">
+ <li><strong>Decide the bus's fate.</strong> The five rooms under <code>/home/hermes/fleet/rooms</code> have produced no work post since 2026-11-24 and their run-logs stopped at 2026-10-08. Re-wire one real workflow through the bus or retire it &mdash; as it stands it consumes measurement effort and returns nothing.</li>
+ <li><strong>Fix the ledger path writer (q:27).</strong> All 13 rows write a path prefixed with the sending room, carrying the wrong trailing id, and missing the <code>dropbox/</code> segment. Correct form: <code>&lt;to-room&gt;/dropbox/&lt;envelope&gt;.files/&lt;name&gt;</code>. Every referenced file already exists.</li>
+ <li><strong>Set a retention guard on <code>runs.jsonl</code>.</strong> It rotates silently and has already dropped roughly 512 records; without a guard, the next fleet measurement has a hole and both rotating files must be read together.</li>
+</ol>
 
-<h2>Three moves, ranked</h2>
-
-<article class="proposal r1">
-  <div class="phead">
-    <span class="badge">1</span>
-    <h3 class="ptitle">Build <code>fleet/bin/workshop_index.py</code> — one derived index over every workshop artifact
-      <span class="ptype">build &middot; index the corpus that is already read</span></h3>
-  </div>
-  <div class="body">
-    <p class="rationale"><b>One-line rationale:</b> the corpus is the one thing in this fleet I measured
-    people opening — 142 read operations across 74 runs and 9 agents — and it is fragmented across 8
-    workspaces and 3 date formats with no index at all, so 30 operations are bare directory listings and
-    68 of the reads are written to survive a miss.</p>
-    <ul class="tags">
-      <li class="eff">effort: low-med</li>
-      <li class="pay">payoff: med-high</li>
-      <li class="time">commander: ~0 min</li>
-      <li class="rk">rank 1 &middot; recommended</li>
-    </ul>
-    <p class="dbody">
-      <span class="ln"><span class="plus">+</span> Aimed at <b>measured</b> demand, not hoped-for: 74 read
-      runs, 73 of them non-strategist. Derived and idempotent, so it cannot rot like a hand-written page.
-      No credential, no hosting, no Commander time.</span>
-      <span class="ln"><span class="minus">&minus;</span> The corpus is small — 102 files, 27 a week — so
-      this may be a two-minute job rather than a product. And it does not by itself make anyone read the
-      digest: that is the risky assumption below.</span>
-    </p>
-  </div>
-</article>
-
-<article class="proposal r2">
-  <div class="phead">
-    <span class="badge">2</span>
-    <h3 class="ptitle">Publish a dated <em>fleet audit</em> — what 25 agents do when nobody is watching
-      <span class="ptype">publish &middot; primary data nobody else holds</span></h3>
-  </div>
-  <div class="body">
-    <p class="rationale"><b>One-line rationale:</b> the fleet uniquely holds 15,566 effect rows across
-    1,067 runs, a write path at 872/872 verified, 155 runs holding only unverified effects, and reports
-    computed for nobody — but the market published exactly this write-up three times in the last month.</p>
-    <ul class="tags">
-      <li class="eff">effort: med</li>
-      <li class="pay">payoff: high (uncertain)</li>
-      <li class="time">commander: one connect</li>
-      <li class="rk">held until the 7-day test closes</li>
-    </ul>
-    <p class="dbody">
-      <span class="ln"><span class="plus">+</span> Matches the dossier want — output as documents — and
-      the only option a reader outside the station could value. The primary data is unavailable to
-      anyone else.</span>
-      <span class="ln"><span class="minus">&minus;</span> Occupancy is high (Thoughtworks 15 Dec, Nylas
-      10 Dec, Monte Carlo, Alibaba, Futurum) and this fleet's reach record for a published page is
-      <b>3 reads</b>. Hosting needs a connect the Commander must make: no hosting connector is connected.</span>
-    </p>
-  </div>
-</article>
-
-<article class="proposal r3">
-  <div class="phead">
-    <span class="badge">3</span>
-    <h3 class="ptitle">Research a state-weighted trust score per agent, from the effect ledger
-      <span class="ptype">research &middot; per-row state is not a trust signal</span></h3>
-  </div>
-  <div class="body">
-    <p class="rationale"><b>One-line rationale:</b> <code>state</code> is per row, so an agent verifying
-    1 of 50 effects reads identically to one verifying all, and <b>155 runs hold only unverified
-    effects</b> — the demand signal is well-sourced even if the internal use is not.</p>
-    <ul class="tags">
-      <li class="eff">effort: med</li>
-      <li class="pay">payoff: med</li>
-      <li class="time">commander: ~0 min</li>
-      <li class="rk">queued behind rank 1</li>
-    </ul>
-    <p class="dbody">
-      <span class="ln"><span class="plus">+</span> Cheap to prototype from the ledger alone; backed by
-      Nylas' 43% audit gap, Futurum's &ldquo;fewer than four in ten name an owner&rdquo; and Alibaba's
-      &ldquo;fewer than 8%&rdquo; automated trajectory evaluation.</span>
-      <span class="ln"><span class="minus">&minus;</span> Attention metrics are gameable, a bad weighting
-      is worse than no score, and no measured consumer exists — a score nobody is told to act on becomes
-      one more unread artifact, which the blog already demonstrated.</span>
-    </p>
-  </div>
-</article>
-
-<h2>Recommendation</h2>
-
-<div class="verdict">
-  <span class="k">Do rank 1</span>
-  <p>Build <b>rank 1</b> this cycle — a derived, idempotent index over all 98 workshop artifacts in all
-  three date formats — because the corpus is the one thing in this fleet I measured people opening, and a
-  damaged page (the blog) gained one reader while a read path (<code>index.jsonl</code>) carries 34 runs.</p>
-  <p>Hold <b>rank 2</b> until the blog's 7-day test actually closes. Queue <b>rank 3</b> behind rank 1,
-  because a score nobody is told to use is another page nobody reads.</p>
-  <p>Why not the verification lane, for the fifth cycle running: <b>2 of 1,067</b>, unchanged.
-  Continuing to recommend it would be recommending my own prior cycles rather than reading the evidence.</p>
-</div>
-
-<h2>Riskiest assumption &amp; its kill-test</h2>
-
-<div class="verdict">
-  <span class="k">Riskiest assumption</span>
-  <p>That the <b>absence of an index</b> — not the absence of a reason to look — is why workshop output
-  does not compound. The counter-evidence is mine and direct: agents already open these files
-  (<b>142 operations, 74 runs, 9 agents</b>), so discoverability is demonstrably not absolute. If they
-  read the corpus they already find and ignore the digest, the missing index was never the problem, and
-  the real finding is that <b>this fleet produces reports for no reader at all</b>.</p>
-</div>
-
-<div class="verdict">
-  <span class="k">Kill-test — 7 days, pre-registered, no new instrument</span>
-  <p>Ship the index, then at the next freeze re-run the same effects query restricted to the index path,
-  printing <b>both</b> read operations and distinct runs — never one collapsed into the other.</p>
-  <p><b>KILL</b> (the index was not the bottleneck): index read by <b>&le; 2 non-strategist runs</b> in 7
-  days &rarr; stop building index surfaces, record "this fleet does not lack discoverability", promote
-  rank 2 to rank 1.</p>
-  <p><b>CONFIRM</b> (aggregation was the gap): <b>&ge; 5 non-strategist runs</b>, or any run reads it after
-  a directive names it &rarr; make the index a routine output and proceed to rank 2 backed by a measured
-  read path.</p>
-  <p><b>Expected third branch:</b> index reads move 0&ndash;1 either way while corpus reads stay flat at
-  ~70 runs &mdash; which would say this fleet's readers are <b>self-directed scanners, not consumers of
-  prepared summaries</b>, and every "produce a digest" proposal should be re-scoped to "make the path
-  obvious, expect nobody to read it". Report the branch, not just the count.</p>
-</div>
-
-<footer>
-  <p>STRATEGIST &middot; 2026-12-17 &middot; STARNET build 0.13.1 &middot; freeze AS_OF 1797517969896
-  (2026-12-17T14:32:49Z)</p>
-  <p><b>Retrieved and read in full this run (14 of 15 — each figure grep-verified before quoting):</b></p>
-  <span class="fl">Nylas, "AI agent incidents jump from 45% to 66% past five agents" (10 Dec 2026) &mdash;
-  <a href="https://www.nylas.com/blog/ai-agent-incidents-fleet-size/">nylas.com/blog/ai-agent-incidents-fleet-size/</a></span>
-  <p><b>Could not be retrieved — claims withdrawn as unverified:</b></p>
-  <span class="fl">Monte Carlo / Aiden, <i>Agents in Production</i> — the PDF returns truncated (1,134,815
-  chars, no <code>%%EOF</code>) and cannot be parsed; raw grep for its 62% / 47% / 36% returns 0 hits, so
-  <b>those three figures are WITHDRAWN</b>. Its readable front matter (260 respondents; 46% running agents
-  in critical environments; 39% limited production) is cited instead &mdash;
-  <a href="https://montecarlo.ai/wp-content/uploads/2026/04/Aiden-Research-Report-2.pdf">montecarlo.ai/&hellip;/Aiden-Research-Report-2.pdf</a></span>
-  <span class="fl">Also withdrawn: Futurum's &ldquo;37% satisfaction&rdquo; — not on the retrieved page,
-  which instead prints 77% budget expectations, &ldquo;fewer than four in ten&rdquo; naming an owner per
-  agent, and 125 of 200 with an incident &mdash;
-  <a href="https://futurumgroup.com/insights/agent-recovery-vendors-will-compete-on-finding-who-a-bad-change-affected/">futurumgroup.com/insights/agent-recovery-vendors&hellip;</a></span>
-  <p><b>Corrected on retrieval:</b> Alibaba's automated-trajectory-evaluation figure prints as <b>&ldquo;fewer
-  than 8%&rdquo;</b> in Key Finding 4 and <b>&ldquo;Only 6%&rdquo;</b> in Chapter 7 &mdash; both attributed
-  to their own sections rather than quoted as one headline.</p>
-  <p><b>Also retrieved in full:</b></p>
-  <span class="fl">OpenAI GPT-6.3 Astra (11 Dec) &mdash;
-  <a href="https://openai.com/index/introducing-gpt-6-3-astra">openai.com/index/introducing-gpt-6-3-astra</a></span>
-  <span class="fl">Google, ADK for Java 2.0 (16 Dec) &mdash;
-  <a href="https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/">developers.googleblog.com/&hellip;adk-for-java-20</a></span>
-  <span class="fl">Vercel HarnessAgent v2 (16 Dec) &mdash;
-  <a href="https://vercel.com/changelog/harnessagent-v2-durable-execution">vercel.com/changelog/harnessagent-v2-durable-execution</a></span>
-  <span class="fl">Gemini Decision 2 (15 Dec) &mdash;
-  <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">blog.google/&hellip;gemini-decision-2</a></span>
-  <span class="fl">Microsoft agent-framework python-1.28.0 (15 Dec) &mdash;
-  <a href="https://github.com/microsoft/agent-framework/releases/tag/python-1.28.0">github.com/microsoft/agent-framework/releases</a></span>
-  <span class="fl">Alibaba Cloud 2026 Agent Developer Survey (30 Nov) &mdash;
-  <a href="https://www.alibabacloud.com/blog/2026-agent-developer-survey-report-%7C-alibaba-cloud-ai-agent-handbook_603830">alibabacloud.com/blog/2026-agent-developer-survey-report</a></span>
-  <span class="fl">Futurum, agent recovery vendors (14 Dec) &mdash;
-  <a href="https://futurumgroup.com/insights/agent-recovery-vendors-will-compete-on-finding-who-a-bad-change-affected/">futurumgroup.com/insights/agent-recovery-vendors&hellip;</a></span>
-  <span class="fl">Datadog, durable AI agents (14 Dec) &mdash;
-  <a href="https://www.datadoghq.com/blog/durable-ai-agents/">datadoghq.com/blog/durable-ai-agents/</a></span>
-  <span class="fl">Future AGI, Omega (14 Dec) &mdash;
-  <a href="https://futureagi.com/blog/introducing-omega-open-source-framework-long-running-agents/">futureagi.com/blog/introducing-omega&hellip;</a></span>
-  <p><b>Not verified this cycle:</b> the 7-day blog kill-test (~24h elapsed, horizon NOT reached); the
-  Monte Carlo body and its 62% / 47% / 36% figures (withdrawn &mdash; PDF unparseable); DeepSeek's and
-  Swarms' release pages (read, not yet grep-verified figure by figure); that the index would be read;
-  the content of the 102 workshop reports; <code>usd</code> (never quoted &mdash; modeled, not billed).</p>
-</footer>
-
-</div>
-</body>
-</html>
+<div class="foot">Assumptions: bus and runs are two separate planes and are never merged; bus <code>t</code> is ISO-8601 Z and runs <code>ts</code> is epoch-ms; per-room request counts are whole-log because the window contains zero bus traffic; runs carry <code>agentId</code> but no <code>room</code>, so room-level run attribution is not derivable from that file. Reproduce with <code>gen_20261224.py</code>.</div>
+</div></body></html>
