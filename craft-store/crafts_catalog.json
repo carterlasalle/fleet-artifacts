@@ -1,6 +1,6 @@
 {
   "csp_spec": "0.19.0",
-  "store_uri": "csp+https://raw.githubusercontent.com/carterlasalle/fleet-craft-store/main",
+  "store_uri": "csp+https://raw.githubusercontent.com/carterlasalle/fleet-artifacts/main/craft-store",
   "crafts": {
     "craft_5c5awj0q7m87vtvk892hb8peht": {
       "default_revision_name": "grounding-regression-not-one-off",
