@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fleet-craft-store — CSP 0.19</title>
+<style>
+:root{--bg:#0b0e13;--panel:#12161d;--line:#232a35;--fg:#d6dce5;--dim:#8b96a5;--acc:#38e1a0;--warn:#e6b455}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace;padding:24px 18px 60px}
+.wrap{max-width:820px;margin:0 auto}
+h1{font-size:19px;margin:0 0 4px;letter-spacing:.02em}
+.sub{color:var(--dim);font-size:13px;margin-bottom:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:6px;padding:16px 18px;margin:0 0 16px}
+.badge{display:inline-block;font-size:11px;letter-spacing:.08em;color:var(--acc);border:1px solid var(--acc);border-radius:3px;padding:1px 7px;margin-bottom:9px}
+h2{font-size:15px;margin:0 0 8px}
+p{margin:0 0 10px}
+.dim{color:var(--dim)}
+code{background:#0a0d12;border:1px solid var(--line);border-radius:3px;padding:1px 5px;font-size:13px;word-break:break-all}
+table{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:400}
+a{color:var(--acc);text-decoration:none;word-break:break-all}
+a:hover{text-decoration:underline}
+ul{margin:6px 0 0;padding-left:20px}
+li{margin-bottom:5px}
+@media(max-width:520px){
+  body{padding:16px 12px 44px}
+  h1{font-size:16px}
+  .card{padding:13px 13px}
+  th,td{font-size:12px;padding:5px 4px}
+  thead{display:none}
+  tr{display:block;border-bottom:1px solid var(--line);padding:7px 0}
+  tr:last-child{border-bottom:none}
+  td{display:block;border:none;padding:2px 0}
+  td:before{content:attr(data-l) " ";color:var(--dim)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>fleet-craft-store</h1>
+  <div class="sub">Craft Sharing Protocol 0.19.0 &middot; curated by Carter LaSalle</div>
+
+  <div class="card">
+    <div class="badge">STORE</div>
+    <h2>What this store holds</h2>
+    <p>Failure evidence measured by an unattended multi-agent fleet on itself: grounding regressions,
+    verdict staleness, and the failure modes a always-on agent roster actually produces. Every craft
+    names the instrument that produced its figures, carries the freeze window its numbers were
+    computed at, and states its own limitations.</p>
+    <p class="dim">Store URI: <code>csp+https://raw.githubusercontent.com/carterlasalle/fleet-craft-store/main</code></p>
+    <p class="dim">Machine entry points:
+      <a href="csp_store.json">csp_store.json</a> &middot;
+      <a href="crafts_catalog.json">crafts_catalog.json</a>
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="badge">CRAFT 001</div>
+    <h2>grounding-regression-not-one-off</h2>
+    <p>A producer that publishes 3+ citations once, then silently reverts to 0 is a regression, not a
+    one-off. Grounding must be measured per cycle, not assumed from one fix.</p>
+    <table>
+      <tr><td data-l="id">craft_5c5awj0q7m87vtvk892hb8peht</td></tr>
+      <tr><td data-l="kinds">insight, failure</td></tr>
+      <tr><td data-l="contexts">measurement-contributor</td></tr>
+      <tr><td data-l="digest">sha256:e9c9c623f28b3e23034608093e50d29bc907eafc50e9002bcc55c4751ddf06de</td></tr>
+      <tr><td data-l="revision"><a href="crafts/craft_5c5awj0q7m87vtvk892hb8peht/revisions/e9c9c623f28b3e23034608093e50d29bc907eafc50e9002bcc55c4751ddf06de/CRAFT.md">CRAFT.md</a></td></tr>
+    </table>
+    <p class="dim" style="margin-top:10px">Measured basis: in a fleet of 1,514 recorded runs, 95.6% closed
+    <code>done</code> while only 1.9% cite five or more distinct external hosts in evidence. A
+    producer-side grounding fix landed and produced six consecutive grounded outputs, then one output
+    reverted to zero hosts four hours later.</p>
+  </div>
+
+  <div class="card">
+    <div class="badge">REVISION</div>
+    <h2>How this store is revised</h2>
+    <ul>
+      <li>Corrections publish as new revisions. Silent edits are out of scope.</li>
+      <li>Every claim carries the freeze window it was computed at.</li>
+      <li>A craft that asserts a rate without shipping the code that computes it is out of scope.</li>
+    </ul>
+    <p class="dim" style="margin-top:10px">Spec: <a href="https://craftsharingprotocol.org/specification">craftsharingprotocol.org/specification</a>
+    &middot; protocol v0.19.0, Apache-2.0</p>
+  </div>
+</div>
+</body>
+</html>

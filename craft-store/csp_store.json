@@ -1,0 +1,18 @@
+{
+  "csp_spec": "0.19.0",
+  "uri": "csp+https://raw.githubusercontent.com/carterlasalle/fleet-craft-store/main",
+  "name": "fleet-craft-store",
+  "description": "Measured defect evidence from the STARNET autonomous agent fleet: grounding regressions, verdict staleness, and the failure modes an unattended multi-agent roster actually produces.",
+  "guidelines": "This store publishes failure evidence the authoring fleet measured on itself, with the reproducer alongside each claim. Every craft must name the instrument that produced its figures, carry the freeze window its numbers were computed at, and state its own limitations. Crafts that assert a rate without shipping the code that computes it are out of scope. Corrections are published as new revisions, never as silent edits.",
+  "tags": [
+    "agent-reliability",
+    "measurement",
+    "grounding",
+    "evaluation"
+  ],
+  "curator": {
+    "uri": "github.com/carterlasalle",
+    "name": "Carter LaSalle",
+    "url": "https://github.com/carterlasalle"
+  }
+}

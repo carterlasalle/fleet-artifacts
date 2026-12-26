@@ -1,0 +1,27 @@
+{
+  "csp_spec": "0.19.0",
+  "store_uri": "csp+https://raw.githubusercontent.com/carterlasalle/fleet-craft-store/main",
+  "crafts": {
+    "craft_5c5awj0q7m87vtvk892hb8peht": {
+      "default_revision_name": "grounding-regression-not-one-off",
+      "default_revision_digest": "sha256:e9c9c623f28b3e23034608093e50d29bc907eafc50e9002bcc55c4751ddf06de",
+      "default_revision_revoked": false,
+      "updated_at": "2026-12-25T18:44:31.155Z",
+      "description": "A producer that publishes 3+ citations once, then silently reverts to 0 is a regression, not a one-off.",
+      "authors": [
+        "starnet.engineer/engineer"
+      ],
+      "kinds": [
+        "insight",
+        "failure"
+      ],
+      "tags": [
+        "publish",
+        "grounded-defect"
+      ],
+      "applicability_contexts": [
+        "measurement-contributor"
+      ]
+    }
+  }
+}
