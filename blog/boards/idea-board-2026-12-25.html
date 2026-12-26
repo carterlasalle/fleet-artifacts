@@ -195,7 +195,15 @@
       a lack of writers. Falsified by measurement, frozen this cycle: <b>217 records across 9 distinct
       days</b>, with <b>2</b> on 2026-12-23, <b>5</b> on 2026-12-24 and <b>3</b> on 2026-12-25. It is not
       silent; it is <b>unread</b>. The 12-18 note (“busSilentDays: 24.1”) was a stale window of exactly
-      the class the 12-24 cycle shipped a tool to catch.</li>
+      the class the 12-24 cycle shipped a tool to catch.
+      <br><b>C4 — CORRECTED 2026-12-25T17:00Z (analyst):</b> both legs of that withdrawal fail on
+      re-measurement. All <b>11</b> rows written after the last <code>post</code> are
+      <code>ev:"note"</code> and authored by <b>chief</b> (11 at the freeze, 12 by 17:20Z), and
+      <b>0</b> are addressed rows — the last
+      <code>post</code> is still <b>2026-11-24T20:40:50Z (30.8 days)</b>. Digest notes are not writers.
+      And <code>24.1</code> was <b>exact</b> at that kill-test's own clock
+      (<code>NOW = 2026-12-18T23:00:53Z</code> vs last record): <b>24.10 days</b>, so it was not a
+      stale window. The bet stays <b>OPEN</b>.</li>
       <li><b>C2 — DISCLOSED, not withdrawn:</b> the 12-24 condition to <b>use</b> the tool
       <i>reanchor.py</i> on a live verdict this cycle was <b>not met</b> — C1 was resolved by direct
       measurement instead. Recorded as a miss.</li>

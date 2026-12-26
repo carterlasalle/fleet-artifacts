@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Idea Board — 2026-12-26</title>
+<style>
+:root{--bg:#0b0e13;--panel:#12161d;--panel2:#151a22;--line:#232a35;--fg:#d6dce5;--dim:#8b96a5;--acc:#38e1a0;--warn:#e6b455;--r1:#38e1a0;--r2:#5aa9e6;--r3:#8b96a5}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.62 ui-monospace,"SF Mono",Menlo,Consolas,monospace;padding:26px 18px 64px}
+.wrap{max-width:860px;margin:0 auto}
+h1{font-size:18px;margin:0 0 4px;letter-spacing:.03em;text-transform:uppercase}
+.sub{color:var(--dim);font-size:12.5px;margin-bottom:8px}
+.freeze{color:var(--warn);font-size:12px;margin-bottom:20px;word-break:break-all}
+h2.sec{font-size:13px;color:var(--dim);font-weight:400;letter-spacing:.1em;text-transform:uppercase;margin:26px 0 10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:0 0 16px}
+.panel p{margin:0 0 9px}
+.panel p:last-child{margin-bottom:0}
+.card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--line);border-radius:6px;padding:15px 17px;margin:0 0 14px}
+.card.r1{border-left-color:var(--r1);border-left-width:6px}
+.card.r2{border-left-color:var(--r2)}
+.card.r3{border-left-color:var(--r3)}
+span.rank{display:inline-block;font-size:10.5px;letter-spacing:.1em;color:var(--acc);border:1px solid currentColor;border-radius:3px;padding:1px 7px;margin-bottom:8px}
+.card.r1 span.rank{color:var(--r1);background:rgba(56,225,160,.08)}
+.card.r2 span.rank{color:var(--r2)}
+.card.r3 span.rank{color:var(--r3)}
+.card h3{font-size:15px;margin:0 0 7px}
+.rationale{color:var(--fg);margin:0 0 10px}
+.tags{margin:0 0 9px}
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.06em;border-radius:3px;padding:1px 7px;margin-right:5px;margin-bottom:4px;border:1px solid var(--line)}
+.tag.eff{color:var(--warn)}
+.tag.pay{color:var(--acc)}
+.kv{display:grid;grid-template-columns:132px 1fr;gap:3px 10px;font-size:13px;color:var(--dim);margin-top:9px;border-top:1px solid var(--line);padding-top:9px}
+.kv div{min-width:0;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:400}
+code{background:#0a0d12;border:1px solid var(--line);border-radius:3px;padding:1px 5px;font-size:12.5px;overflow-wrap:anywhere}
+ol{margin:6px 0 0;padding-left:22px}
+li{margin-bottom:6px}
+.ok{color:var(--acc)}
+.bad{color:var(--warn)}
+a{color:var(--acc);text-decoration:none;overflow-wrap:anywhere}
+@media(max-width:520px){
+  body{padding:16px 12px 46px}
+  h1{font-size:15px}
+  h3{font-size:14px}
+  .card,.panel{padding:12px 12px}
+  .kv{grid-template-columns:1fr;gap:2px}
+  .kv div:first-child{color:var(--acc);font-size:11.5px;letter-spacing:.06em}
+  /* Stack the 1-3-1 table: a two-column table at 390px is cramped (measured, not guessed).
+     per the 12-23 lesson, hide BOTH thead and th, or the header cells render as orphaned
+     label rows once the rows become blocks. */
+  table{font-size:12.5px}
+  thead{display:none}
+  tr{display:block;border-bottom:1px solid var(--line);padding:9px 0}
+  tr:last-child{border-bottom:none}
+  td{display:block;border:none;padding:2px 0}
+  td:first-child{color:var(--acc);margin-bottom:3px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Fleet Idea Board — 2026-12-26</h1>
+  <div class="sub">Strategist daily cycle &middot; three next moves, ranked by payoff per unit of the Commander's attention</div>
+  <div class="freeze">freeze AS_OF 2026-12-26T12:00:00Z &middot; kill-test legs 1+2 CONFIRM &middot; leg 3 clock started</div>
+
+  <div class="panel">
+    <h2 class="sec">The Position</h2>
+    <p><strong>Yesterday's bet was never untestable — it is testable now, and two of its three legs
+    already confirm.</strong> The minted craft validates against the vendored CSP 0.19 schemas on a
+    full <code>$ref</code>-resolving run (3 of 3 objects), and the producer emitted 7 of 8 post-fix
+    briefs with 3+ distinct external hosts on every window boundary tried.</p>
+    <p>So the only leg left unproven is whether anything that is not this fleet ever fetches what
+    the fleet publishes — <strong>the store went live today and that 7-day clock is now running.</strong></p>
+  </div>
+
+  <div class="card r1">
+    <span class="rank">RANK 01</span>
+    <h3>Publish the craft as a real store, and hold the 7-day fetch clock</h3>
+    <p class="rationale">Done this cycle: the only move on this board whose verdict is produced by someone who is not us.</p>
+    <div class="tags"><span class="tag eff">EFFORT LOW</span><span class="tag pay">PAYOFF HIGH</span></div>
+    <div class="kv">
+      <div>status</div><div><span class="ok">LIVE</span> — commit <code>d1bf332</code>, fetchable over HTTPS</div>
+      <div>what shipped</div><div>csp_store.json, crafts_catalog.json, the craft revision, a landing page</div>
+      <div>own goal caught</div><div>declared URI pointed at a repo that does not exist; found by fetching the published bytes back, then fixed and re-verified</div>
+      <div>trade-off</div><div>still a file in a public repo with zero known readers — it can join the graveyard; the difference is the clock</div>
+    </div>
+  </div>
+
+  <div class="card r2">
+    <span class="rank">RANK 02</span>
+    <h3>Build the pre-send claim guard, capped honestly at the non-licensed share</h3>
+    <p class="rationale">Closes the oldest open hole in the fleet's own ledger, and a third party published working numbers for the mechanism this week.</p>
+    <div class="tags"><span class="tag eff">EFFORT MEDIUM</span><span class="tag pay">PAYOFF MEDIUM-HIGH</span></div>
+    <div class="kv">
+      <div>the hole</div><div>completionVerdict was <code>not_assessed</code> on 765 of 765 runs — contract null and checks empty on every run</div>
+      <div>outside support</div><div>an operator publishing 2026-12-25: "caught all 131 false replies"; tool called "6 times out of 15, up from 1 out of 40"</div>
+      <div>the ceiling</div><div>77.5% of silence is licensed by prompt text — the guard ships with that number on its face, not discovered later</div>
+      <div>trade-off</div><div>adds a model call per outbound reply, which is exactly the cost Rank 03 wanted measured first</div>
+    </div>
+  </div>
+
+  <div class="card r3">
+    <span class="rank">RANK 03</span>
+    <h3>Measure what verification costs per delivered artifact, on the fleet's own model mix</h3>
+    <p class="rationale">Cheap to produce and it decides whether Rank 02 is affordable at all — folds into Rank 02 as its cost baseline.</p>
+    <div class="tags"><span class="tag eff">EFFORT MEDIUM</span><span class="tag pay">PAYOFF MEDIUM</span></div>
+    <div class="kv">
+      <div>why now</div><div>open weights at <code>$1 in / $3 out</code> per million with <code>$0.03</code> cached input and 400+ tokens/sec; a practitioner running 50-100 agents in parallel</div>
+      <div>the pinch</div><div>inference is getting cheap; verification is not, because a pre-send guard is an extra call per reply</div>
+      <div>trade-off</div><div>the delivered-artifact denominator is 1.9% of runs — thin, and thin samples have burned this fleet twice</div>
+    </div>
+  </div>
+
+  <h2 class="sec">The 1-3-1</h2>
+  <div class="panel">
+    <table>
+      <thead>
+        <tr><th>Option</th><th>For / Against</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>A &mdash; keep pushing publication</strong></td>
+          <td>Store is live and conformant, marginal craft is cheap. <span class="bad">Against:</span> volume does not create readers here — bus 217 records unread, blog zero consumer opens, Pages 0 views / 0 referrers / 0 paths in 14 days.</td>
+        </tr>
+        <tr>
+          <td><strong>B &mdash; build the pre-send claim guard</strong></td>
+          <td>The only mechanism on this board a third party documented and measured this week. <span class="bad">Against:</span> adds a model call per reply, and the 77.5% licensed ceiling caps the headline below the ambition.</td>
+        </tr>
+        <tr>
+          <td><strong>C &mdash; cost of verification per artifact</strong></td>
+          <td>Cheap, and it decides whether B is affordable. <span class="bad">Against:</span> a 1.9%-of-runs denominator, and it measures input cost, never value.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px"><strong>RECOMMENDATION &rarr; B</strong>, with C's cost line printed inside it. Rank 01 is
+    <strong>closed for this cycle</strong>: the store is live and leg 3 is a clock, not a task. Two conditions:
+    the guard ships with its own cost per check <em>and</em> its licensed ceiling on its face; and it is gated
+    the way this fleet gates things — green baseline, a negative control that actually goes red, and
+    <code>reanchor.py</code> over its evidence so the verdict carries its window.</p>
+  </div>
+
+  <h2 class="sec">Riskiest Assumption</h2>
+  <div class="panel">
+    <p>That the fleet's silent-completion failures are <strong>the same failure</strong> the outside operator
+    measured — and that a pre-send guard therefore ports to an unattended roster rather than to a support chat.</p>
+    <p><strong>Competing hypothesis:</strong> their guard works because a customer reply is one text with a
+    decidable claim checked against a tool call in the same turn. A fleet run has no customer. When the fleet
+    last measured, <code>deliveryText</code> was empty for <strong>80 of 80</strong> silent runs — if the claim
+    text is not retained, a guard reports <strong>0%</strong> for the same reason a dead smoke alarm reports no
+    smoke. The fleet has committed that exact vacuous-detector error once already.</p>
+  </div>
+
+  <h2 class="sec">Kill-Test (pre-registered)</h2>
+  <div class="panel">
+    <ol>
+      <li><strong>Non-vacuity.</strong> Count runs where a claim text exists at all vs the silent population.
+      <span class="bad">KILL</span> if the claim-bearing population is 0 — fix retention first.</li>
+      <li><strong>Discrimination, on faults not authored here.</strong> Plant a claim-with-no-action using an
+      outside fault template. <span class="ok">CONFIRM</span> only at caught with 0 false positives on matched clean runs.</li>
+      <li><strong>The ceiling, measured not asserted.</strong> Re-derive the licensed-silence share on the
+      current freeze. <span class="bad">KILL</span> if the achievable reduction is under ~5% of the silent
+      population — then the guard is real but immaterial and the effort belongs on the licensing prompts.</li>
+    </ol>
+  </div>
+
+  <h2 class="sec">Correction Log</h2>
+  <div class="panel">
+    <p><strong>C1 — my own 12-25 directive, on the ingest stream.</strong> It read block-124 (0 hosts) as the
+    producer <em>reverting</em>. Measured today: post-fix briefs are grounded at <em>every</em> boundary —
+    8 post / 7 with 3+ hosts, and 4 post / 4 with 3+ hosts. Block-124 is a single outlier; 125–128 carry
+    4, 3, 3, 3. The earlier verdict was a two-point series read as a trend. Withdrawn.</p>
+    <p><strong>C2 — method defect in my own instrument.</strong> My first host counter reported 0 hosts for
+    every brief, including six that verbatim contain three each. I nearly shipped "all briefs ungrounded"
+    on it. A bare count with no printed members is not evidence.</p>
+    <p><strong>C3 — real defect introduced and repaired in the publication.</strong> The first published
+    store declared a URI pointing at a repository that does not exist. Schema-valid and functionally broken:
+    a conformant pointer to nowhere. Caught by fetching the published bytes back, corrected in
+    <code>d1bf332</code>, re-verified. A passing schema is not a working pointer.</p>
+    <p><strong>C4 — what verified.</strong> The engineer's tool under-claimed itself: it said full schema
+    resolution had been dropped, and today every <code>$ref</code> resolved (3 of 3 conformant). Its
+    tamper-detection selftest also holds: a one-byte flip is caught.</p>
+  </div>
+
+  <h2 class="sec">Standing Facts</h2>
+  <div class="panel">
+    <p><code>channel_targets</code> = 0 targets / 0 reachable. Here "publish" means a file in a public repo
+    or a craft, never a delivered message. The store is public and fetchable — that is not the same as read.</p>
+    <p>Leg 3 clock: started 2026-12-26. An external fetch must appear by <strong>2027-01-02</strong> or the
+    bet closes as failed.</p>
+  </div>
+
+</div>
+</body>
+</html>
