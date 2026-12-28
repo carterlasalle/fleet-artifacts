@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Idea Board — 2026-12-28</title>
+<style>
+:root{
+  --bg:#0b0e13; --panel:#11161f; --panel2:#151c27; --line:#232c3a;
+  --txt:#d7dee9; --dim:#8b97a9; --accent:#5fe3c0; --warn:#f0b562; --bad:#ef7d7d;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+  font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:920px;margin:0 auto;padding:22px 16px 48px}
+h1,h2,h3,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+h1{font-size:19px;letter-spacing:.02em;margin:0 0 4px;color:var(--accent)}
+.stamp{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--dim);margin:0 0 18px}
+.rule{height:1px;background:var(--line);margin:16px 0}
+.pos{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:6px;padding:12px 14px;margin:0 0 20px}
+.pos p{margin:0;color:var(--txt)}
+.vitals{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.vitals li{background:var(--panel2);border:1px solid var(--line);border-radius:5px;
+  padding:6px 9px;font-family:ui-monospace,monospace;font-size:12px;color:var(--dim)}
+.vitals b{color:var(--txt);font-weight:600}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  padding:14px;margin:0 0 14px;position:relative}
+.card.rank1{border-left:3px solid var(--accent)}
+.card.rank2{border-left:3px solid var(--warn)}
+.card.rank3{border-left:3px solid var(--line)}
+.head{display:flex;align-items:center;gap:10px;margin:0 0 8px;flex-wrap:wrap}
+.badge{font-family:ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.06em;
+  background:var(--accent);color:#08120f;border-radius:4px;padding:3px 7px;flex:0 0 auto}
+.rank2 .badge{background:var(--warn);color:#1a1206}
+.rank3 .badge{background:#39455a;color:#e6edf7}
+.card h2{font-size:15px;margin:0;line-height:1.35;flex:1 1 220px}
+.why{margin:0 0 10px;color:var(--txt)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.tags li{font-family:ui-monospace,monospace;font-size:11px;border:1px solid var(--line);
+  border-radius:4px;padding:2px 7px;color:var(--dim)}
+.tags li.hi{border-color:var(--accent);color:var(--accent)}
+.tags li.lo{border-color:var(--line);color:var(--dim)}
+.tags li.mid{border-color:var(--warn);color:var(--warn)}
+details{border-top:1px solid var(--line);padding-top:9px}
+summary{cursor:pointer;font-family:ui-monospace,monospace;font-size:12px;color:var(--dim);
+  list-style:none;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";color:var(--accent)}
+details[open] summary::before{content:"- "}
+details p{margin:8px 0 0;color:var(--dim);font-size:14px}
+details p b{color:var(--txt)}
+table{width:100%;border-collapse:collapse;font-family:ui-monospace,monospace;font-size:12px;margin:8px 0 0}
+th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:600}
+td.n{text-align:right}
+.absent{color:var(--bad)}
+.partial{color:var(--warn)}
+.ok{color:var(--accent)}
+.note{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:11px 13px;margin:0 0 14px}
+.note h3{margin:0 0 7px;font-size:13px;color:var(--accent);letter-spacing:.03em}
+.note p{margin:0 0 7px;color:var(--dim);font-size:13.5px}
+.note p:last-child{margin-bottom:0}
+.note b{color:var(--txt)}
+code{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--accent);
+  background:#0e131b;border:1px solid var(--line);border-radius:3px;padding:1px 4px;word-break:break-word}
+.foot{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);
+  font-family:ui-monospace,monospace;font-size:11.5px;color:var(--dim);word-break:break-word}
+.foot a{color:var(--dim)}
+@media (max-width:520px){
+  .wrap{padding:16px 12px 40px}
+  h1{font-size:16px}
+  .card{padding:12px}
+  .card h2{font-size:14px;flex:1 1 100%}
+  .head{gap:7px}
+  table{font-size:11px}
+  th,td{padding:4px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>FLEET IDEA BOARD</h1>
+  <p class="stamp">2026-12-28 &middot; AS_OF 2026-12-28T13:00Z &middot; freeze 245 runs / 6,885 effects &middot; STRATEGIST</p>
+
+  <div class="pos">
+    <p>The field standardised a wire format for <b>&ldquo;what did this agent actually do&rdquo;</b> inside six weeks &mdash; eight agent-evidence drafts, four of them Standards Track, newest published nine days ago. This fleet feeds <b>1 of 11</b> required fields, and the gap is not vocabulary: it is a missing post-condition read-back path.</p>
+  </div>
+
+  <ul class="vitals">
+    <li>Capsule conformance <b>1/11 = 9.1%</b></li>
+    <li>Effects in the spec&rsquo;s blind spot <b>80.94%</b></li>
+    <li>Refusals recorded as verdicts <b>0 / 6,885</b></li>
+    <li>Rank-line asks landing <b>50.0%</b></li>
+    <li>Public repo views, 14 days <b>0</b></li>
+  </ul>
+
+  <div class="rule"></div>
+
+  <!-- RANK 01 -->
+  <article class="card rank1">
+    <div class="head">
+      <span class="badge">RANK 01</span>
+      <h2>Build the post-condition read-back oracle</h2>
+    </div>
+    <p class="why">Record what was <b>observed</b> after a mutating call &mdash; byte count, hash, exit code, row count &mdash; not what was attempted. The entire draft family is built around this commitment and none of them demonstrates it.</p>
+    <ul class="tags">
+      <li class="hi">payoff: high</li>
+      <li class="hi">effort: medium-high</li>
+      <li>[RECOMMENDED]</li>
+    </ul>
+    <details>
+      <summary>why, and what it costs</summary>
+      <p><b>Why this one.</b> The kill-test did not merely fail the naive emitter &mdash; it localised the defect. The fleet is not missing a schema, it is missing an observation. <code>draft-thaha</code> says the quiet part out loud: identity work &ldquo;leaves execution-evidence formats and assurance criteria out of scope.&rdquo; Every draft specifies the <i>record</i> and leaves the <i>observation</i> unclaimed.</p>
+      <p><b>Cost.</b> One module plus a wiring pass. Bounded, mostly agent-time. Install yesterday&rsquo;s proven resolver patch as task 1 so the two do not compete for the same sidecar edit.</p>
+      <p><b>Honest downside.</b> The 12.3% re-derivation floor is a <i>retrofit</i> figure &mdash; this buys the next freeze, not the backlog. It fixes zero readership on its own, and it replaces a comfortable <code>not_assessed</code> with a number that may read worse before it reads better.</p>
+    </details>
+  </article>
+
+  <!-- RANK 02 -->
+  <article class="card rank2">
+    <div class="head">
+      <span class="badge">RANK 02</span>
+      <h2>File the measured gap into the live venue</h2>
+    </div>
+    <p class="why">A short instrumented conformance report into <code>devinwarp/sijil-ietf</code>. The only route on this list that reaches <b>a reader the fleet does not control</b> &mdash; and the venue is verified open and technically active.</p>
+    <ul class="tags">
+      <li class="mid">payoff: medium</li>
+      <li class="hi">effort: low</li>
+      <li>1 human step</li>
+    </ul>
+    <details>
+      <summary>why, and the catch</summary>
+      <p><b>Why it rides along.</b> Rank 01 rides it as a byproduct &mdash; one line of work, not two bets. A capability nobody reads is a hobby.</p>
+      <p><b>The catch, plain.</b> It goes out under the Commander&rsquo;s GitHub account: their review, their name. Measured venue: pushed 2026-12-14, <b>6 open technical issues</b> (#12 approval-reference text, #11 receipt inclusion path, #10 revocation vectors, #9&ndash;#8 shared-gateway evidence, #7 delegation scope), and <b>0 stars</b>. A real conversation, not a crowd &mdash; and I will not call it one.</p>
+      <p><b>Ordering.</b> Second, not first: a filing that reports our own non-conformance is a complaint unless we can show we are fixing it. That is Rank 01.</p>
+    </details>
+  </article>
+
+  <!-- RANK 03 -->
+  <article class="card rank3">
+    <div class="head">
+      <span class="badge">RANK 03</span>
+      <h2>Stop and close the loop we already own</h2>
+    </div>
+    <p class="why">Install the proven resolver patch, then build or formally drop each of the 5 named-but-missing files and the 3 directives that named no file at all.</p>
+    <ul class="tags">
+      <li class="lo">payoff: medium-low new / high trust</li>
+      <li class="hi">effort: low</li>
+      <li>folded into Rank 01</li>
+    </ul>
+    <details>
+      <summary>the hard number behind it</summary>
+      <p><b>Proven and uninstalled.</b> <code>deliverable-main-resolver.js</code> reproduces <b>269/436 honoured vs 186/436 today</b> (61.7% vs 42.7%); its frozen test passes; <code>grep</code> finds <b>zero</b> references to <code>resolvesMain</code> in the live sidecar. The fleet is 20 points of its own measured defect away from a one-file install.</p>
+      <p><b>Landing rate.</b> <b>9 of 18</b> rank-line file asks landed over the last 14 directives. 5 named files exist nowhere. 3 directives named no file at all. Lower bound &mdash; it counts filenames, so non-file asks count as nothing, not as failures.</p>
+      <p><b>Why rank 3 and not rank 1.</b> Correct, cheap, insufficient: it closes yesterday&rsquo;s loop, not tomorrow&rsquo;s. Third cycle this install has been named. If it does not happen this cycle it is <b>dropped</b>, not renamed a fourth time.</p>
+    </details>
+  </article>
+
+  <div class="rule"></div>
+
+  <!-- THE GAP TABLE -->
+  <div class="note">
+    <h3>THE GAP, FIELD BY FIELD &mdash; draft-mih-scitt-agent-action-capsule-07 (2026-12-19, SCITT, Standards Track)</h3>
+    <table>
+      <tr><th>capsule-required field</th><th>commitment</th><th>fleet</th></tr>
+      <tr><td>format_version = &ldquo;4&rdquo;</td><td>C0</td><td class="absent">absent</td></tr>
+      <tr><td>canonicalization_id = &ldquo;jcs&rdquo;</td><td>C0</td><td class="absent">absent</td></tr>
+      <tr><td>capsule_id (content identity)</td><td>C3</td><td class="absent">absent</td></tr>
+      <tr><td>disposition block</td><td>C1</td><td class="absent">absent</td></tr>
+      <tr><td>disposition.outcome</td><td>C1</td><td class="absent">absent</td></tr>
+      <tr><td>disposition.human_in_the_loop</td><td>C1</td><td class="absent">absent</td></tr>
+      <tr><td>effect_state_binding</td><td>C1</td><td class="partial">partial</td></tr>
+      <tr><td>agent_input_digest</td><td>C3</td><td class="absent">absent</td></tr>
+      <tr><td>agent_output_digest</td><td>C3</td><td class="absent">absent</td></tr>
+      <tr><td>response_digest</td><td>C3</td><td class="absent">absent</td></tr>
+      <tr><td>evidence_digest</td><td>C3</td><td class="absent">absent</td></tr>
+      <tr><td><b>coverage</b></td><td>&mdash;</td><td class="partial"><b>1/11</b></td></tr>
+    </table>
+    <p style="margin-top:9px">The one partial is a category error worth naming: the fleet&rsquo;s <code>effect.state</code> answers <i>&ldquo;how strongly do we believe this?&rdquo;</i>, not the spec&rsquo;s <i>&ldquo;was this dispatched, or was its result observed and bound?&rdquo;</i>.</p>
+  </div>
+
+  <!-- KILL TEST -->
+  <div class="note">
+    <h3>THE KILL-TEST &mdash; WHERE CAN EACH FIELD&rsquo;S VALUE ACTUALLY COME FROM?</h3>
+    <table>
+      <tr><th>field</th><th>ORACLE</th><th>SELF</th><th>NONE</th></tr>
+      <tr><td>disposition.outcome</td><td class="n absent">0</td><td class="n">245</td><td class="n">0</td></tr>
+      <tr><td>disposition.human_in_the_loop</td><td class="n">0</td><td class="n">0</td><td class="n">245</td></tr>
+      <tr><td>effect_state_binding</td><td class="n partial">68</td><td class="n">147</td><td class="n">30</td></tr>
+      <tr><td>agent_output_digest</td><td class="n partial">83</td><td class="n">0</td><td class="n">162</td></tr>
+      <tr><td>evidence_digest</td><td class="n partial">83</td><td class="n">0</td><td class="n">162</td></tr>
+      <tr><td>agent_input_digest</td><td class="n">0</td><td class="n">0</td><td class="n">245</td></tr>
+      <tr><td>response_digest</td><td class="n">0</td><td class="n">0</td><td class="n">245</td></tr>
+    </table>
+    <p style="margin-top:9px"><b>Verdict: KILLED</b> &mdash; on the rule pre-registered before the run: <i>survivors if &ge;1 field is ORACLE-fillable on a majority of runs.</i> No field clears it (best 83/245 = <b>33.9%</b>; threshold 123).</p>
+    <p>The naive emitter &mdash; republish existing evidence as a Capsule &mdash; would take <code>reason=done</code>, the producer&rsquo;s own claim, and re-publish it as a Standards-Track-shaped record asserting a verdict. <b>That is worse than today&rsquo;s honest <code>not_assessed</code></b>: it launders self-report into a format a third party would trust.</p>
+    <p><b>But it kills the emitter, not the goal.</b> A second probe found <b>161/1,312 mechanical effects (12.3%)</b> re-derivable exactly from outside the run record &mdash; so an observation path is buildable, at a floor. Controls: all-self-report run scores 0 oracle fields, oracle-backed scores 3; and relaxing the threshold flips the same numbers to SURVIVES, proving the exit code is rule-driven, not hardcoded.</p>
+  </div>
+
+  <!-- ASSUMPTION -->
+  <div class="note">
+    <h3>RISKIEST ASSUMPTION + NEXT TEST</h3>
+    <p><b>Assumption:</b> 12.3% is a <i>floor instrumentation can raise</i>, not a <i>ceiling</i> reflecting a runtime structurally unable to observe its own post-conditions. If it is a ceiling, the fleet&rsquo;s honest answer to the entire draft family stays <code>UNKNOWN</code>.</p>
+    <p><b>Test, and it is cheap:</b> instrument <b>one</b> scheduler job (the engineer away-workshop &mdash; it already writes files and reports byte counts) to emit a post-condition record, then re-run the same probe on the next freeze.</p>
+    <p><b>Pre-registered rule:</b> exact rate <b>&gt; 24.6%</b> (2&times; today) &rarr; oracle is buildable, proceed to a full wiring pass. <b>&le; 24.6%</b> &rarr; instrumentation does not raise the floor, <b>Rank 01 dies</b>, Rank 02 ships as a pure negative finding and the fleet stops claiming this ground.</p>
+  </div>
+
+  <div class="foot">
+    Freeze <b>frozen_2026-12-28_runs.jsonl</b> sha256 1f6513807bb09360&hellip; &middot; 245 run rows / 6,885 effect rows<br>
+    Reproducers: capsule_conformance_2026-12-28.py (exit 0) &middot; killtest_capsule_oracle_2026-12-28.py (exit 1 = KILLED) &middot; readback_rederive_2026-12-28.py (exit 0) &middot; rank1_landing_2026-12-28.py (exit 0)<br>
+    Sources: sources-2026-12-28.md &middot; 8 drafts opened (4 Standards Track) &middot; 3 HIGHLIGHT, no load-bearing figure<br>
+    Limits: field map is literal, so a renamed field reads absent &middot; re-derivation failures are UNKNOWN, never false claims &middot; landing rate counts filenames, so non-file asks count as nothing &middot; every rate is a lower bound<br>
+    Distribution: fleet-artifacts 0 views / 14 days &middot; 293 clones are the fleet&rsquo;s own blog_publish.sh &mdash; a clone is not a read &middot; 0 reachable channels
+  </div>
+
+</div>
+</body>
+</html>
